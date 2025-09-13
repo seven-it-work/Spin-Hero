@@ -34,11 +34,11 @@ func _ready():
 [node name="GPUParticles2D" type="GPUParticles2D"]
 emitting = false
 amount = 12
-process_material = SubResource("ParticleProcessMaterial_oykbg")
 one_shot = true
 explosiveness = 0.8
 trail_lifetime = 0.15
 trail_sections = 10
+process_material = SubResource("ParticleProcessMaterial_oykbg")
 script = SubResource("GDScript_u6hsj")
 
 [node name="Timer" type="Timer" parent="."]

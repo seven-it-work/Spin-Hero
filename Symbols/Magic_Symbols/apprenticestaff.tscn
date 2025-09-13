@@ -3,17 +3,25 @@
 [ext_resource type="Texture2D" uid="uid://dli6b5lin5ckx" path="res://Textures/symbols_textures/tile136.png" id="1_2wuo4"]
 
 [sub_resource type="GDScript" id="GDScript_mny5i"]
-script/source = "extends Control
+script/source = "# 学徒法杖
+extends Control
+# 物品名称
 var symbol_name = tr(\"APPRENTICE_STAFF_NAME\")
+# 稀有度
 var rarity = tr(\"COMMON_TEXT\") #Common Uncommon Rare Epic Legendary
 var value = 8
+# 描述
 var desc = tr(\"APPRENTICE_STAFF_DESC\")
+# 计算优先级
 var calc_priority = 38
+# 武器类型
 var weapon_type = \"Magic\" #Melee Ranged Magic Armor Misc
 var modifier = 0
+# 法力消耗
 var mana_cost = 2
 
 func calculate():
+	# 检查当前法力是否足够
 	if Globals.game.current_mana >= mana_cost:
 		calc_anim()
 		Globals.game.set(\"current_mana\", int(Globals.game.current_mana - mana_cost))

@@ -1,0 +1,42 @@
+[gd_scene load_steps=2 format=3 uid="uid://0oseuue3216x"]
+
+[sub_resource type="GDScript" id="GDScript_qwwv7"]
+script/source = "extends Control
+
+var symbol_name = \"测试剑\"
+var rarity = tr(\"COMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 6
+var desc = \"测试剑的描述\"
+var calc_priority = 15
+var weapon_type = \"Ranged\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var perm_modifier = 0
+
+
+func calculate():
+	calc_anim()
+	return value + modifier
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func on_enemy_death():
+	calc_anim()
+	perm_modifier += 2
+	value += 2
+"
+
+[node name="测试" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_qwwv7")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = -16.0
+offset_top = -12.0
+offset_right = 16.0
+offset_bottom = 11.0
+text = "金剑"

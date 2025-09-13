@@ -14,69 +14,108 @@ var screen_resolution_y = 720
 var language_selected = 0
 var locale_list = ["en", "fr", "de", "es", "pl", "ru", "sch", "tch", "jp", "ko"]
 var max_fps = 120
-
+#游戏速度
 var game_speed = 1
+#默认音乐音量
 var default_music_volume = music_volume
+#默认音效音量
 var default_effect_volume = effect_volume
-
+#艾琳解锁
 var elaine_unlocked = false
+#巴尔德温解锁
 var baldwin_unlocked = false
+#贾恩戈解锁
 var jango_unlocked = false
-
+#阿尔里克等级
 var alaric_level = 1
+#艾琳等级
 var elaine_level = 1
+#巴尔德温等级
 var baldwin_level = 1
+#贾恩戈等级
 var jango_level = 1
-
+#阿尔里克总经验
 var alaric_total_xp = 0
+#艾琳总经验
 var elaine_total_xp = 0
+#巴尔德温总经验
 var baldwin_total_xp = 0
+#贾恩戈总经验
 var jango_total_xp = 0
 
+#诅咒等级
 var curse_level = 0
-
+#阿尔里克诅咒解锁
 var alaric_curse_unlocked = 0
+#艾琳诅咒解锁
 var elaine_curse_unlocked = 0
+#巴尔德温诅咒解锁
 var baldwin_curse_unlocked = 0
+#贾恩戈诅咒解锁
 var jango_curse_unlocked = 0
-
-
+#成就阶段1
 var achievement_stage_1 = false
+#成就阶段2
 var achievement_stage_2 = false
+#成就阶段3
 var achievement_stage_3 = false
+#成就阶段4
 var achievement_stage_4 = false
+#成就阶段5
 var achievement_stage_5 = false
+#成就护甲
 var achievement_armor = false
+#成就总击败
 var unlock_achiev_total_defeated:int = 0
+#成就完美
 var achievement_flawless = false
+#成就黄金
 var achievement_gold = false
+#成就生命
 var achievement_health = false
+#成就法力
 var achievement_mana = false
+#成就一击必杀
 var achievement_one_shot = false
+#成就中毒
 var achievement_poison = false
+#成就商店
 var achievement_spend_shop = false
+#成就力量
 var achievement_strength = false
 var achievement_thorns = false
+#成就诅咒1
 var achievement_curse1 = false
+#成就诅咒2
 var achievement_curse2 = false
+#成就诅咒3
 var achievement_curse3 = false
+#成就诅咒阿尔里克
 var achievement_curse4 = false
+#成就诅咒阿尔里克
 var achievement_curse_alaric = false
+#成就诅咒艾琳
 var achievement_curse_elaine = false
+#成就诅咒巴尔德温
 var achievement_curse_baldwin = false
+#成就诅咒贾恩戈
 var achievement_curse_jango = false
+#成就帽子
 var achievement_top_hat = false
-
+#成就总购买
 var unlock_total_shop_items_bought = 0
+#成就最高伤害
 var unlock_highest_damage_dealt_in_spin = 0
+#成就总击败
 var unlock_total_elites_slain = 0
-
+#帽子
 var top_hat_in_inventory = false
-
+#升级所需经验
 var xp_needed_to_lvl = [0, 2000, 5000, 10000, 16000, 22000, 28000, 35000, 35000]
 
+#当前被动
 var selected_passive
-
+#符文几率
 var symbol_chances = {
 	"stage1":[80, 20, 0, 0, 0],
 	"stage2":[55, 40, 5, 0, 0],
@@ -84,6 +123,7 @@ var symbol_chances = {
 	"stage4":[10, 30, 40, 19, 1],
 	"stage5":[0, 20, 55, 24, 5]
 }
+#符文几率
 var symbol_chances_chest = {
 	"stage1":[100, 0, 0, 0, 0],
 	"stage2":[0, 100, 0, 0, 0],
@@ -91,6 +131,7 @@ var symbol_chances_chest = {
 	"stage4":[0, 0, 0, 100, 0],
 	"stage5":[0, 0, 0, 0, 100]
 }
+#符文几率
 var symbol_chances_shop = {
 	"stage1":[40, 45, 15, 0, 0],
 	"stage2":[20, 35, 40, 5, 0],
@@ -98,6 +139,7 @@ var symbol_chances_shop = {
 	"stage4":[0, 10, 45, 40, 5],
 	"stage5":[0, 0, 30, 55, 15]
 }
+# boss战符文几率
 var rune_chances_shop = {
 	"stage1":[0, 0, 100, 0, 0],
 	"stage2":[0, 0, 75, 25, 0],
@@ -105,70 +147,98 @@ var rune_chances_shop = {
 	"stage4":[0, 0, 20, 60, 20],
 	"stage5":[0, 0, 0, 65, 35]
 }
+#重试
 var retry_pressed = false
-
+#阶段
 var stages = ["0", tr("STAGE1_NAME"), tr("STAGE2_NAME"), tr("STAGE3_NAME"), tr("STAGE4_NAME"), tr("STAGE5_NAME")]
+#阶段
 var stages2 = ["0", tr("STAGE12_NAME"), tr("STAGE2_NAME"), tr("STAGE3_NAME"), tr("STAGE4_NAME"), tr("STAGE5_NAME")]
+#阶段背景
 var stages_bgs = ["0","res://Textures/misc_textures/bg_forest.tres", "res://Textures/misc_textures/bg_coast.tres", "res://Textures/misc_textures/bg_desert.tres", "res://Textures/misc_textures/bg_fiery.tres", "res://Textures/misc_textures/bg_mountains.tres"]
+#阶段颜色
 var stages_colors = ["0", "78bf26" ,"4ca0cf", "efaa58", "c64a2a", "8abedf"]
+#阶段颜色
 var stages_colors2 = ["0", "559359" ,"4ca0cf", "efaa58", "c64a2a", "8abedf"]
+#游戏
 @onready var game = get_tree().get_first_node_in_group("game")
+#相机
 @onready var camera = get_tree().get_first_node_in_group("camera")
+#主菜单
 @onready var main_menu = get_tree().get_first_node_in_group("main_menu")
+#角色选择
 @onready var character_select = main_menu.get_node("CharacterSelect")
+#伤害文本
 var modifier_text = load("res://Misc/modifier_text.tscn").instantiate()
 var damage_text = load("res://Misc/damagetext.tscn").instantiate()
 var mana_text = load("res://Misc/manatext.tscn").instantiate()
 var damage_text_famine = load("res://Misc/damagetext_famine.tscn").instantiate()
 var destroy_particle = load("res://Misc/destroy_particle.tscn").instantiate()
-
+#当前角色
 var selected_character = "none"
-
+#阶段1敌人
 var stage1_enemies:Array
 var stage1_2_enemies:Array
 var stage2_enemies:Array
 var stage3_enemies:Array
 var stage4_enemies:Array
 var stage5_enemies:Array
-
+#阶段1精英敌人
 var stage1_elites:Array
 var stage1_2_elites:Array
 var stage2_elites:Array
 var stage3_elites:Array
 var stage4_elites:Array
 var stage5_elites:Array
-
+#所有符号
 var all_symbols:Array
+#普通符号
 var common_symbols:Array
+#稀有符号
 var uncommon_symbols:Array
+#史诗符号
 var rare_symbols:Array
+#传说符号
 var epic_symbols:Array
+#神话符号
 var legendary_symbols:Array
-
+#普通近战符号
 var common_melee_symbols:Array
+#普通远程符号
 var common_ranged_symbols:Array
+#普通魔法符号
 var common_magic_symbols:Array
+#普通护甲符号
 var common_armor_symbols:Array
+#普通杂项符号
 var common_misc_symbols:Array
+#稀有近战符号
 var uncommon_melee_symbols:Array
+#稀有远程符号
 var uncommon_ranged_symbols:Array
+#稀有魔法符号
 var uncommon_magic_symbols:Array
+#稀有护甲符号
 var uncommon_armor_symbols:Array
+#稀有杂项符号
 var uncommon_misc_symbols:Array
-
+#所有符文
 var all_runes:Array
+#稀有符文
 var rare_runes:Array
+#史诗符文
 var epic_runes:Array
+#神话符文
 var legendary_runes:Array
-
+#所有增益
 var all_buffs:Array
+#所有减益
 var all_debuffs:Array
-
+#空符号
 var empty_symbol = load("res://Symbols/empty.tscn").instantiate()
-
+#地图布局
 var map_layouts: Array
 
-
+#游戏主题
 var game_theme = preload("res://Main_theme.tres")
 
 func _process(_delta):
@@ -216,6 +286,7 @@ func _ready():
 	_initialize_steam()
 	load_data()
 	#DisplayServer.window_set_min_size(Vector2i(1152, 648))
+	# flag 这里是加载所有的物品
 	for filePath in DirAccess.get_files_at("res://Symbols/Melee_Symbols/"):  
 		all_symbols.append(load("res://Symbols/Melee_Symbols/" + filePath).instantiate())
 	for filePath in DirAccess.get_files_at("res://Symbols/Ranged_Symbols/"):  

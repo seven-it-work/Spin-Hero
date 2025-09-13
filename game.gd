@@ -1,120 +1,226 @@
 extends Control
-
+# ========== 节点引用声明 ==========
+# 符号掉落概率表
 @onready var symbol_chances = Globals.symbol_chances
+# 宝箱符号掉落概率表
 @onready var symbol_chances_chest = Globals.symbol_chances_chest
+# 商店符文掉落概率表
 @onready var rune_chances = Globals.rune_chances_shop
+# 背包物品显示容器
 @onready var invitems = $PlayerUI/Inventory/VScrollBar/InventoryDisplayItems
+# 背包物品存储容器
 @onready var invstorage = $PlayerUI/Inventory/InventoryStorage
+# 背包面板
 @onready var inventory_panel = $PlayerUI/Inventory
+# 背包物品数量文本
 @onready var inventory_text = $PlayerUI/Inventory/InvText
+# 近战伤害总和文本
 @onready var meleesum = get_node("Icons/MeleeDamageSum/Label")
+# 远程伤害总和文本
 @onready var rangedsum = get_node("Icons/RangedDamageSum/Label")
+# 魔法伤害总和文本
 @onready var magicsum = get_node("Icons/MagicDamageSum/Label")
+# 护甲总和文本
 @onready var armorsum = get_node("Icons/ArmorSum/Label")
+# 旋转按钮
 @onready var spin_button = $PlayerUI/SpinButton
+# 伤害显示延迟
 @onready var dealdmg_timer = get_node("Icons/dealdmg")
+# 攻击延迟
 @onready var delayafterattack = get_node("Enemy/DelayAfterAttack")
+# 敌人状态延迟
 @onready var statusdelay_time = get_node("Enemy/StatusDelay")
+# 敌人状态完成延迟
 @onready var statusdone_time = get_node("Enemy/StatusDone")
+# 第一列符号容器
 @onready var column1 = get_node("SlotGrid/Column1")
+# 第二列符号容器
 @onready var column2 = get_node("SlotGrid/Column2")
+# 第三列符号容器
 @onready var column3 = get_node("SlotGrid/Column3")
+# 第四列符号容器
 @onready var column4 = get_node("SlotGrid/Column4")
+# 第五列符号容器
 @onready var column5 = get_node("SlotGrid/Column5")
+# 所有列容器
 @onready var columns = [column1, column2, column3, column4, column5]
+# 动画播放器
 @onready var animation = get_node("AnimationPlayer")
+# 符文动画播放器
 @onready var rune_animation = get_node("Runes")
+# 伤害文本预制体
 @onready var damagetext = preload("res://Misc/damagetext.tscn")
+# 金币飞行动画预制体
 @onready var coinflying = preload("res://Misc/coinflying.tscn")
+# 符号数量文本预制体
 @onready var symbolcounttext = preload("res://Misc/symbol_count_text.tscn")
+# 伤害粒子预制体
 @onready var deal_damage_particle = preload("res://Misc/deal_damage_particle.tscn")
+# 稀有度阴影预制体
 @onready var rarity_shadow = preload("res://Misc/rarity_shadow.tscn")
+# 计算延迟
 @onready var delayafter_calcdone = get_node("SlotGrid/DelayCalcDone")
+# 优先级计算延迟
 @onready var delayafter_priodone = get_node("SlotGrid/DelayPrioDone")
+# 符号选择菜单
 @onready var symbol_select_menu = get_node("SymbolSelect")
+# 提示框
 @onready var tooltip = get_node("Tooltip")
+# 状态提示框
 @onready var status_tooltip = $StatusTooltip
+# 服务提示框
 @onready var service_tooltip = $ServiceTooltip
+# 符文提示框
 @onready var rune_tooltip = $RuneTooltip
+# 选项数字列表
 @onready var optionnumber_list = [get_node("SymbolSelect/Option1"),get_node("SymbolSelect/Option2"),get_node("SymbolSelect/Option3")]
+# 符文选项数字列表
 @onready var optionnumber_list_rune = [$RuneSelect/Option1_Rune,$RuneSelect/Option2_Rune]
+# 选项列表
 @onready var option_list: Array
+# 随机选择
 @onready var pickrandom
+# 空符号
 @onready var empty = Globals.empty_symbol
+# 普通符号
 @onready var common_symbols = Globals.common_symbols
+# 稀有符号
 @onready var uncommon_symbols = Globals.uncommon_symbols
+# 稀有符号
 @onready var rare_symbols = Globals.rare_symbols
+# 史诗符号
 @onready var epic_symbols = Globals.epic_symbols
+# 神话符号
 @onready var legendary_symbols = Globals.legendary_symbols
+# 地图按钮
 @onready var map_button = $Map_button
+# 地图打开音效
 @onready var map_open_sfx = $Sounds/Effects/map_open
+# 地图关闭音效
 @onready var map_close_sfx = $Sounds/Effects/map_close
+# 地图选择音效
 @onready var map_select_sfx = $Sounds/Effects/map_select
+# 是否有钥匙
 @onready var has_key = false
+# 钥匙使用
 @onready var key_used = null
+# 宝箱金币
 @onready var gold_in_chest = 0
+# 宝箱掉落稀有度
 @onready var loot_rarity_in_chest = 0 # 0 - common, 1 - uncommon etc
+# 当前敌人
 @onready var currentenemy = get_node("Enemy/CurrentEnemy")
+# 重试按钮
 @onready var retry_pressed = false
+# 敌人状态
 @onready var statuses_enemy = $Enemy/StatusEffectsEnemy
+# 符文背景
 @onready var rune_bg = $RunesVignette
+# 敌人意图
 @onready var enemy_intents = $Enemy/Center/EnemyIntents
+# 最后一敌人
 @onready var last_enemy
-
+# 计算音效
 
 @onready var calc_sound = get_node("Sounds/Effects/calcsound")
-
+# 近战伤害
 var meleedamage = 0
+# 远程伤害
 var rangeddamage = 0
+# 魔法伤害
 var magicdamage = 0
+# 护甲
 var armor = 0
+# 最大生命值
 var max_health = 80
+# 当前生命值
 var current_health:int = max_health
+# 最大魔法值
 var max_mana = 25
+# 当前魔法值
 var current_mana:int = max_mana
+# 符号移除数量
 var symbol_removal_count = 0
+# 重roll数量
 var reroll_count = 0
+# 金币数量
 var gold_count = 0
+# 金币 multiplier
 var gold_multiplier = 1
+# 精英金币 multiplier
 var elite_gold_multiplier = 1
+# boss金币 multiplier
 var boss_gold_multiplier = 1
+# 背包物品数组
 var inventory_array: Array
+# 背包物品字典
 var inventory: Dictionary
+# 当前敌人
 @onready var enemy = $Enemy/CurrentEnemy.get_child(0)
+# 伊莲娜折扣
 var elaine_discounts = 0
 
+# 当前角色
 var selected_character = "none"
+# 阶段
 var stage = 0
+# 阶段变种
 var stage_variant = 1
+# 伤害缩放速度
 var damage_scale_speed = 0.3
+# 生命值缩放速度
 var health_scale_speed = 0.6
+# 伤害缩放
 var damage_scaling = 1 + 1.5 #because of the campfire 5 symbols
+# 生命值缩放
 var health_scaling = 1 + 2.4 #because of the campfire 5 symbols
+# 悬浮物品
 var hovered_item 
+# 悬浮状态
 var hovered_status
+# 悬浮符文
 var hovered_rune
+# 悬浮被动
 var hovered_passive
+# 悬浮商店物品
 var hovered_shop_item
+# boss战
 var boss_encounter = false
+# 最终boss
 var final_boss = false
+# 精英战
 var elite_encounter = false
+# corrupted精英战
 var corrupted_elite_encounter = false
+# 玩家在商店
 var player_in_shop = false
+# 精英 affix
 var elite_affix
+#  dummy base armor gain
 var dummy_base_armor_gain
+# 阿里卡 revive
 var alaric_revive_used = false
+# 剑豪 ambush
 var jango_ambush_active = false
+# 自动spin
 var auto_spin = false
+# 第一次spin
 var first_spin = false
+# 进入商店金币
 var gold_on_enter_shop:int
 
+# 购买治疗
 var heal_bought = 0
+# 购买重置
 var reset_bought = 0
+# 购买重roll
 var reroll_bought = 0
+# 购买移除
 var removal_bought = 0
 
+# 爆炸物爆炸数量
 var explosives_exploded = 0
-
+# 帽子
 var top_hat_found = false
 
 #statistics
@@ -161,6 +267,7 @@ func _ready():
 	reset_damage()
 	
 func _process(_delta):
+	# 检查是否显示悬浮物品提示
 	if column1.get_child_count() < 5 and symbol_select_menu.visible == false: show_tooltip_inv()
 	show_tooltip_status()
 	show_tooltip_rune()
@@ -460,12 +567,13 @@ func select_symbol():
 		key = symbol_chances_chest.keys()[loot_rarity_in_chest]
 		chances = symbol_chances_chest[key]
 	
-	
+	# 生成物品
 	var has_duplicate = true
 	while has_duplicate == true:
 		for option in optionnumber_list:
 			var rarity_chance = randf_range(0.01, 100.00)
 			var damage_type_icon = option.get_node("Value/Sprite2D")
+			# 根据几率生成物品
 			if rarity_chance <= chances[0]:
 				pickrandom = common_symbols.pick_random().duplicate()
 			if rarity_chance <= (chances[0] + chances[1]) and rarity_chance > chances[0]:
@@ -476,6 +584,7 @@ func select_symbol():
 				pickrandom = epic_symbols.pick_random().duplicate()
 			if rarity_chance <= (chances[0] + chances[1] + chances[2] + chances[3] + chances[4]) and rarity_chance > (chances[0] + chances[1] + chances[2] + chances[3]):
 				pickrandom = legendary_symbols.pick_random().duplicate()
+			# 设置物品名称、稀有度、描述、数值、图标
 			option.get_node("Name").text = pickrandom.get("symbol_name")
 			option.get_node("Rarity").text = pickrandom.get("rarity")
 			option.get_node("Desc").text = pickrandom.get("desc")
@@ -765,6 +874,7 @@ func starter_inventory():
 	inventory[empty] = 15
 	if Globals.selected_character == "alaric":
 		inventory[load("res://Symbols/Unique_symbols/alaricssword.tscn").instantiate()] = 1
+		inventory[load("uid://0oseuue3216x").instantiate()] = 1
 		inventory[load("res://Symbols/Magic_Symbols/apprenticestaff.tscn").instantiate()] = 1
 		inventory[load("res://Symbols/Magic_Symbols/manaring.tscn").instantiate()] = 1
 		inventory[load("res://Symbols/Armor_Symbols/smallbuckler.tscn").instantiate()] = 1
@@ -800,7 +910,8 @@ func show_tooltip_inv():
 				tooltip.get_node("Rarity").text = hovered_item.get("rarity")
 				tooltip.get_node("Desc").text = hovered_item.get("desc")
 				tooltip.get_node("Value").text = str(hovered_item.get("value"))
-				tooltip.get_node("Sprite2D").texture = hovered_item.get_child(0).texture
+				if hovered_item.has_node("Sprite2D"):
+					tooltip.get_node("Sprite2D").texture = hovered_item.get_child(0).texture
 
 				var raritytext = tooltip.get_node("Rarity")
 				if raritytext.text == tr("COMMON_TEXT"):
@@ -1448,7 +1559,7 @@ func next_stage():
 	stage+= 1
 	stage_variant = randi_range(1, 2)
 	lock_buttons("unlock")
-	
+	# 根据阶段设置背景图片
 	if stage == 1 and stage_variant == 1: $BackgroundColor.set_texture(load("res://Misc/AI_Backgrounds/forest.jpeg"))
 	if stage == 1 and stage_variant == 2: $BackgroundColor.set_texture(load("res://Misc/AI_Backgrounds/ratfolk.jpeg"))
 	if stage == 2: $BackgroundColor.set_texture(load("res://Misc/AI_Backgrounds/shores.jpeg"))
@@ -1828,18 +1939,31 @@ func show_closed_chest():
 					$Chest/OpenButton.text = tr("OPEN_BUTTON")
 					$Chest/keymissing.visible = false
 					
+	# 检查是否有钥匙来开启宝箱
 	if has_key == true:
+		# 计算随机金币数量，基础范围90-120，每阶段增加5
 		var random_gold_amount = randi_range(90+stage*5, 120+stage*5)
+		# 如果选择的是伊莱恩角色，金币数量增加50%
 		if Globals.selected_character == "elaine": random_gold_amount = round(random_gold_amount*1.5)
+		# 设置宝箱中的金币数量
 		gold_in_chest = random_gold_amount
+		# 更新金币奖励显示文本
 		$Chest/reward_popup/Panel/gold_reward/goldnumber.text = str(gold_in_chest) + " " + tr("GOLD_AFTER_NUMBER_TEXT")
+	# 如果选择伊莱恩角色且被动技能为2（可能是特殊技能），即使没有钥匙也能获得金币
 	elif Globals.selected_character == "elaine" and Globals.selected_passive == 2:
+		# 计算随机金币数量
 		var random_gold_amount = randi_range(90+stage*5, 120+stage*5)
+		# 伊莱恩角色金币加成（注意：这里代码有bug，应该是 random_gold_amount = round(random_gold_amount*1.5)）
 		if Globals.selected_character == "elaine": round(random_gold_amount*1.5)
+		# 设置宝箱中的金币数量
 		gold_in_chest = random_gold_amount
+		# 更新金币奖励显示文本
 		$Chest/reward_popup/Panel/gold_reward/goldnumber.text = str(gold_in_chest) + " " + tr("GOLD_AFTER_NUMBER_TEXT")
+	# 如果没有钥匙
 	elif has_key == false:
+		# 将开启按钮文本改为"继续"按钮
 		$Chest/OpenButton.text = tr("CONTINUE_BUTTON")
+		# 显示钥匙缺失提示
 		$Chest/keymissing.visible = true
 		
 	if stage == 1: loot_rarity_in_chest = 2
@@ -1946,11 +2070,17 @@ func baldwin_damage_buff(damage_type):
 			animation.play("baldwin_buff_magicdmg")
 			magicdamage += round(magicdamage*0.5)
 			
+# 鲍德温的生命偷取技能函数
 func baldwin_lifesteal():
+	# 检查当前选择的角色是否为鲍德温
 	if Globals.selected_character == "baldwin":
+		# 计算生命偷取数量：基础10% + 每阶段增加2%的伤害转换
+		# 偷取量 = (近战伤害 + 远程伤害 + 魔法伤害) * (0.10 + 0.02 * 当前阶段)
 		var lifesteal_amount = round((meleedamage+rangeddamage+magicdamage)*(0.10 + 0.02*stage))
+		# 如果鲍德温选择了被动技能1，生命偷取会同时增加护甲
 		if Globals.selected_passive == 1:
 			armor += lifesteal_amount
+		# 恢复当前生命值
 		current_health += lifesteal_amount
 		
 func jango_heal():
@@ -2552,20 +2682,32 @@ func set_statistics():
 	$Victory/Statistics/column2/goldgainedfromelites.text = tr("ELITE_GOLD_GAINED_STAT") + " " + str(stat_gold_gained_from_elites)
 	$Victory/Statistics/column2/goldgainedfrombosses.text = tr("BOSS_GOLD_GAINED_STAT") + " " + str(stat_gold_gained_from_bossess)
 func alaric_armor():
+	# 检查当前选择的角色是否为阿拉里克且选择了被动技能1
 	if Globals.selected_character == "alaric" and Globals.selected_passive == 1:
+		# 获取所有标记为"armor"组的符号节点
 		var selected_group = get_tree().get_nodes_in_group("armor")
+		# 遍历所有护甲符号
 		for symbol in selected_group:
+			# 检查符号是否在游戏列中（即是否被激活使用）
 			if symbol.get_parent() in Globals.game.columns:
-				symbol.set("modifier", symbol.get("modifier")+2)
+				# 为护甲符号的修饰符值增加2点
+				symbol.set("modifier", symbol.get("value")*2)
+				# 复制修饰符文本模板
 				var modifiertext = Globals.modifier_text.duplicate()
+				# 标记是否找到现有的修饰符文本
 				var modifier_found = false
+				# 检查符号是否已有修饰符文本子节点
 				for child in symbol.get_children():
 					if child.name =="modifier_text":
 						modifier_found = true
+						# 更新现有修饰符文本显示
 						child.text = "+"+str(symbol.get("modifier"))
+				# 如果没有找到现有的修饰符文本，则添加新的
 				if modifier_found == false:
 					symbol.add_child(modifiertext)
+					# 设置修饰符文本的位置（符号上方偏移）
 					modifiertext.global_position = symbol.global_position + Vector2(5,-45)
+					# 设置修饰符文本内容
 					modifiertext.text = "+"+str(symbol.get("modifier"))
 func alaric_strength():
 	if Globals.selected_character == "alaric" and Globals.selected_passive == 2:

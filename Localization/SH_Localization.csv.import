@@ -3,13 +3,11 @@
 importer="csv_translation"
 type="Translation"
 uid="uid://caifma0rmib4m"
+valid=false
 
 [deps]
 
-files=["res://Localization/SH_Localization.de.translation", "res://Localization/SH_Localization.en.translation", "res://Localization/SH_Localization.es.translation", "res://Localization/SH_Localization.fr.translation", "res://Localization/SH_Localization.jp.translation", "res://Localization/SH_Localization.ko.translation", "res://Localization/SH_Localization.pl.translation", "res://Localization/SH_Localization.ru.translation", "res://Localization/SH_Localization.sch.translation", "res://Localization/SH_Localization.tch.translation"]
-
 source_file="res://Localization/SH_Localization.csv"
-dest_files=["res://Localization/SH_Localization.de.translation", "res://Localization/SH_Localization.en.translation", "res://Localization/SH_Localization.es.translation", "res://Localization/SH_Localization.fr.translation", "res://Localization/SH_Localization.jp.translation", "res://Localization/SH_Localization.ko.translation", "res://Localization/SH_Localization.pl.translation", "res://Localization/SH_Localization.ru.translation", "res://Localization/SH_Localization.sch.translation", "res://Localization/SH_Localization.tch.translation"]
 
 [params]
 

@@ -61,69 +61,112 @@
 
 [sub_resource type="GDScript" id="GDScript_faevd"]
 script/source = "extends Control
-var hovered_item
-@onready var tooltip = $Tooltip
-@onready var status_tooltip = $StatusTooltip
 
+# 主菜单控制器 - 管理主菜单的所有交互和状态
+var hovered_item
+
+# ========== 变量声明 ==========
+# 当前悬停的物品 - 用于显示物品提示框
+# 物品提示框节点引用
+@onready var tooltip = $Tooltip
+# 状态效果提示框节点引用
+@onready var status_tooltip = $StatusTooltip
+# 当前悬停的被动技能
 var hovered_passive
+# 当前悬停的诅咒
 var hovered_curse
 
 
 
 func _process(_delta):
+	# 显示物品提示框
 	show_tooltip_inv()
+	# 设置等级进度条
 	set_level_bar()
+	# 检查解锁条件
 	unlockables()
+	# 检查演示版本
 	demo_version()
+	# 调整视差效果
 	paralax_adjust()
+	# 检查是否为演示版本
 	
+	# 如果不在演示版本中
 	if Globals.demo == false:
 		$CharacterSelect/Portraits/unlockelaine/unlockcondition.text = tr(\"ELAINE_UNLOCK\")
 		$CharacterSelect/Portraits/unlockbaldwin/unlockcondition.text = tr(\"BALDWIN_UNLOCK\")
 		$CharacterSelect/Portraits/unlockjango/unlockcondition.text = tr(\"JANGO_UNLOCK\")
+	# 如果主菜单音乐未播放
 	if $MainTheme.playing == false:
 		$MainTheme.play()
+	# 如果未选择角色
 	if Globals.selected_character == \"none\":
 		$CharacterSelect/Confirm.disabled = true
 	elif Globals.selected_character != \"none\":
 		$CharacterSelect/Confirm.disabled = false
+	# 遍历主菜单按钮
 	for button in get_tree().get_nodes_in_group(\"main_menu_button\"):
+		# 如果动画未播放
 		if not $AnimationPlayer.is_playing():
 			if button.is_hovered() and button.scale <= Vector2(1.15, 1.15):
+				# 创建缩放动画
 				var tween = create_tween()
+				# 缩放按钮到1.15倍
 				tween.tween_property(button, \"scale\", button.scale*1.15, 0.15)
 			elif not button.is_hovered():
+				# 创建缩放动画
 				var tween = create_tween()
 				tween.tween_property(button, \"scale\", Vector2(1,1), 0.1)
 				
+	# 遍历角色肖像
 	for character in get_tree().get_nodes_in_group(\"character_portraits\"):
+		# 如果角色肖像被悬停且未被放大
 		if character.is_hovered() and character.scale <= Vector2(1.15, 1.15):
+			# 设置角色肖像的Z索引为1
 			character.z_index = 1
+			# 创建缩放动画
 			var tween = create_tween()
 			tween.tween_property(character, \"scale\", character.scale*1.15, 0.15)
+		# 如果角色肖像未被悬停
 		elif not character.is_hovered():
+			# 设置角色肖像的Z索引为0
 			character.z_index = 0
+			# 创建缩放动画
 			var tween = create_tween()
 			tween.tween_property(character, \"scale\", Vector2(1,1), 0.1)
 			
+	# 遍历被动技能
 	for passive in get_tree().get_nodes_in_group(\"passives\"):
+		# 如果被动技能被悬停且未被放大
 		if get_global_mouse_position().distance_to(passive.global_position) <= 35 and $CharacterSelect.visible == true:
+			# 如果被动技能未被放大
 			if passive.scale <= Vector2(4.4, 4.4):
+				# 设置当前悬停的被动技能
 				hovered_passive = passive
+				# 如果被动技能为2或3且未解锁
 				if hovered_passive.get(\"name\") == \"2\" and $CharacterSelect/CharacterPassives/unlock2.visible == true or hovered_passive.get(\"name\") == \"3\" and $CharacterSelect/CharacterPassives/unlock3.visible == true:
 					pass
 				else:
+					# 创建缩放动画
 					var tween = create_tween()
+					# 缩放被动技能到1.1倍
 					tween.tween_property(passive, \"scale\", passive.scale*1.1, 0.15)
 		
+				# 如果被动技能为2或3且未解锁
 				if hovered_passive.get(\"name\") == \"2\" and $CharacterSelect/CharacterPassives/unlock2.visible == true or hovered_passive.get(\"name\") == \"3\" and $CharacterSelect/CharacterPassives/unlock3.visible == true:
+					# 隐藏状态效果提示框
 					status_tooltip.visible = false
-				else: status_tooltip.visible = true
-				status_tooltip.global_position = hovered_passive.global_position + Vector2(35, -70)
+				else:
+					# 显示状态效果提示框
+					status_tooltip.visible = true
+					# 设置状态效果提示框的位置
+					status_tooltip.global_position = hovered_passive.global_position + Vector2(35, -70)
+				# 设置状态效果提示框的图标
 				status_tooltip.get_node(\"Sprite2D\").texture = hovered_passive.texture
-				
+				# 设置状态效果提示框的名称
 				status_tooltip.get_node(\"Name\").text = hovered_passive.get_node(\"perkname\").text
 				
+				# 如果当前选择的角色为阿尔里克
 				if Globals.selected_character == \"alaric\":
 					if hovered_passive.get(\"name\") == \"1\":
 						status_tooltip.get_node(\"Desc\").text = tr(\"ALARIC_SECONDARY_PASSIVE1_TEXT\")
@@ -131,6 +174,7 @@ func _process(_delta):
 						status_tooltip.get_node(\"Desc\").text = tr(\"ALARIC_SECONDARY_PASSIVE2_TEXT\")
 					if hovered_passive.get(\"name\") == \"3\":
 						status_tooltip.get_node(\"Desc\").text = tr(\"ALARIC_SECONDARY_PASSIVE3_TEXT\")
+				# 如果当前选择的角色为艾琳
 				if Globals.selected_character == \"elaine\":
 					if hovered_passive.get(\"name\") == \"1\":
 						status_tooltip.get_node(\"Desc\").text = tr(\"ELAINE_SECONDARY_PASSIVE1_TEXT\")
@@ -138,6 +182,7 @@ func _process(_delta):
 						status_tooltip.get_node(\"Desc\").text = tr(\"ELAINE_SECONDARY_PASSIVE2_TEXT\")
 					if hovered_passive.get(\"name\") == \"3\":
 						status_tooltip.get_node(\"Desc\").text = tr(\"ELAINE_SECONDARY_PASSIVE3_TEXT\")
+				# 如果当前选择的角色为巴尔德温
 				if Globals.selected_character == \"baldwin\":
 					if hovered_passive.get(\"name\") == \"1\":
 						status_tooltip.get_node(\"Desc\").text = tr(\"BALDWIN_SECONDARY_PASSIVE1_TEXT\")
@@ -145,6 +190,7 @@ func _process(_delta):
 						status_tooltip.get_node(\"Desc\").text = tr(\"BALDWIN_SECONDARY_PASSIVE2_TEXT\")
 					if hovered_passive.get(\"name\") == \"3\":
 						status_tooltip.get_node(\"Desc\").text = tr(\"BALDWIN_SECONDARY_PASSIVE3_TEXT\")
+				# 如果当前选择的角色为贾恩戈
 				if Globals.selected_character == \"jango\":
 					if hovered_passive.get(\"name\") == \"1\":
 						status_tooltip.get_node(\"Desc\").text = tr(\"JANGO_SECONDARY_PASSIVE1_TEXT\")
@@ -156,35 +202,58 @@ func _process(_delta):
 				
 		
 		elif get_global_mouse_position().distance_to(passive.global_position) > 35:
+			# 创建缩放动画
 			var tween = create_tween()
 			tween.tween_property(passive, \"scale\", Vector2(4,4), 0.1)
 			
+	# 如果被动技能被悬停且距离大于35
 	if hovered_passive and get_global_mouse_position().distance_to(hovered_passive.global_position) > 35:
-			status_tooltip.visible = false
+		# 隐藏状态效果提示框
+		status_tooltip.visible = false
 			
+	# 遍历诅咒图标
 	for curseicon in get_tree().get_nodes_in_group(\"gamblercurse\"):
+		# 如果诅咒图标被悬停且距离小于25
 		if get_global_mouse_position().distance_to(curseicon.global_position) <= 25 and $CharacterSelect.visible == true:
+			# 如果诅咒图标未被放大
 			if curseicon.scale <= Vector2(1.15, 1.15):
 				hovered_curse = curseicon
+				# 创建缩放动画
 				var tween = create_tween()
 				tween.tween_property(curseicon, \"scale\", curseicon.scale*1.1, 0.15)
 
+				# 如果诅咒图标为1
 				if hovered_curse.name == \"1\":
+					# 如果诅咒图标未被解锁
 					if hovered_curse.get_child(0).visible == false:
+						# 显示诅咒提示框
 						$GamblerTooltip1.visible = true
+						# 设置诅咒提示框的位置
 						$GamblerTooltip1.global_position = hovered_curse.global_position + Vector2(-150, -190)
+						# 设置诅咒提示框的图标
 						$GamblerTooltip1.get_node(\"Sprite2D\").texture = hovered_curse.texture
+						# 设置诅咒提示框的名称
 						$GamblerTooltip1.get_node(\"Name\").text = tr(\"GAMBLER_CURSE_TEXT\") + \" \" + hovered_curse.name
 						$GamblerTooltip1.get_node(\"Desc\").text = \"- \" + tr(\"GAMBLER_CURSE_AFFIX1\")
+					# 如果诅咒图标被解锁
 					elif hovered_curse.get_child(0).visible == true:
+						# 显示诅咒提示框
 						$GamblerTooltip0.visible = true
+						# 设置诅咒提示框的位置
 						$GamblerTooltip0.global_position = hovered_curse.global_position + Vector2(-150, -190)
+						# 设置诅咒提示框的图标
 						$GamblerTooltip0.get_node(\"Sprite2D\").texture = hovered_curse.texture
+						# 设置诅咒提示框的名称
 						$GamblerTooltip0.get_node(\"Name\").text = tr(\"GAMBLER_CURSE_TEXT\") + \" \" + hovered_curse.name
+						# 设置诅咒提示框的描述
 						$GamblerTooltip0.get_node(\"Desc\").text = tr(\"GAMBLER_CURSE_UNLOCK1\")
+						# 如果为演示版本
 						if Globals.demo == true: $GamblerTooltip0.get_node(\"Desc\").text = tr(\"FULL_VERSION_TEXT\")
+				# 如果诅咒图标为2
 				if hovered_curse.name == \"2\":
+					# 如果诅咒图标未被解锁
 					if hovered_curse.get_child(0).visible == false:
+						# 显示诅咒提示框
 						$GamblerTooltip2.visible = true
 						$GamblerTooltip2.global_position = hovered_curse.global_position + Vector2(-150, -246)
 						$GamblerTooltip2.get_node(\"Sprite2D\").texture = hovered_curse.texture
@@ -267,6 +336,7 @@ func _process(_delta):
 		$CharacterSelect/HeroCard/Mana.position = Vector2(394, 72.889)
 		$CharacterSelect/HeroCard/Manavalue.position = Vector2(393, 68.45)
 func _input(event):
+	# 角色选择
 	if event.is_action_pressed(\"left_click\") and $CharacterSelect.visible == true:
 		if get_global_mouse_position().distance_to($\"CharacterSelect/CharacterPassives/1\".global_position) < 35:
 			Globals.selected_passive = 1
@@ -3529,7 +3599,6 @@ _last_size_state = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="DEBUG" parent="." instance=ExtResource("34_oqr58")]
-visible = false
 layout_mode = 1
 anchors_preset = 0
 anchor_left = 0.0
