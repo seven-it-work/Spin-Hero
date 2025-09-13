@@ -1,0 +1,180 @@
+[gd_scene load_steps=20 format=3 uid="uid://c2nk6ijr4c5e4"]
+
+[ext_resource type="Texture2D" uid="uid://b80cee6p08i0n" path="res://Textures/enemies_textures/Stage 3/Vulture Sprite Sheet.png" id="1_xi3vi"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_er37i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7heh0"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1hd3"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54tjk"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2d4sr"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7n4j"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(128, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0msg"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjctd"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oq0qg"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxxcq"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qinb3"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kyt11"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eulc7"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2x0jj"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2ote"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7817"]
+atlas = ExtResource("1_xi3vi")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7heh0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1hd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54tjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2d4sr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7n4j")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0msg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjctd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oq0qg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxxcq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qinb3")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kyt11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eulc7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2x0jj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2ote")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7817")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 8.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"WILD_VULTURE_NAME\")
+var max_health:int = 26
+var current_health:int
+var intent_pos_y = 140
+
+var attacking = true
+var base_damage:int = 5
+var damage:int
+
+var blocking = false
+var base_armor_gain = 0
+var armor = 0
+
+var buffing = false
+var buff_type = \"\"
+var buff_amount = 0
+var buff = 1
+
+var debuffing = true
+var debuff_type = tr(\"BLEEDING_NAME\")
+var debuff_amount = 3
+var debuff = 1
+
+var attack_pattern = 0
+
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="wildvulture" type="AnimatedSprite2D"]
+position = Vector2(8, -32)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.040108
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_er37i")
+volume_db = -25.073
+pitch_scale = 0.95

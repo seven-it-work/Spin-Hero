@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ch32fvyvkg0ni"
+path="res://.godot/imported/boss music 3.wav-d320f71d373214ee0063f600992720cd.sample"
+
+[deps]
+
+source_file="res://Sounds/Music/boss music 3.wav"
+dest_files=["res://.godot/imported/boss music 3.wav-d320f71d373214ee0063f600992720cd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=48000
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=0
+compress/mode=0

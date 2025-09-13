@@ -1,0 +1,72 @@
+[gd_scene load_steps=3 format=3 uid="uid://c5614r062i83c"]
+
+[ext_resource type="Texture2D" uid="uid://7yti73cp4bnn" path="res://Textures/symbols_textures/tile253.png" id="1_q5bva"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"MANA_SCROLL_NAME\")
+var rarity = tr(\"COMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"MANA_SCROLL_DESC\")
+var calc_priority = 32
+var effect_priority = 2
+var weapon_type = \"Magic\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var mana_value = 3
+
+var spin_counter = 3
+@onready var counter = get_node(\"Sprite2D/Counter\")
+
+func _ready():
+	counter.text = str(spin_counter)
+	
+func effect():
+	if spin_counter > 0:
+		spin_counter -= 1
+		counter.visible = true
+		counter.text = str(spin_counter)
+		Globals.game.set(\"current_mana\", int(Globals.game.current_mana + mana_value))
+		var manatext = Globals.mana_text.duplicate()
+		add_child(manatext)
+		manatext.global_position = global_position - Vector2(70,22)
+		effect_anim()
+	if spin_counter <= 0:
+		Globals.game.set(\"max_mana\", int(Globals.game.max_mana + 3))
+		spin_counter = 3
+		counter.text = str(spin_counter)
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="manascroll" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_q5bva")
+offset = Vector2(0.5, -0.5)
+
+[node name="Counter" type="Label" parent="Sprite2D"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.6
+offset_top = -7.6
+offset_right = 9.4
+offset_bottom = 10.4
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.462745, 0.552941, 0.921569, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "3"

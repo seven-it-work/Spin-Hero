@@ -1,0 +1,75 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqml0hbur1b0u"]
+
+[ext_resource type="Texture2D" uid="uid://cww5rfrmxd745" path="res://Textures/symbols_textures/tile150.png" id="1_3e54q"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"WARMAGE_HELM_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 3
+var desc = tr(\"WARMAGE_HELM_DESC\")
+var calc_priority = 45
+var effect_priority = 3
+var weapon_type = \"Armor\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+func effect():
+	effect_anim()
+	check_adjacent(\"magic\")
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func check_adjacent(group:String):
+	var selected_group = get_tree().get_nodes_in_group(group)
+	for symbol in selected_group:
+		if global_position.distance_to(symbol.global_position) < 140 and global_position != symbol.global_position:
+			if symbol.get_parent() in Globals.game.columns:
+				symbol.set(\"modifier\", symbol.get(\"modifier\")+5)
+				var tween = create_tween()
+				tween.tween_property(symbol, \"scale\", symbol.scale*1.1, 0.1)
+				tween.chain().tween_property(symbol, \"scale\", Vector2(1, 1), 0.2)
+				var modifiertext = Globals.modifier_text.duplicate()
+				var modifier_found = false
+				for child in symbol.get_children():
+					if child.name ==\"modifier_text\":
+						modifier_found = true
+						child.text = \"+\"+str(symbol.get(\"modifier\"))
+				if modifier_found == false:
+					symbol.add_child(modifiertext)
+					modifiertext.global_position = symbol.global_position + Vector2(5,-45)
+					modifiertext.text = \"+\"+str(symbol.get(\"modifier\"))
+
+func calculate():
+	calc_anim()
+	var child_list = get_parent().get_children()
+	if self == child_list[0]:
+		modifier += 9
+	if self == child_list[1]:
+		modifier += 6
+	if self == child_list[2]:
+		modifier += 3
+	if self == child_list[3]:
+		modifier += 0
+	return value + modifier
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func destroy_by_symbol():
+	Globals.game.destroy_symbol(self)
+"
+
+[node name="Warmagehelm" type="Control" groups=["armor", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1, -1)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_3e54q")

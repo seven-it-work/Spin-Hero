@@ -1,0 +1,35 @@
+[gd_scene load_steps=3 format=3 uid="uid://bmvsoivo76qks"]
+
+[ext_resource type="Texture2D" uid="uid://bfrdwuthnhwid" path="res://Textures/symbols_textures/tile208.png" id="1_x7q43"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"REGENERATION_RING_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"REGENERATION_RING_DESC\")
+var effect_priority = 2
+var weapon_type = \"Misc\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var mana_value = 4
+
+func effect():
+	Globals.game.add_status_player(tr(\"REGENERATION_NAME\"), 3)
+	effect_anim()
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+"
+
+[node name="regenerationring" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(4.76837e-07, -4.76837e-07)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_x7q43")

@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3 uid="uid://bl0fhews0q4l6"]
+
+[ext_resource type="Texture2D" uid="uid://clb3d5vsh3din" path="res://Textures/symbols_textures/tile133.png" id="1_fquw0"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"DIVINE_STAFF_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 50
+var desc = tr(\"DIVINE_STAFF_DESC\")
+var calc_priority = 36
+var weapon_type = \"Magic\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var mana_cost = 10
+
+func calculate():
+	if Globals.game.current_mana >= mana_cost:
+		calc_anim()
+		Globals.game.set(\"current_mana\", int(Globals.game.current_mana - mana_cost))
+		return value + modifier
+	else:
+		no_mana_anim()
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func no_mana_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	tween.chain().tween_property(self, \"rotation_degrees\", -10, 0.05)
+	tween.chain().tween_property(self, \"rotation_degrees\", 20, 0.1)
+	tween.chain().tween_property(self, \"rotation_degrees\", 0, 0.1)
+"
+
+[node name="divinestaff" type="Control" groups=["magic", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_fquw0")

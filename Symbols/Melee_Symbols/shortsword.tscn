@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3 uid="uid://dj4b053nwf5s0"]
+
+[ext_resource type="Texture2D" uid="uid://dq2x8ea6g7uu2" path="res://Textures/symbols_textures/tile013.png" id="1_pjubu"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"SHORT_SWORD_NAME\")
+var rarity = tr(\"COMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 6
+var desc = tr(\"SHORT_SWORD_DESC\")
+var calc_priority = 15
+var weapon_type = \"Melee\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+
+func calculate():
+	if value + modifier > 0:
+		calc_anim()
+		return value + modifier
+	if value + modifier <= 0:
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="Shortsword" type="Control" groups=["melee", "sword", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_pjubu")

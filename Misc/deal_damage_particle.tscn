@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://bkihproiuni5x"]
+
+[sub_resource type="Gradient" id="Gradient_ds1xh"]
+offsets = PackedFloat32Array(0, 0.769737, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0y1v6"]
+gradient = SubResource("Gradient_ds1xh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_oykbg"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 40.0
+initial_velocity_max = 90.0
+angular_velocity_min = 83.88
+angular_velocity_max = 83.88
+gravity = Vector3(0, 60, 0)
+scale_min = 5.0
+scale_max = 8.0
+color = Color(0.964706, 0.658824, 0.305882, 1)
+color_ramp = SubResource("GradientTexture1D_0y1v6")
+
+[sub_resource type="GDScript" id="GDScript_u6hsj"]
+script/source = "extends GPUParticles2D
+
+func _ready():
+	emitting = true
+	await get_node(\"Timer\").timeout
+	get_parent().remove_child(self)
+	queue_free()
+"
+
+[node name="GPUParticles2D" type="GPUParticles2D"]
+emitting = false
+amount = 12
+process_material = SubResource("ParticleProcessMaterial_oykbg")
+one_shot = true
+explosiveness = 0.8
+trail_lifetime = 0.15
+trail_sections = 10
+script = SubResource("GDScript_u6hsj")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true

@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3 uid="uid://rbmypg0cakfx"]
+
+[ext_resource type="Texture2D" uid="uid://c2hykcw2ihpye" path="res://Textures/symbols_textures/tile248.png" id="1_2xiwe"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"SCHORCHING_PAGE_NAME\")
+var rarity = tr(\"EPIC_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"SCHORCHING_PAGE_DESC\")
+var calc_priority = 39
+var effect_priority = 2
+var weapon_type = \"Magic\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var mana_value = 0
+
+func calculate():
+	var enemystatuses = Globals.game.get_node(\"Enemy/StatusEffectsEnemy\")
+	for status in enemystatuses.get_children():
+		if status.get(\"status_name\") == tr(\"BURNING_NAME\"):
+			modifier = status.get(\"status_count\") * 5
+			for enemy_status in Globals.game.get_node(\"Enemy/StatusEffectsEnemy\").get_children():
+				if enemy_status.get(\"status_name\") == tr(\"BURNING_NAME\"):
+					Globals.game.get_node(\"Enemy/StatusEffectsEnemy\").remove_child(status)
+					status.queue_free()
+	calc_anim()
+	return value + modifier
+	
+
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="ScorchingPage" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_2xiwe")
+offset = Vector2(0.5, -0.5)

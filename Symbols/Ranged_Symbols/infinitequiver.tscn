@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://qxn2v44o4g14"]
+
+[ext_resource type="Texture2D" uid="uid://dyeesuix8lv4v" path="res://Textures/symbols_textures/tile112.png" id="1_dgayb"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"INFINITE_QUIVER_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"INFINITE_QUIVER_DESC\")
+var calc_priority = 3
+var weapon_type = \"Ranged\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var ammo = 999999999
+	
+"
+
+[node name="infinitequiver" type="Control" groups=["arrow", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.25, 2.5)
+texture = ExtResource("1_dgayb")

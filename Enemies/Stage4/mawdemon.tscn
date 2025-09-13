@@ -1,0 +1,180 @@
+[gd_scene load_steps=20 format=3 uid="uid://c6eog7qh10odf"]
+
+[ext_resource type="Texture2D" uid="uid://c6vu6i2rjsr4q" path="res://Textures/enemies_textures/Stage 4/Maw Demon Sprite Sheet Red.png" id="1_svau7"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_ybcuo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0t7u"]
+atlas = ExtResource("1_svau7")
+region = Rect2(0, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mngqc"]
+atlas = ExtResource("1_svau7")
+region = Rect2(64, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgomc"]
+atlas = ExtResource("1_svau7")
+region = Rect2(128, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfge7"]
+atlas = ExtResource("1_svau7")
+region = Rect2(192, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5s5v"]
+atlas = ExtResource("1_svau7")
+region = Rect2(256, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ev54"]
+atlas = ExtResource("1_svau7")
+region = Rect2(320, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4172i"]
+atlas = ExtResource("1_svau7")
+region = Rect2(0, 128, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pltoj"]
+atlas = ExtResource("1_svau7")
+region = Rect2(64, 128, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhu0b"]
+atlas = ExtResource("1_svau7")
+region = Rect2(128, 128, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfg5r"]
+atlas = ExtResource("1_svau7")
+region = Rect2(192, 128, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lj35x"]
+atlas = ExtResource("1_svau7")
+region = Rect2(256, 128, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_th4jv"]
+atlas = ExtResource("1_svau7")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gbsg"]
+atlas = ExtResource("1_svau7")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8t6m"]
+atlas = ExtResource("1_svau7")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fefu"]
+atlas = ExtResource("1_svau7")
+region = Rect2(192, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0t7u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mngqc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bgomc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kfge7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5s5v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ev54")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4172i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pltoj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhu0b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfg5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lj35x")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_th4jv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gbsg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8t6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6fefu")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 7.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"MAW_DEMON_NAME\")
+var max_health:int = 26
+var current_health:int
+var intent_pos_y = 190
+
+var attacking = true
+var base_damage:int = 6
+var damage:int
+
+var blocking = false
+var base_armor_gain = 0
+var armor = 0
+
+var buffing = false
+var buff_type = \"\"
+var buff_amount = 0
+var buff = 1
+
+var debuffing = true
+var debuff_type = tr(\"BLEEDING_NAME\")
+var debuff_amount = 4
+var debuff = 1
+
+var attack_pattern = 0
+
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="MawDemon" type="AnimatedSprite2D"]
+position = Vector2(0, -24)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.906494
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_ybcuo")
+volume_db = -25.073
+pitch_scale = 0.95

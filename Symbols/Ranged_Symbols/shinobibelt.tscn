@@ -1,0 +1,94 @@
+[gd_scene load_steps=3 format=3 uid="uid://cm4rfk7ix2n5c"]
+
+[ext_resource type="Texture2D" uid="uid://3tmc4h2hrxkf" path="res://Textures/symbols_textures/Shinobibelt.png" id="1_kphpx"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"SHINOBIS_BELT_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"SHINOBIS_BELT_DESC\")
+var calc_priority = 24
+var effect_priority = 6
+var weapon_type = \"Ranged\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+
+var shuriken_count = 0
+var kunai_count = 0
+var star_count = 0
+var stored_count = 0
+@onready var stored_count_indicator = get_node(\"Sprite2D/storedcount\")
+
+func _process(_delta):
+	stored_count = shuriken_count + kunai_count + star_count
+	value = shuriken_count*12 + kunai_count*5 + star_count*8
+	if stored_count == 0:
+		stored_count_indicator.visible = false
+	if stored_count > 0:
+		stored_count_indicator.visible = true
+		stored_count_indicator.text = str(stored_count)
+		
+func effect():
+	check_adjacent(\"shinobi\")
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func calculate():
+	if value + modifier > 0:
+		calc_anim()
+		return value + modifier*stored_count
+	if value + modifier <= 0:
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func check_adjacent(group:String):
+	var selected_group = get_tree().get_nodes_in_group(group)
+	for symbol in selected_group:
+		if symbol.get_parent() in Globals.game.columns:
+			effect_anim()
+			symbol.destroy_by_symbol()
+			if symbol.get(\"symbol_name\") == tr(\"SHINOBI_SHURIKEN_NAME\"):
+				shuriken_count += 1
+			if symbol.get(\"symbol_name\") == tr(\"SHINOBI_KUNAI_NAME\"):
+				kunai_count += 1
+			if symbol.get(\"symbol_name\") == tr(\"SHINOBI_STAR_NAME\"):
+				star_count += 1
+				
+"
+
+[node name="Shinobibelt" type="Control" groups=["ranged", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_kphpx")
+
+[node name="storedcount" type="Label" parent="Sprite2D"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -6.8
+offset_right = 23.0
+offset_bottom = 11.2
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.603922, 0.596078, 0.576471, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "4"
+horizontal_alignment = 2

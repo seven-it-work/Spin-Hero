@@ -1,0 +1,338 @@
+[gd_scene load_steps=34 format=3 uid="uid://clynws57efqdn"]
+
+[ext_resource type="Texture2D" uid="uid://csvd6swlvmbwd" path="res://Textures/enemies_textures/Stage 4/Cacodaemon Sprite Sheet.png" id="1_r80dp"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_n1ee7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wa1lm"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gpbs"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d57cp"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3mhi"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lj3l"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ckai"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(320, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mso42"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5m346"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0df2p"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w7xim"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_loyej"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qbr4j"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(320, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlfkf"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbk7s"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0g4wj"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yx4lu"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(128, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhwgq"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(192, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ispqh"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(256, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27avl"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(320, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svlx6"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(384, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15t4a"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(448, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4lmw"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hg3kr"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6usy0"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rasne"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3pat"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u82xq"]
+atlas = ExtResource("1_r80dp")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wa1lm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gpbs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d57cp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3mhi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0lj3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ckai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mso42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5m346")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0df2p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w7xim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_loyej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qbr4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rlfkf")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nbk7s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0g4wj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yx4lu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhwgq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ispqh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_27avl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svlx6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15t4a")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4lmw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hg3kr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6usy0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rasne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3pat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u82xq")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 8.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"DEMON_BOSS_NAME\")
+var max_health:int = 3000
+var current_health:int = max_health
+var intent_pos_y = 90
+
+var attacking = true
+var base_damage:int = 75
+var damage:int = base_damage
+
+var blocking = true
+var base_armor_gain = 100
+var armor = 0
+
+var buffing = true
+var buff_type = tr(\"RAGE_NAME\")
+var buff_amount = 2
+var buff = 1
+
+var debuffing = true
+var debuff_type = tr(\"FRAIL_NAME\")
+var debuff_amount = 2
+var debuff = 1
+
+var attack_pattern = 0
+
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func calc_intent():
+	if attack_pattern % 4 == 0:
+		attacking = false
+		blocking = true
+		buffing = true
+		buff_amount = 2
+		debuffing = true
+	if attack_pattern % 4 == 1:
+		attacking = false
+		blocking = false
+		buffing = true
+		buff_amount = 3
+		debuffing = true
+	if attack_pattern % 4 == 2:
+		attacking = false
+		blocking = true
+		buffing = true
+		buff_amount = 5
+		debuffing = true
+	if attack_pattern % 4 == 3:
+		attacking = true
+		blocking = false
+		buffing = false
+		debuffing = false
+	
+	attack_pattern += 1
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	$GPUParticles2D.emitting = true
+	$GPUParticles2D2.emitting = true
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	$GPUParticles2D.emitting = false
+	$GPUParticles2D2.emitting = false
+	play(\"Idle\")
+"
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3bwvo"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 5, 1)
+direction = Vector3(-1, 0, 0)
+spread = 15.0
+initial_velocity_min = 180.45
+initial_velocity_max = 255.64
+gravity = Vector3(0, 0, 0)
+scale_max = 16.04
+color = Color(0.533333, 0.839216, 0.639216, 1)
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_taft3"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 5, 1)
+direction = Vector3(-1, 0, 0)
+spread = 0.0
+initial_velocity_min = 180.45
+initial_velocity_max = 255.64
+gravity = Vector3(0, 0, 0)
+scale_max = 16.04
+color = Color(0.67451, 0.752941, 0.392157, 1)
+hue_variation_min = -0.68
+hue_variation_max = 0.59
+
+[node name="Cacodemon" type="AnimatedSprite2D"]
+position = Vector2(56, -64)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Die"
+autoplay = "Idle"
+frame = 7
+frame_progress = 1.0
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_n1ee7")
+volume_db = -25.073
+pitch_scale = 0.95
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(-6.66667, 12)
+emitting = false
+amount = 300
+process_material = SubResource("ParticleProcessMaterial_3bwvo")
+lifetime = 0.6
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="."]
+position = Vector2(-6.66667, 12)
+emitting = false
+amount = 600
+process_material = SubResource("ParticleProcessMaterial_taft3")
+lifetime = 0.6

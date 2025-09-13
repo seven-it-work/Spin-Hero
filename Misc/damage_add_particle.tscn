@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3 uid="uid://domotr7utemuc"]
+
+[sub_resource type="Gradient" id="Gradient_ds1xh"]
+offsets = PackedFloat32Array(0, 0.585526)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0y1v6"]
+gradient = SubResource("Gradient_ds1xh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bcnd0"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 0, 0)
+scale_min = 8.0
+scale_max = 12.0
+color = Color(0, 0.647059, 0.643137, 1)
+color_ramp = SubResource("GradientTexture1D_0y1v6")
+
+[sub_resource type="GDScript" id="GDScript_u6hsj"]
+script/source = "extends GPUParticles2D
+@onready var meleesum = get_tree().get_first_node_in_group(\"meleesum\")
+@onready var rangedsum = get_tree().get_first_node_in_group(\"rangedsum\")
+@onready var magicsum = get_tree().get_first_node_in_group(\"magicsum\")
+@onready var armorsum = get_tree().get_first_node_in_group(\"armorsum\")
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	emitting = true
+	if get_parent() == meleesum:
+		process_material.set_color(\"ff6e4a\")
+	if get_parent() == rangedsum:
+		process_material.set_color(\"6ab675\")
+	if get_parent() == magicsum:
+		process_material.set_color(\"48aedd\")
+	if get_parent() == armorsum:
+		process_material.set_color(\"b8d5f7\")
+	if get_parent().get(\"weapon_type\") == \"Melee\":
+		process_material.set_color(\"ff6e4a\")
+	await get_node(\"Timer\").timeout
+	get_parent().remove_child(self)
+	queue_free()
+"
+
+[node name="GPUParticles2D" type="GPUParticles2D"]
+position = Vector2(32, 24)
+emitting = false
+process_material = SubResource("ParticleProcessMaterial_bcnd0")
+one_shot = true
+explosiveness = 0.91
+trail_lifetime = 0.15
+trail_sections = 10
+script = SubResource("GDScript_u6hsj")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true

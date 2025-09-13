@@ -1,0 +1,61 @@
+[gd_scene load_steps=4 format=3 uid="uid://ystkq3ikjuo"]
+
+[ext_resource type="Texture2D" uid="uid://deai7iwxo3fbj" path="res://Textures/symbols_textures/SkullSplitterAxe.png" id="1_1kflg"]
+[ext_resource type="AudioStream" uid="uid://dds2vfsvs3sbu" path="res://Sounds/Effects/execute.mp3" id="2_mynv0"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"SKULLSPLITTER_NAME\")
+var rarity = tr(\"LEGENDARY_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 30
+var desc = tr(\"SKULLSPLITTER_DESC\")
+var calc_priority = 13
+var effect_priority = 1
+var weapon_type = \"Melee\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+
+func effect():
+	if Globals.game.get(\"enemy\").get(\"current_health\") < Globals.game.get(\"enemy\").get(\"max_health\")*0.3 and Globals.game.get(\"boss_encounter\") == false:
+		Globals.game.get(\"enemy\").set(\"current_health\", 0)
+		$Sprite2D/Control/executesfx.play()
+	effect_anim()
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func calculate():
+	
+	if value + modifier > 0:
+		calc_anim()
+		return value + modifier
+	if value + modifier <= 0:
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="Skullsplitteraxe" type="Control" groups=["axe", "melee", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_1kflg")
+
+[node name="Control" type="Control" parent="Sprite2D"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="executesfx" type="AudioStreamPlayer" parent="Sprite2D/Control" groups=["sound_effect"]]
+stream = ExtResource("2_mynv0")
+volume_db = -20.0
+pitch_scale = 0.78

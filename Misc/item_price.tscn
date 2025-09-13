@@ -1,0 +1,78 @@
+[gd_scene load_steps=5 format=3 uid="uid://bfewo365ehqkr"]
+
+[ext_resource type="Script" uid="uid://drdout6fcnccb" path="res://Misc/item_price.gd" id="1_7auf7"]
+[ext_resource type="Texture2D" uid="uid://6o3l5qwctrmx" path="res://Textures/misc_textures/coin_icon.png" id="2_r5gg2"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cr3wk"]
+texture = ExtResource("2_r5gg2")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chpbj"]
+bg_color = Color(0.745098, 0.129412, 0.105882, 1)
+border_color = Color(0, 0, 0, 1)
+
+[node name="ItemPrice" type="Control" groups=["item_price"]]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -574.0
+offset_top = -331.0
+offset_right = -574.0
+offset_bottom = -331.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_7auf7")
+
+[node name="Price" type="Label" parent="." groups=["price"]]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -9.0
+offset_right = 20.0
+offset_bottom = 9.0
+pivot_offset = Vector2(8, 8)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.85098, 0.360784, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 13
+theme_override_font_sizes/font_size = 30
+text = "20"
+vertical_alignment = 1
+
+[node name="Coin" type="Panel" parent="Price"]
+layout_mode = 0
+offset_left = -38.0
+offset_top = 7.0
+offset_right = -6.0
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_cr3wk")
+
+[node name="DiscountCross" type="Panel" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.780392)
+layout_mode = 0
+offset_left = 38.0
+offset_right = 43.0
+offset_bottom = 63.0
+rotation = 1.15541
+theme_override_styles/panel = SubResource("StyleBoxFlat_chpbj")
+
+[node name="DiscountPrice" type="Label" parent="." groups=["price"]]
+visible = false
+layout_mode = 0
+offset_left = 14.0
+offset_top = -40.0
+offset_right = 53.0
+offset_bottom = 7.0
+pivot_offset = Vector2(8, 8)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.545098, 0.87451, 0.345098, 1)
+theme_override_colors/font_outline_color = Color(0.121569, 0.188235, 0.0235294, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 30
+text = "10"
+vertical_alignment = 1

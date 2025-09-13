@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://dw4dygthfxm03"]
+
+[ext_resource type="Texture2D" uid="uid://iplhtqp010ns" path="res://Textures/symbols_textures/banechakram.png" id="1_i3h7v"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"BANE_CHAKRAM_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 8
+var desc = tr(\"BANE_CHAKRAM_DESC\")
+var calc_priority = 26
+var weapon_type = \"Ranged\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+		
+func calculate():
+	if value + modifier > 0:
+		calc_anim()
+		Globals.game.add_status_enemy(tr(\"POISON_NAME\"), 6)
+		return value + modifier
+	if value + modifier <= 0:
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="Bane Chakram" type="Control" groups=["ranged", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_i3h7v")

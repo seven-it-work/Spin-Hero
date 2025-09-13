@@ -1,0 +1,173 @@
+[gd_scene load_steps=19 format=3 uid="uid://hl5a7vyqh02"]
+
+[ext_resource type="Texture2D" uid="uid://bgqlmt6k6vbv4" path="res://Textures/enemies_textures/Stage 3/Mummy Sprite Sheet.png" id="1_j4uxd"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_1dvwx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twgxj"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqhr7"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gr5xk"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wp3y5"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xruf"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gs4nx"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kou6p"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knuhp"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5tcq5"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0p6oc"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cahk"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(128, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ylwa4"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wf203"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxetk"]
+atlas = ExtResource("1_j4uxd")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twgxj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sqhr7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gr5xk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wp3y5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xruf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gs4nx")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kou6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_knuhp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5tcq5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0p6oc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5cahk")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ylwa4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wf203")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxetk")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"CURSED_MUMMY_NAME\")
+var max_health:int = 26
+var current_health:int
+var intent_pos_y = 200
+
+var attacking = true
+var base_damage:int = 7
+var damage:int
+
+var blocking = false
+var base_armor_gain = 0
+var armor = 0
+
+var buffing = false
+var buff_type = \"\"
+var buff_amount = 0
+var buff = 1
+
+var debuffing = true
+var debuff_type = tr(\"WEAKNESS_NAME\")
+var debuff_amount = 3
+var debuff = 1
+
+var attack_pattern = 0
+
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="Mummy" type="AnimatedSprite2D"]
+position = Vector2(8, -32)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.540587
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_1dvwx")
+volume_db = -25.073
+pitch_scale = 0.95

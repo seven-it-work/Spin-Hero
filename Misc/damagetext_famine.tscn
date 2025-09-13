@@ -1,0 +1,55 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwrepcy1ot4ea"]
+
+[sub_resource type="GDScript" id="GDScript_exlau"]
+script/source = "extends Label
+@onready var particle = preload(\"res://Misc/damage_add_particle.tscn\")
+@onready var timer = get_node(\"Timer\")
+@onready var meleesum = get_tree().get_first_node_in_group(\"meleesum\")
+@onready var game = get_tree().get_first_node_in_group(\"game\")
+func _ready():
+	var type = get_parent().weapon_type
+	var randint = randf_range(0.3,0.3)
+	var legend_sword 
+	for column in game.columns:
+		for child in column.get_children():
+			if child.get(\"symbol_name\") == tr(\"FAMINE_NAME\"):
+				legend_sword = child
+	if type == \"Melee\":
+		add_theme_color_override(\"font_color\", \"ff6e4a\")
+		await timer.timeout
+		var tweenmove = create_tween()
+		tweenmove.tween_property(self, \"global_position\", legend_sword.global_position, randint).set_trans(Tween.TRANS_SINE)
+		await tweenmove.finished
+		legend_sword.add_child(particle.instantiate())
+		legend_sword.set(\"modifier\", legend_sword.get(\"modifier\") + int(self.text))
+	queue_free()
+	
+"
+
+[node name="damagetext" type="Label"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -584.0
+offset_top = -348.0
+offset_right = -569.0
+offset_bottom = -299.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(160, -112)
+size_flags_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 30
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = SubResource("GDScript_exlau")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+autostart = true

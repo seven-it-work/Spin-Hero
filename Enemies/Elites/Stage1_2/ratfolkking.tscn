@@ -1,0 +1,222 @@
+[gd_scene load_steps=22 format=3 uid="uid://fytp23dkhe6v"]
+
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_c0op7"]
+[ext_resource type="Texture2D" uid="uid://d3i0wh00myn01" path="res://Textures/enemies_textures/Misc Enemies/Ratfolk King Sprite Sheet.png" id="2_mdryj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hm2q6"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(0, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdsvg"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(64, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubd68"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(128, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_565qu"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(192, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uj10i"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(256, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30b20"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(320, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jahh"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(384, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tphfe"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(0, 160, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2mab"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(64, 160, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ym7o"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(128, 160, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hytn"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(192, 160, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kn503"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(256, 160, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43xfa"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(320, 160, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p6uvb"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p6rhw"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ig6w"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqo3r"]
+atlas = ExtResource("2_mdryj")
+region = Rect2(192, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hm2q6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdsvg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ubd68")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_565qu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uj10i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30b20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jahh")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tphfe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2mab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ym7o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hytn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kn503")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43xfa")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p6uvb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p6rhw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ig6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqo3r")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 10.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"RATFOLK_KING_NAME\")
+var max_health:int = 45
+var current_health:int
+var intent_pos_y = 150
+
+var attacking = true
+var base_damage:int = 5
+var damage:int
+
+var blocking = true
+var base_armor_gain = 5
+var armor = 0
+var fortified = false
+
+var buffing = false
+var buff_type = tr(\"REGENERATION_NAME\")
+var buff_amount = 10
+var buff = 1
+
+var debuffing = false
+var debuff_type = tr(\"FRAIL_NAME\")
+var debuff_amount = 5
+var debuff = 1
+
+var attack_pattern = 0
+
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func calc_intent():
+	if attack_pattern % 4 == 0:
+		attacking = true
+		blocking = true
+		buffing = false
+		debuffing = false
+	if attack_pattern % 4 == 1:
+		attacking = true
+		blocking = true
+		buffing = false
+		debuffing = false
+	if attack_pattern % 4 == 2:
+		attacking = true
+		blocking = true
+		buff_type = tr(\"REGENERATION_NAME\")
+		buff_amount = 10
+		buffing = true
+	if attack_pattern % 4 == 3:
+		attacking = true
+		blocking = false
+		buff_type = tr(\"RAGE_NAME\")
+		buff_amount = 3
+		buffing = true
+		
+	attack_pattern += 1
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="RatfolkKing" type="AnimatedSprite2D"]
+position = Vector2(0, -24)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Attack"
+autoplay = "Idle"
+frame = 6
+frame_progress = 1.0
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_c0op7")
+volume_db = -25.073
+pitch_scale = 0.95

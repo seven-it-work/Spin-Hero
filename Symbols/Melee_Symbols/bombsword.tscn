@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://bu5fhagt4x00f"]
+
+[ext_resource type="Texture2D" uid="uid://crf0ub3m4t1gy" path="res://Textures/symbols_textures/bombersword.png" id="1_qg3ax"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"BOMBSWORD_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 5
+var desc = tr(\"BOMBSWORD_DESC\")
+var calc_priority = 15
+var weapon_type = \"Melee\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+
+func calculate():
+	if value + modifier > 0:
+		var random_bomb_chance = randi_range(1,4)
+		if random_bomb_chance == 1: Globals.game.add_item(load(\"res://Symbols/Misc_Symbols/bomb.tscn\").instantiate())
+		calc_anim()
+		return value + modifier
+	if value + modifier <= 0:
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="Bombsword" type="Control" groups=["melee", "sword", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_qg3ax")

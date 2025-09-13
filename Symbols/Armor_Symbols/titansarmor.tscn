@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqoydxlckh7kw"]
+
+[ext_resource type="Texture2D" uid="uid://drpi3lmx0grf5" path="res://Textures/symbols_textures/titansarmor.png" id="1_dc1bt"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"TITANS_ARMOR_NAME\")
+var rarity = tr(\"LEGENDARY_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 20
+var desc = tr(\"TITANS_ARMOR_DESC\")
+var calc_priority = 45
+var weapon_type = \"Armor\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+func calculate():
+	Globals.game.add_status_player(tr(\"FORTIFIED_NAME\"), 1)
+	calc_anim()
+	return value + modifier
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func destroy_by_symbol():
+	Globals.game.destroy_symbol(self)
+"
+
+[node name="titansarmor" type="Control" groups=["armor", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1, -1)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_dc1bt")

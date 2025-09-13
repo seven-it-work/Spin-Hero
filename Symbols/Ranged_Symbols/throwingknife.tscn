@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3 uid="uid://cla08kdk4axak"]
+
+[ext_resource type="Texture2D" uid="uid://esiuf4647nj0" path="res://Textures/symbols_textures/knife1.png" id="1_l0yje"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"THROWING_KNIFE_NAME\")
+var rarity = tr(\"COMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 2
+var desc = tr(\"THROWING_KNIFE_DESC\")
+var calc_priority = 25
+var weapon_type = \"Ranged\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var stacking = true
+var stack_name = \"Throwing Knife\"
+var stacks = 1
+var max_stacks = 5
+@onready var next_stack = load(\"res://Symbols/xOther_Symbols/throwingknives2.tscn\").instantiate()
+	
+func calculate():
+	calc_anim()
+	Globals.game.add_status_enemy(tr(\"BLEEDING_NAME\"), 2)
+	return value + modifier
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func destroy_by_symbol():
+	Globals.game.destroy_symbol(self)
+"
+
+[node name="ThrowingKnife" type="Control" groups=["ranged", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.25, 2.5)
+texture = ExtResource("1_l0yje")

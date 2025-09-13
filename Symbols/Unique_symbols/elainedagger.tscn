@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3 uid="uid://b2vv3ybr0kqqt"]
+
+[ext_resource type="Texture2D" uid="uid://od0s5k06ko2x" path="res://Textures/symbols_textures/tile026.png" id="1_52603"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"ELAINE_DAGGER_NAME\")
+var rarity = tr(\"UNIQUE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 5
+var base_value = value
+var desc = tr(\"ELAINE_DAGGER_DESC\")
+var calc_priority = 15
+var weapon_type = \"Ranged\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var perm_modifier = 0
+
+@onready var perm_modifier_indicator = $Sprite2D/PermModifier
+
+func _process(_delta):
+	if perm_modifier == 0:
+		perm_modifier_indicator.visible = false
+	if perm_modifier > 0:
+		perm_modifier_indicator.visible = true
+		perm_modifier_indicator.text = \"+\" + str(perm_modifier)
+	if Globals.game: perm_modifier = floor(Globals.game.get(\"gold_count\")/25)
+	value = base_value+perm_modifier
+
+func calculate():
+	calc_anim()
+	return value + modifier
+	
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+"
+
+[node name="Elainedagger" type="Control" groups=["ranged", "sword", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_52603")
+
+[node name="PermModifier" type="Label" parent="Sprite2D"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.2
+offset_top = -14.8
+offset_right = 16.8
+offset_bottom = 3.2
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.976471, 0.929412, 0.490196, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 10
+text = "0"

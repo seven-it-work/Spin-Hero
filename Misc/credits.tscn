@@ -1,0 +1,409 @@
+[gd_scene load_steps=14 format=3 uid="uid://dgipdoau8m3jo"]
+
+[ext_resource type="Texture2D" uid="uid://cpcfbdlcwvev0" path="res://Misc/SPHERE_STUDIOS_BLKTRANS_.png" id="1_2akke"]
+[ext_resource type="Texture2D" uid="uid://c1c5l5f062cs8" path="res://Misc/SpinHeroLogo.png" id="1_w230t"]
+[ext_resource type="Texture2D" uid="uid://bp25txgl2lhy0" path="res://Misc/Goblinz_Publishing_Green.png" id="2_4nmeg"]
+[ext_resource type="Texture2D" uid="uid://081xf3n3biya" path="res://Misc/LQ_Isologotipo_horizontal_color.png" id="3_oxnmq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vp0ed"]
+bg_color = Color(0.673619, 0.667045, 0.598193, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_ft8wt"]
+font_size = 24
+font_color = Color(0.419564, 0.826794, 0.872421, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cnfis"]
+font_size = 24
+font_color = Color(0.796399, 0.72829, 0.807083, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ofq8r"]
+font_size = 24
+font_color = Color(0.0590546, 0.751317, 0.467804, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ufqvi"]
+font_size = 24
+font_color = Color(0.199954, 0.830256, 0.752748, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_krirl"]
+font_size = 24
+font_color = Color(0.837271, 0.749889, 0.476285, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_scpdu"]
+resource_name = "Credits_Hide"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_mnxlo"]
+resource_name = "Credits_Scroll"
+length = 49.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 49),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(256, 8), Vector2(256, -6000)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 46.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Panel:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 46, 46.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 46.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yynol"]
+_data = {
+&"Credits_Hide": SubResource("Animation_scpdu"),
+&"Credits_Scroll": SubResource("Animation_mnxlo")
+}
+
+[node name="Credits" type="Control"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -384.0
+offset_top = 8.0
+offset_right = 384.0
+offset_bottom = 6113.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vp0ed")
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel"]
+position = Vector2(384, 613.029)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_w230t")
+
+[node name="Sphere Studios" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -352.0
+offset_top = -2171.5
+offset_right = 352.0
+offset_bottom = -1886.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "GAME STUDIO
+
+
+
+
+
+Lead Programmer, Game Design
+Wojciech Żukowski"
+label_settings = SubResource("LabelSettings_ft8wt")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Sphere Studios"]
+position = Vector2(352, 113.788)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("1_2akke")
+
+[node name="Assets" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -352.0
+offset_top = 2248.53
+offset_right = 352.0
+offset_bottom = 2533.53
+grow_horizontal = 2
+grow_vertical = 2
+text = "ASSETS
+
+Enemies Sprites
+Elthen
+
+Symbols Sprites
+Ivess
+
+"
+label_settings = SubResource("LabelSettings_cnfis")
+horizontal_alignment = 1
+
+[node name="Publisher" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -352.0
+offset_top = -1807.47
+offset_right = 352.0
+offset_bottom = -910.471
+grow_horizontal = 2
+grow_vertical = 2
+text = "PUBLISHER
+
+
+
+
+Founder and President
+Johann Verbroucht
+
+Marketing Manager
+Cyndie Cazeaux-Corp
+
+Head of Business
+Galdric Borrat
+
+Line Designer
+Félix Moll
+
+Release Manager, QA Manager & Customer Support
+Thomas Grégoire
+
+Line Designer & QA Tester
+Nathan Parcaroli-Ruiz
+
+QA Tester
+Guillaume Laudillay"
+label_settings = SubResource("LabelSettings_ofq8r")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Publisher"]
+position = Vector2(336, 96)
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("2_4nmeg")
+
+[node name="Translation Team" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -352.0
+offset_top = -791.471
+offset_right = 352.0
+offset_bottom = 2193.53
+grow_horizontal = 2
+grow_vertical = 2
+text = "LOCALIZATION
+
+
+
+
+Localization Management
+Aurélie Perrin, Guido Di Carlo
+	
+English editing
+Katelyn Isaacson
+	
+Spanish (Spain) translation
+Yasmina Casado González
+
+Spanish (Spain) proofreading
+Tamara Morales
+
+Spanish (Spain) LQA
+Yasmina Casado González
+	
+German translation
+Niklas Horn
+
+German proofreading
+Christian Hoffmann
+
+German LQA
+Niklas Horn
+	
+French translation
+Lucie Teulières
+
+French proofreading
+Sarah Deville
+
+French LQA
+Lucie Teulières
+	
+Russian translation	
+Alexander Skazchenko
+
+Russian proofreading	
+Marianna Chernykh
+
+Russian LQA
+Alexander Skazchenko
+	
+Simplified Chinese translation
+Hannah Lu
+
+Simplified Chinese proofreading
+Albert Wei
+
+Simplified Chinese LQA
+Albert Wei
+	
+Japanese translation
+TMK
+
+Japanese proofreading
+Momoka Azuma
+
+Japanese LQA
+TMK
+	
+Korean translation
+Minseong Kim
+
+Korean proofreading
+Bada Im
+
+Korean LQA
+Bada Im
+	
+Traditional Chinese translation
+Alfred Lu 呂俊益
+
+Traditional Chinese proofreading
+Andy Tang 唐安迪
+
+Traditional Chinese LQA	
+Alfred Lu 呂俊益"
+label_settings = SubResource("LabelSettings_ufqvi")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Translation Team"]
+position = Vector2(352, 96)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("3_oxnmq")
+
+[node name="Special Thanks" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -352.0
+offset_top = 2611.71
+offset_right = 352.0
+offset_bottom = 3004.71
+grow_horizontal = 2
+grow_vertical = 2
+text = "Special Thanks
+
+Tester, Game Design
+Karol Samek
+
+Tester, Founding
+Piotr Żukowski
+
+Testers
+Kiszki, Milo, Węgorz, Pedro,  Pemanggang,  Yapkeen, Bartuś,
+Leonski, Busterowsky, Alsek,  Nieskiev, x2synergy"
+label_settings = SubResource("LabelSettings_krirl")
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_yynol")
+}

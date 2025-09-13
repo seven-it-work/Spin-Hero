@@ -1,0 +1,52 @@
+[gd_scene load_steps=3 format=3 uid="uid://f56l2vxx855s"]
+
+[ext_resource type="Texture2D" uid="uid://c8qer56odtwcm" path="res://Textures/symbols_textures/poisonedquiver.png" id="1_ft2j4"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"POISONED_QUIVER_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"POISONED_QUIVER_DESC\")
+var calc_priority = 23
+var weapon_type = \"Ranged\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+var ammo = 50
+
+func _process(_delta):
+	$Sprite2D/Ammo.text = str(ammo)
+	if ammo < 0:
+		ammo = 0
+
+func destroy_by_symbol():
+	Globals.game.destroy_symbol(self)
+"
+
+[node name="poisonedquiver" type="Control" groups=["arrow", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("1_ft2j4")
+
+[node name="Ammo" type="Label" parent="Sprite2D"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.5
+offset_top = -6.0
+offset_right = 10.5
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.223529, 0.521569, 0.278431, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "40"

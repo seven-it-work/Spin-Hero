@@ -1,0 +1,78 @@
+[gd_scene load_steps=3 format=3 uid="uid://b24ghhe0r0olk"]
+
+[ext_resource type="Texture2D" uid="uid://b7n2yblpivug6" path="res://Textures/symbols_textures/tile237.png" id="1_frj80"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"ARCANE_TOME_NAME\")
+var rarity = tr(\"EPIC_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 15
+var desc = tr(\"ARCANE_TOME_DESC\")
+var calc_priority = 33
+var weapon_type = \"Magic\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var mana_cost = 3
+
+var mana_consumed = 0
+@onready var counter = get_node(\"Sprite2D/Counter\")
+func _process(_delta):
+	counter.text = \"+\" + str(mana_consumed)
+	if mana_consumed <= 0:
+		$Sprite2D/Counter.visible = false
+	if mana_consumed > 0:
+		$Sprite2D/Counter.visible = true
+func calculate():
+	if Globals.game.max_mana >= mana_cost:
+		calc_anim()
+		Globals.game.set(\"max_mana\", int(Globals.game.max_mana - mana_cost))
+		mana_consumed += mana_cost
+		counter.visible = true
+		counter.text = \"+\" + str(mana_consumed)
+		modifier += mana_consumed
+		return value + modifier
+	else:
+		no_mana_anim()
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func no_mana_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	tween.chain().tween_property(self, \"rotation_degrees\", -10, 0.05)
+	tween.chain().tween_property(self, \"rotation_degrees\", 20, 0.1)
+	tween.chain().tween_property(self, \"rotation_degrees\", 0, 0.1)
+"
+
+[node name="arcanetome" type="Control" groups=["magic", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_frj80")
+
+[node name="Counter" type="Label" parent="Sprite2D"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.2
+offset_top = -15.2
+offset_right = 27.8
+offset_bottom = 2.8
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.337255, 0.498039, 0.890196, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "+34"

@@ -1,0 +1,62 @@
+[gd_scene load_steps=3 format=3 uid="uid://dc8mdqmylyh3n"]
+
+[ext_resource type="Texture2D" uid="uid://ba67srf1m774s" path="res://Textures/symbols_textures/tile094.png" id="1_01pes"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"MULTISHOT_BOW_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 15
+var desc = tr(\"MULTISHOT_BOW_DESC\")
+var calc_priority = 26
+var weapon_type = \"Ranged\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+var arrow_count = 0
+
+func calculate():
+	arrow_count = 0
+	calc_anim()
+	check_adjacent(\"arrow\")
+	if arrow_count > 0:
+		return (value + modifier)*arrow_count
+	if arrow_count == 0:
+		return 0 
+
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func check_adjacent(group:String):
+	var selected_group = get_tree().get_nodes_in_group(group)
+	for symbol in selected_group:
+		if global_position.distance_to(symbol.global_position) < 140 and global_position != symbol.global_position:
+			if symbol.get_parent() in Globals.game.columns:
+				if symbol.get(\"ammo\") > 1:
+					arrow_count += 2
+					symbol.set(\"ammo\", symbol.get(\"ammo\") - 2)
+				if symbol.get(\"ammo\") == 1:
+					arrow_count += 1
+					symbol.set(\"ammo\", symbol.get(\"ammo\") - 1)
+					
+				if symbol.get(\"symbol_name\") == tr(\"POISONED_QUIVER_NAME\"):
+						Globals.game.add_status_enemy(tr(\"POISON_NAME\"), 2*arrow_count)
+						
+				if symbol.get(\"symbol_name\") == tr(\"RAINBOW_QUIVER_NAME\"):
+						var debuffs_name_array:Array = []
+						for status in Globals.all_debuffs:
+							debuffs_name_array.append(status.get(\"status_name\"))
+						Globals.game.add_status_enemy(str(debuffs_name_array.pick_random()), 1*arrow_count)
+				
+"
+
+[node name="MultishotBow" type="Control" groups=["ranged", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.25, 2.5)
+texture = ExtResource("1_01pes")
+offset = Vector2(-1, 0)

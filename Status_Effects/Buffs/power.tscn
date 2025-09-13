@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://cecbl25mmlfca"]
+
+[ext_resource type="Texture2D" uid="uid://b01konprhwgjb" path="res://Textures/status_textures/strengthicon.png" id="1_3xksk"]
+
+[sub_resource type="GDScript" id="GDScript_e2va5"]
+script/source = "extends Control
+var status_name = tr(\"POWER_NAME\")
+var desc = tr(\"POWER_DESC\")
+var status_count = 0
+
+func _process(_delta):
+	$Counter.text = str(status_count)
+"
+
+[node name="Strength" type="Control" groups=["status"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_e2va5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_3xksk")
+
+[node name="Counter" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_right = 157.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.752941, 0.741176, 0.752941, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 64
+text = "2"
+horizontal_alignment = 1

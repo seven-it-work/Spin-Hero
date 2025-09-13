@@ -1,0 +1,96 @@
+[gd_scene load_steps=5 format=3 uid="uid://bevqjma4pq4hc"]
+
+[ext_resource type="Texture2D" uid="uid://8bdp0n16opxh" path="res://Textures/status_textures/bleedingicon.png" id="1_f2txb"]
+[ext_resource type="AudioStream" uid="uid://cdewi5ud8lj5m" path="res://Sounds/Effects/magicsfc.mp3" id="2_k332m"]
+[ext_resource type="AudioStream" uid="uid://b6hl8mjq5l52f" path="res://Sounds/Effects/bleedingsfx.mp3" id="3_hisrw"]
+
+[sub_resource type="GDScript" id="GDScript_e2va5"]
+script/source = "extends Control
+var status_name = tr(\"BLEEDING_NAME\")
+var desc = tr(\"BLEEDING_DESC\")
+var status_type = \"debuff\"
+var enemy
+var player
+var status_count = 0
+
+func _process(_delta):
+	get_node(\"Counter\").text = str(status_count)
+	enemy = Globals.game.get(\"enemy\")
+	player = Globals.game
+	
+func trigger_bleed():
+	if get_parent() and get_parent().name == \"StatusEffectsEnemy\":
+		enemy.set(\"current_health\", enemy.get(\"current_health\") - status_count)
+		trigger_anim()
+		Globals.game.animation.play(\"enemy_hurt\")
+		status_count -= 1
+		
+		Globals.game.set(\"stat_bleeding_damage_dealt\", Globals.game.get(\"stat_bleeding_damage_dealt\") + status_count)
+		
+		if status_count <= 0:
+			get_parent().remove_child(self)
+			queue_free()
+	if get_parent() and get_parent().name == \"StatusEffectsPlayer\":
+		player.set(\"current_health\", player.get(\"current_health\") - status_count)
+		trigger_anim()
+		status_count -= 1
+		
+		Globals.game.set(\"stat_total_damage_taken\", Globals.game.get(\"stat_total_damage_taken\") + status_count)
+		
+		if status_count <= 0:
+			get_parent().remove_child(self)
+			queue_free()
+func trigger_anim():
+	var tween = create_tween()
+	$bleedingSFX.play()
+	tween.tween_property(self, \"scale\", scale*1.4, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func enemy_debuff_anim():
+	$enemydebuff.play()
+	var tween = create_tween()
+	tween.tween_property(Globals.game.currentenemy, \"modulate\", Color(0.2,1,0.2,1), 0.05)
+	tween.tween_property(Globals.game.currentenemy, \"scale\", Vector2(1.2, 1.2), 0.1)
+	tween.chain().tween_property(Globals.game.currentenemy, \"modulate\", Color(1,1,1,1), 0.15)
+	tween.chain().tween_property(Globals.game.currentenemy, \"scale\", Vector2(1, 1), 0.1)
+	
+"
+
+[node name="Bleeding" type="Control" groups=["status"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_e2va5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_f2txb")
+
+[node name="Counter" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_right = 151.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.752941, 0.741176, 0.752941, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 64
+text = "2"
+horizontal_alignment = 1
+
+[node name="enemydebuff" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_k332m")
+volume_db = -20.0
+pitch_scale = 1.13
+
+[node name="bleedingSFX" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("3_hisrw")
+volume_db = -20.0
+pitch_scale = 1.17

@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://1bsj3wb4xr5u"]
+
+[ext_resource type="Texture2D" uid="uid://ngdfa3kdi306" path="res://Textures/symbols_textures/tile039.png" id="1_1of1e"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"IRON_AXE_NAME\")
+var rarity = tr(\"COMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 5
+var desc = tr(\"IRON_AXE_DESC\")
+var calc_priority = 15
+var weapon_type = \"Melee\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var axe_one_time_trigger = false
+
+func calculate():
+	if axe_one_time_trigger == false: check_adjacent(\"axe\")
+	show_modifier()
+	if value + modifier > 0:
+		calc_anim()
+		return value + modifier
+	if value + modifier <= 0:
+		return 0
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func check_adjacent(group:String):
+	axe_one_time_trigger = true
+	var selected_group = get_tree().get_nodes_in_group(group)
+	for symbol in selected_group:
+		if global_position.distance_to(symbol.global_position) < 140 and global_position != symbol.global_position:
+			if symbol.get_parent() in Globals.game.columns:
+				modifier += 2
+				
+func show_modifier():
+	if modifier > 0:
+		var modifiertext = Globals.modifier_text.duplicate()
+		var modifier_found = false
+		for child in get_children():
+			if child.name ==\"modifier_text\":
+				modifier_found = true
+				child.text = \"+\"+str(modifier)
+		if modifier_found == false:
+			add_child(modifiertext)
+			modifiertext.global_position = global_position + Vector2(5,-45)
+			modifiertext.text = \"+\"+str(modifier)
+"
+
+[node name="IronAxe" type="Control" groups=["axe", "melee", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_1of1e")

@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3 uid="uid://baqqcnd5ax5bv"]
+
+[ext_resource type="Texture2D" uid="uid://df15iwh4ou8l5" path="res://Textures/symbols_textures/manablade.png" id="1_xc8u2"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"SPELL_BLADE_NAME\")
+var rarity = tr(\"UNCOMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 8
+var desc = tr(\"SPELL_BLADE_DESC\")
+var calc_priority = 15
+var effect_priority = 2
+var weapon_type = \"Melee\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var mana_value = 4
+
+func effect():
+	Globals.game.set(\"current_mana\", int(Globals.game.current_mana + mana_value))
+	var manatext = Globals.mana_text.duplicate()
+	add_child(manatext)
+	manatext.global_position = global_position - Vector2(70,22)
+	effect_anim()
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+
+func calculate():
+	if value + modifier > 0:
+		calc_anim()
+		return value + modifier
+	if value + modifier <= 0:
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="SpellBlade" type="Control" groups=["melee", "sword", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_xc8u2")

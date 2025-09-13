@@ -1,0 +1,181 @@
+[gd_scene load_steps=20 format=3 uid="uid://cf4ixdudau2qt"]
+
+[ext_resource type="Texture2D" uid="uid://0e6mqgfhphee" path="res://Textures/enemies_textures/Stage 1/Fungal Monster Sprite Sheet.png" id="1_ha105"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_dcsxi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjyvp"]
+atlas = ExtResource("1_ha105")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86m30"]
+atlas = ExtResource("1_ha105")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfo0a"]
+atlas = ExtResource("1_ha105")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umox0"]
+atlas = ExtResource("1_ha105")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4vu2"]
+atlas = ExtResource("1_ha105")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mx7iu"]
+atlas = ExtResource("1_ha105")
+region = Rect2(0, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mfk6"]
+atlas = ExtResource("1_ha105")
+region = Rect2(32, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sfp8x"]
+atlas = ExtResource("1_ha105")
+region = Rect2(64, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7vg7"]
+atlas = ExtResource("1_ha105")
+region = Rect2(96, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ib30"]
+atlas = ExtResource("1_ha105")
+region = Rect2(128, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxpfd"]
+atlas = ExtResource("1_ha105")
+region = Rect2(160, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyjrt"]
+atlas = ExtResource("1_ha105")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dnjpo"]
+atlas = ExtResource("1_ha105")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dssj5"]
+atlas = ExtResource("1_ha105")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtc3t"]
+atlas = ExtResource("1_ha105")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjyvp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86m30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfo0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_umox0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4vu2")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mx7iu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mfk6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sfp8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e7vg7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ib30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxpfd")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cyjrt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dnjpo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dssj5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtc3t")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 7.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"FUNGAL_MONSTER_NAME\")
+var max_health:int = 22
+var current_health:int
+var intent_pos_y = 150
+
+var attacking = true
+var base_damage:int = 3
+var damage:int
+
+var blocking = false
+var base_armor_gain = 0
+var armor = 0
+
+var buffing = false
+var buff_type = \"\"
+var buff_amount = 0
+var buff = 1
+
+var debuffing = true
+var debuff_type = tr(\"POISON_NAME\")
+var debuff_amount = 3
+var debuff = 1
+
+var attack_pattern = 0
+
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="FungalMonster" type="AnimatedSprite2D"]
+position = Vector2(0, -32)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Attack"
+autoplay = "Idle"
+frame = 4
+frame_progress = 1.0
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_dcsxi")
+volume_db = -25.073
+pitch_scale = 0.95

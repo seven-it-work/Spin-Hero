@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://h4i4th2apc28"]
+
+[ext_resource type="Texture2D" uid="uid://dov2pxcr30ft7" path="res://Textures/symbols_textures/shardmana.png" id="1_0b354"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"MANA_SHARD_NAME\")
+var rarity = tr(\"UNCOMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"MANA_SHARD_DESC\")
+var calc_priority = 5
+var effect_priority = 3
+var weapon_type = \"Misc\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var manashard_count = 0
+	
+func effect():
+	effect_anim()
+	manashard_count = 0
+	check_adjacent(\"manashard\")
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func check_adjacent(group:String):
+	var selected_group = get_tree().get_nodes_in_group(group)
+	for symbol in selected_group:
+		if symbol.get_parent() in Globals.game.columns:
+			manashard_count += 1
+
+func calculate():
+	if manashard_count >= 2:
+		Globals.game.set(\"max_mana\", Globals.game.get(\"max_mana\") + 20)
+		Globals.game.set(\"current_mana\", Globals.game.get(\"current_mana\") + 20)
+		destroy_by_symbol()
+		return 0
+	if manashard_count < 2:
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func destroy_by_symbol():
+	Globals.game.destroy_symbol(self)
+"
+
+[node name="LifeShard" type="Control" groups=["manashard", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.25, 2.5)
+texture = ExtResource("1_0b354")

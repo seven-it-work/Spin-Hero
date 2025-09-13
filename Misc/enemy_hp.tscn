@@ -1,0 +1,91 @@
+[gd_scene load_steps=6 format=3 uid="uid://bmtebk0styb66"]
+
+[ext_resource type="Texture2D" uid="uid://o0vt2dtmn4sk" path="res://Textures/misc_textures/enemyhpbarempty.png" id="1_fknbb"]
+[ext_resource type="Script" uid="uid://doaib3022i3s7" path="res://Misc/enemy_hp.gd" id="2_8gsnd"]
+[ext_resource type="Texture2D" uid="uid://bo1xpt2aflr3s" path="res://Textures/misc_textures/enemyhpbar.png" id="2_ry0bj"]
+[ext_resource type="Texture2D" uid="uid://j8jq45gnomoe" path="res://Textures/misc_textures/damageindicatorenemy.png" id="4_tsoeu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iplec"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.470588)
+shadow_size = 2
+
+[node name="EnemyHP" type="TextureProgressBar"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0001
+offset_top = 152.0
+offset_right = -8.00012
+offset_bottom = 158.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+pivot_offset = Vector2(24.3787, 3.07833)
+value = 70.0
+stretch_margin_left = 9
+texture_progress = ExtResource("2_ry0bj")
+script = ExtResource("2_8gsnd")
+
+[node name="shadow" type="Panel" parent="."]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 47.0
+offset_bottom = 6.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_iplec")
+
+[node name="UnderBar" type="TextureProgressBar" parent="."]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+texture_under = ExtResource("1_fknbb")
+
+[node name="DamageIndicator" type="TextureProgressBar" parent="."]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -3.0
+offset_right = 24.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 80.0
+texture_progress = ExtResource("4_tsoeu")
+
+[node name="healthnumber" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 194.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.2, 0.2)
+theme_override_colors/font_color = Color(0.823529, 0.823529, 0.823529, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 20
+text = "16/16"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true

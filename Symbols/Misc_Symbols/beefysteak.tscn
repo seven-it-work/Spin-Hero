@@ -1,0 +1,76 @@
+[gd_scene load_steps=3 format=3 uid="uid://hbuk2r4c0fyi"]
+
+[ext_resource type="Texture2D" uid="uid://c72ufo2rydi3s" path="res://Textures/symbols_textures/steak1.png" id="1_f7cnx"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"BEEFY_STEAK_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 8
+var uses = 3
+var desc = tr(\"BEEFY_STEAK_DESC\")
+var effect_priority = 2
+var weapon_type = \"Misc\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var image_counter = 0
+
+var images = [\"res://Textures/symbols_textures/steak1.png\",\"res://Textures/symbols_textures/steak2.png\",\"res://Textures/symbols_textures/steak3.png\"]
+func _process(_delta):
+	$Sprite2D/UsesCounter.text = str(uses)
+	$Sprite2D.texture = load(images[image_counter])
+	
+func effect():
+	if uses > 0 and (Globals.game.get(\"max_health\") - Globals.game.get(\"current_health\")) < value:
+		full_hp_anim()
+	if uses > 0 and (Globals.game.get(\"max_health\") - Globals.game.get(\"current_health\")) >= value:
+		effect_anim()
+		Globals.game.add_status_player(tr(\"POWER_NAME\"), 1)
+		uses -= 1
+		image_counter += 1
+		Globals.game.set(\"current_health\", int(Globals.game.current_health + value))
+	if uses <= 0:
+		Globals.game.destroy_symbol(self)
+	
+	
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func full_hp_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	tween.chain().tween_property(self, \"rotation_degrees\", -5, 0.05)
+	tween.chain().tween_property(self, \"rotation_degrees\", 10, 0.1)
+	tween.chain().tween_property(self, \"rotation_degrees\", 0, 0.1)
+"
+
+[node name="beefysteak" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_f7cnx")
+
+[node name="UsesCounter" type="Label" parent="Sprite2D"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.4
+offset_top = -13.9
+offset_right = 15.6
+offset_bottom = 4.1
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.807843, 0.815686, 0.796078, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "3"
+vertical_alignment = 1

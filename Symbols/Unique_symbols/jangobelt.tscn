@@ -1,0 +1,91 @@
+[gd_scene load_steps=3 format=3 uid="uid://b0vgbp05wr4eo"]
+
+[ext_resource type="Texture2D" uid="uid://bvxf2kit0b6c" path="res://Textures/symbols_textures/jangobelt.png" id="1_duu5f"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"JANGO_BELT_NAME\")
+var rarity = tr(\"UNIQUE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var base_value = value
+var desc = tr(\"JANGO_BELT_DESC\")
+var calc_priority = 45
+var effect_priority = 3
+var weapon_type = \"Misc\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var perm_modifier = 0
+
+@onready var perm_modifier_indicator = $Sprite2D/PermModifier
+
+func _process(_delta):
+	if perm_modifier == 0:
+		perm_modifier_indicator.visible = false
+	if perm_modifier > 0:
+		perm_modifier_indicator.visible = true
+		perm_modifier_indicator.text = str(perm_modifier)
+		
+func effect():
+	effect_anim()
+	check_adjacent(\"magic\")
+	check_adjacent(\"melee\")
+	check_adjacent(\"ranged\")
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func check_adjacent(group:String):
+	var selected_group = get_tree().get_nodes_in_group(group)
+	for symbol in selected_group:
+		if global_position.distance_to(symbol.global_position) < 140 and global_position != symbol.global_position:
+			if perm_modifier > 0 and symbol.get_parent() in Globals.game.columns:
+				symbol.set(\"modifier\", symbol.get(\"modifier\")+perm_modifier)
+				var tween = create_tween()
+				tween.tween_property(symbol, \"scale\", symbol.scale*1.1, 0.1)
+				tween.chain().tween_property(symbol, \"scale\", Vector2(1, 1), 0.2)
+				var modifiertext = Globals.modifier_text.duplicate()
+				var modifier_found = false
+				for child in symbol.get_children():
+					if child.name ==\"modifier_text\":
+						modifier_found = true
+						child.text = \"+\"+str(symbol.get(\"modifier\"))
+				if modifier_found == false:
+					symbol.add_child(modifiertext)
+					modifiertext.global_position = symbol.global_position + Vector2(5,-45)
+					modifiertext.text = \"+\"+str(symbol.get(\"modifier\"))
+				
+func on_enemy_death():
+	if Globals.game.elite_encounter == true:
+		effect_anim()
+		perm_modifier += 2
+"
+
+[node name="JangoBelt" type="Control" groups=["armor", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1, -1)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_duu5f")
+
+[node name="PermModifier" type="Label" parent="Sprite2D"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.2
+offset_top = -16.4
+offset_right = 14.8
+offset_bottom = 1.6
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.745098, 0.741176, 0.741176, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "3"

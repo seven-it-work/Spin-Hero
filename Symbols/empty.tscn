@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://dggqgeude6jp"]
+
+[ext_resource type="Texture2D" uid="uid://ds5y1xmlohcph" path="res://Textures/misc_textures/empty.png" id="1_o34ik"]
+
+[node name="Empty" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1.90735e-06, 1.90735e-06)
+scale = Vector2(4, 4)
+texture = ExtResource("1_o34ik")

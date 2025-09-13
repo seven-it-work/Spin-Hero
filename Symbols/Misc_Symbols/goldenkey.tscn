@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2pf5ykrxwffb"]
+
+[ext_resource type="Texture2D" uid="uid://dg43abpxneouk" path="res://Textures/symbols_textures/tile291.png" id="1_rclvm"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"GOLDEN_KEY_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"GOLDEN_KEY_DESC\")
+var effect_priority = 2
+var weapon_type = \"Misc\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var durability = 99
+
+"
+
+[node name="goldenkey" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_rclvm")

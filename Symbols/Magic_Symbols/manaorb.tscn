@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxy5maqfrbhbt"]
+
+[ext_resource type="Texture2D" uid="uid://c664l0qt6pbg8" path="res://Textures/symbols_textures/tile223.png" id="1_gq68y"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"MANA_ORB_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"MANA_ORB_DESC\")
+var calc_priority = 32
+var effect_priority = 2
+var weapon_type = \"Magic\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var mana_value = 10
+
+func effect():
+	Globals.game.set(\"current_mana\", int(Globals.game.current_mana + mana_value))
+	var manatext = Globals.mana_text.duplicate()
+	add_child(manatext)
+	manatext.global_position = global_position - Vector2(70,22)
+	Globals.game.set(\"max_mana\", int(Globals.game.max_mana + 1))
+	effect_anim()
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="ManaOrb" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_gq68y")
+offset = Vector2(0.5, -0.5)

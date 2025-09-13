@@ -1,0 +1,241 @@
+[gd_scene load_steps=27 format=3 uid="uid://cjcgpgiox776o"]
+
+[ext_resource type="Texture2D" uid="uid://cordgdr8q2gfq" path="res://Textures/enemies_textures/Stage 5/Griffin Sprite Sheet.png" id="1_xw3mr"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_imoqv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vsq45"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(480, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhr0x"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(576, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fejet"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(288, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vyst2"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(96, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kg5w4"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(192, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c77yb"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(288, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jy10"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(384, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bggl3"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(480, 192, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgxes"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(288, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xgta"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(576, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hq7v2"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(480, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58dhv"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(0, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wxdh"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(96, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xiu5"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(192, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7ah2"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(288, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1wus"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(384, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uofas"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(480, 576, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v41da"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(0, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28w3k"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(96, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hqm3"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(192, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_165k6"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(288, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rla42"]
+atlas = ExtResource("1_xw3mr")
+region = Rect2(384, 672, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vsq45")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhr0x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fejet")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vyst2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kg5w4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c77yb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5jy10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bggl3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgxes")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3xgta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hq7v2")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_58dhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wxdh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xiu5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7ah2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1wus")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uofas")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v41da")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_28w3k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hqm3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_165k6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rla42")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 8.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"SNOW_GRYPHON_NAME\")
+var max_health:int = 38
+var current_health:int
+var intent_pos_y = 90
+
+var attacking = true
+var base_damage:int = 7
+var damage:int
+
+var blocking = false
+var base_armor_gain = 0
+var armor = 0
+
+var buffing = true
+var buff_type = tr(\"RAGE_NAME\")
+var buff_amount = 3
+var buff = 1
+
+var debuffing = true
+var debuff_type = tr(\"FRAIL_NAME\")
+var debuff_amount = 5
+var debuff = 1
+
+var attack_pattern = 0
+
+func calc_intent():
+	if attack_pattern % 2 == 0:
+		attacking = true
+		debuffing = true
+		buffing = false
+	if attack_pattern % 2 == 1:
+		attacking = false
+		debuffing = false
+		buffing = true
+	
+	attack_pattern += 1
+	
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="Gryphon" type="AnimatedSprite2D"]
+position = Vector2(0, -72)
+scale = Vector2(4.5, 4.5)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.751814
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_imoqv")
+volume_db = -25.073
+pitch_scale = 0.95

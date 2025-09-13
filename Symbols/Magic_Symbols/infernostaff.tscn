@@ -1,0 +1,81 @@
+[gd_scene load_steps=3 format=3 uid="uid://cd53cthqq8ivd"]
+
+[ext_resource type="Texture2D" uid="uid://cvxbtq6e8gxiv" path="res://Textures/symbols_textures/InfernoWand.png" id="1_03tia"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"STAFF_OF_INFERNO_NAME\")
+var rarity = tr(\"EPIC_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 20
+var desc = tr(\"STAFF_OF_INFERNO_DESC\")
+var calc_priority = 39
+var weapon_type = \"Magic\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var mana_cost = 10
+var combat_modifier = 0
+
+func _process(_delta):
+	$Sprite2D/combatmodifier.text = \"+\"+str(combat_modifier)
+	if combat_modifier <= 0:
+		$Sprite2D/combatmodifier.visible = false
+	if combat_modifier > 0:
+		$Sprite2D/combatmodifier.visible = true
+
+func calculate():
+	if Globals.game.current_mana >= mana_cost:
+		for status in Globals.game.get(\"statuses_enemy\").get_children():
+			if status.get(\"status_name\") == tr(\"BURNING_NAME\"):
+				combat_modifier += 10
+		calc_anim()
+		Globals.game.set(\"current_mana\", int(Globals.game.current_mana - mana_cost))
+		return value + modifier + combat_modifier
+	else:
+		no_mana_anim()
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func no_mana_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	tween.chain().tween_property(self, \"rotation_degrees\", -10, 0.05)
+	tween.chain().tween_property(self, \"rotation_degrees\", 20, 0.1)
+	tween.chain().tween_property(self, \"rotation_degrees\", 0, 0.1)
+	
+func on_enemy_death():
+	combat_modifier = 0
+"
+
+[node name="InfernoStaff" type="Control" groups=["magic", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_03tia")
+
+[node name="combatmodifier" type="Label" parent="Sprite2D"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -5.6
+offset_right = 20.0
+offset_bottom = 12.4
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.92549, 0.431373, 0.176471, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "+14"
+horizontal_alignment = 2

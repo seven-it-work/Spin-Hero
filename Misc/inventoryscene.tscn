@@ -1,0 +1,967 @@
+[gd_scene load_steps=35 format=3 uid="uid://c6wio1csv3dcv"]
+
+[ext_resource type="StyleBox" uid="uid://co7h7k6gt8qr" path="res://Misc/baldwin_inv.tres" id="1_862ni"]
+[ext_resource type="Texture2D" uid="uid://beetphrdkjd3o" path="res://Textures/misc_textures/barb_icon.png" id="7_qy25w"]
+[ext_resource type="Script" uid="uid://b17mphn4bjhyj" path="res://addons/label_font_auto_sizer/label_auto_sizer.gd" id="8_wv74q"]
+[ext_resource type="Texture2D" uid="uid://ddie1lhqpbww3" path="res://Textures/character_passives/alaricheal.png" id="9_1f7jf"]
+[ext_resource type="PackedScene" uid="uid://c7aalfwrwxn8v" path="res://Misc/hp_bar.tscn" id="10_ddt8o"]
+[ext_resource type="PackedScene" uid="uid://cxdjrq87q4rvw" path="res://Misc/mana_bar.tscn" id="11_usu6b"]
+[ext_resource type="Texture2D" uid="uid://bnv51eqi2cfw1" path="res://Textures/misc_textures/gold_icon.png" id="12_3vv0q"]
+[ext_resource type="StyleBox" uid="uid://bac2ww6064ef" path="res://Styles/optionboxnormal.tres" id="13_uobp3"]
+[ext_resource type="StyleBox" uid="uid://bxg4bphbikrl5" path="res://Styles/optionboxhover.tres" id="14_338y8"]
+[ext_resource type="Texture2D" uid="uid://bplxc87fe3xpj" path="res://Textures/symbols_textures/tile000.png" id="15_2m4w5"]
+[ext_resource type="Texture2D" uid="uid://dcsa6eiee42yl" path="res://Textures/misc_textures/damageicon.png" id="16_8er1p"]
+
+[sub_resource type="GDScript" id="GDScript_ssgrx"]
+script/source = "extends Control
+
+var hovered_item
+@onready var tooltip = $Tooltip
+func _process(_delta):
+	show_tooltip_inv()
+	
+func update_display():
+	$AnimationPlayer.play(\"inv_show\")
+	#set inv color
+	
+	if Globals.selected_character == \"alaric\": $Inventory.add_theme_stylebox_override(\"panel\",load(\"res://Misc/alaric_inv.tres\"))
+	if Globals.selected_character == \"elaine\": $Inventory.add_theme_stylebox_override(\"panel\",load(\"res://Misc/elaine_inv.tres\"))
+	if Globals.selected_character == \"baldwin\": $Inventory.add_theme_stylebox_override(\"panel\",load(\"res://Misc/baldwin_inv.tres\"))
+	if Globals.selected_character == \"jango\": $Inventory.add_theme_stylebox_override(\"panel\",load(\"res://Misc/jango_inv.tres\"))
+	#remove items from inv
+	for symbol in $Inventory/VScrollBar/InventoryDisplayItems.get_children():
+		$Inventory/VScrollBar/InventoryDisplayItems.remove_child(symbol)
+		symbol.queue_free()
+	#add items to inv
+	for symbol in Globals.game.get(\"invitems\").get_children():
+		$Inventory/VScrollBar/InventoryDisplayItems.add_child(symbol.duplicate())
+		
+	$CharacterDisplay.texture = Globals.game.get_node(\"PlayerUITOP/CharacterDisplay\").texture
+	
+	$gold_counter/goldnumber.text = Globals.game.get_node(\"PlayerUITOP/gold_counter/goldnumber\").text
+	
+	for rune in $Runes/RunesSlots/RuneSlot1/DummyContainer.get_children():
+		$Runes/RunesSlots/RuneSlot1/DummyContainer.remove_child(rune)
+		rune.queue_free()
+	for rune in $Runes/RunesSlots/RuneSlot2/DummyContainer.get_children():
+		$Runes/RunesSlots/RuneSlot2/DummyContainer.remove_child(rune)
+		rune.queue_free()
+	for rune in $Runes/RunesSlots/RuneSlot3/DummyContainer.get_children():
+		$Runes/RunesSlots/RuneSlot3/DummyContainer.remove_child(rune)
+		rune.queue_free()
+		
+	for rune in Globals.game.get_node(\"PlayerUITOP/Runes/RunesSlots/RuneSlot1/DummyContainer\").get_children():
+		$Runes/RunesSlots/RuneSlot1/DummyContainer.add_child(rune.duplicate())
+	for rune in Globals.game.get_node(\"PlayerUITOP/Runes/RunesSlots/RuneSlot2/DummyContainer\").get_children():
+		$Runes/RunesSlots/RuneSlot2/DummyContainer.add_child(rune.duplicate())
+	for rune in Globals.game.get_node(\"PlayerUITOP/Runes/RunesSlots/RuneSlot3/DummyContainer\").get_children():
+		$Runes/RunesSlots/RuneSlot3/DummyContainer.add_child(rune.duplicate())
+		
+		
+	if Globals.selected_character == \"alaric\":
+		$MainPerk/Name1.modulate = \"ffbabb\"
+		$MainPerk/passive1.texture = load(\"res://Textures/character_passives/alaricheal.png\")
+		$MainPerk/Name1.text = tr(\"ALARIC_PASSIVE\")
+		$MainPerk/Desc1.text = tr(\"ALARIC_PASSIVE_TEXT\")
+		if Globals.selected_passive == 1:
+			$SecondaryPerk/Name1.text = tr(\"ALARIC_SECONDARY_PASSIVE1\")
+			$SecondaryPerk/Desc1.text = tr(\"ALARIC_SECONDARY_PASSIVE1_TEXT\")
+			$SecondaryPerk/passive1.texture = load(\"res://Textures/character_passives/alaricarmor.png\")
+		if Globals.selected_passive == 2:
+			$SecondaryPerk/Name1.text = tr(\"ALARIC_SECONDARY_PASSIVE2\")
+			$SecondaryPerk/Desc1.text = tr(\"ALARIC_SECONDARY_PASSIVE2_TEXT\")
+			$SecondaryPerk/passive1.texture = load(\"res://Textures/character_passives/alariccrusader.png\")
+		if Globals.selected_passive == 3:
+			$SecondaryPerk/Name1.text = tr(\"ALARIC_SECONDARY_PASSIVE3\")
+			$SecondaryPerk/Desc1.text = tr(\"ALARIC_SECONDARY_PASSIVE3_TEXT\")
+			$SecondaryPerk/passive1.texture = load(\"res://Textures/character_passives/alaricpact.png\")
+		
+	if Globals.selected_character == \"elaine\":
+		$MainPerk/Name1.modulate = \"e1d164\"
+		$MainPerk/passive1.texture = load(\"res://Textures/character_passives/elainegold.png\")
+		$MainPerk/Name1.text = tr(\"ELAINE_PASSIVE\")
+		$MainPerk/Desc1.text = tr(\"ELAINE_PASSIVE_TEXT\")
+		if Globals.selected_passive == 1:
+			$SecondaryPerk/Name1.text = tr(\"ELAINE_SECONDARY_PASSIVE1\")
+			$SecondaryPerk/Desc1.text = tr(\"ELAINE_SECONDARY_PASSIVE1_TEXT\")
+			$SecondaryPerk/passive1.texture = load(\"res://Textures/character_passives/elaineshops.png\")
+		if Globals.selected_passive == 2:
+			$SecondaryPerk/Name1.text = tr(\"ELAINE_SECONDARY_PASSIVE2\")
+			$SecondaryPerk/Desc1.text = tr(\"ELAINE_SECONDARY_PASSIVE2_TEXT\")
+			$SecondaryPerk/passive1.texture = load(\"res://Textures/character_passives/elainelockpick.png\")
+		if Globals.selected_passive == 3:
+			$SecondaryPerk/Name1.text = tr(\"ELAINE_SECONDARY_PASSIVE3\")
+			$SecondaryPerk/Desc1.text = tr(\"ELAINE_SECONDARY_PASSIVE3_TEXT\")
+			$SecondaryPerk/passive1.texture = load(\"res://Textures/character_passives/elaineecon.png\")
+	
+	if Globals.selected_character == \"baldwin\":
+		$MainPerk/Name1.modulate = \"ff5f6f\"
+		$MainPerk/passive1.texture = load(\"res://Textures/character_passives/baldwinlifesteal.png\")
+		$MainPerk/Name1.text = tr(\"BALDWIN_PASSIVE\")
+		$MainPerk/Desc1.text = tr(\"BALDWIN_PASSIVE_TEXT\") +\" (\" + str(10+(Globals.game.stage-1)*2) +\"%)\"
+		if Globals.selected_passive == 1:
+			$SecondaryPerk/Name1.text = tr(\"BALDWIN_SECONDARY_PASSIVE1\")
+			$SecondaryPerk/Desc1.text = tr(\"BALDWIN_SECONDARY_PASSIVE1_TEXT\")
+			$SecondaryPerk/passive1.texture = load(\"res://Textures/character_passives/baldwinoverheal.png\")
+		if Globals.selected_passive == 2:
+			$SecondaryPerk/Name1.text = tr(\"BALDWIN_SECONDARY_PASSIVE2\")
+			$SecondaryPerk/Desc1.text = tr(\"BALDWIN_SECONDARY_PASSIVE2_TEXT\")
+			$SecondaryPerk/passive1.texture = load(\"res://Textures/character_passives/baldwinstrength.png\")
+		if Globals.selected_passive == 3:
+			$SecondaryPerk/Name1.text = tr(\"BALDWIN_SECONDARY_PASSIVE3\")
+			$SecondaryPerk/Desc1.text = tr(\"BALDWIN_SECONDARY_PASSIVE3_TEXT\")
+			$SecondaryPerk/passive1.texture = load(\"res://Textures/character_passives/baldwindmgbuff.png\")
+		
+	if Globals.selected_character == \"jango\":
+		$MainPerk/Name1.modulate = \"c5918c\"
+		$MainPerk/passive1.texture = load(\"res://Textures/character_passives/jangoelites.png\")
+		$MainPerk/Name1.text = tr(\"JANGO_PASSIVE\")
+		$MainPerk/Desc1.text = tr(\"JANGO_PASSIVE_TEXT\")
+		if Globals.selected_passive == 1:
+			$SecondaryPerk/Name1.text = tr(\"JANGO_SECONDARY_PASSIVE1\")
+			$SecondaryPerk/Desc1.text = tr(\"JANGO_SECONDARY_PASSIVE1_TEXT\")
+			$SecondaryPerk/passive1.texture = load(\"res://Textures/character_passives/jangotrophy.png\")
+		if Globals.selected_passive == 2:
+			$SecondaryPerk/Name1.text = tr(\"JANGO_SECONDARY_PASSIVE2\")
+			$SecondaryPerk/Desc1.text = tr(\"JANGO_SECONDARY_PASSIVE2_TEXT\")
+			$SecondaryPerk/passive1.texture = load(\"res://Textures/character_passives/jangoambush.png\")
+		if Globals.selected_passive == 3:
+			$SecondaryPerk/Name1.text = tr(\"JANGO_SECONDARY_PASSIVE3\")
+			$SecondaryPerk/Desc1.text = tr(\"JANGO_SECONDARY_PASSIVE3_TEXT\")
+			$SecondaryPerk/passive1.texture = load(\"res://Textures/character_passives/jangotrap.png\")
+
+func _on_close_inv_button_pressed():
+	for symbol in $Inventory/VScrollBar/InventoryDisplayItems.get_children():
+		$Inventory/VScrollBar/InventoryDisplayItems.remove_child(symbol)
+		symbol.queue_free()
+	$AnimationPlayer.play(\"inv_hide\")
+
+func show_tooltip_inv():
+	for item_type in get_tree().get_nodes_in_group(\"symbol\"):
+		if get_global_mouse_position().distance_to(item_type.global_position) < 30:
+			hovered_item = item_type
+	if hovered_item and hovered_item != null and get_global_mouse_position().distance_to(hovered_item.global_position) < 30:
+		if visible == true and hovered_item.get_parent() and hovered_item.name != \"Empty\" and hovered_item.get_parent().get_parent() and hovered_item.get_parent().get_parent().get_parent().get_parent().name == \"InventoryScene\":
+				tooltip.visible = true
+				tooltip.global_position = hovered_item.global_position + Vector2(30, -120)
+				tooltip.get_node(\"Name\").text = hovered_item.get(\"symbol_name\")
+				tooltip.get_node(\"Rarity\").text = hovered_item.get(\"rarity\")
+				tooltip.get_node(\"Desc\").text = hovered_item.get(\"desc\")
+				tooltip.get_node(\"Value\").text = str(hovered_item.get(\"value\"))
+				tooltip.get_node(\"Sprite2D\").texture = hovered_item.get_child(0).texture
+
+				var raritytext = tooltip.get_node(\"Rarity\")
+				if raritytext.text == tr(\"COMMON_TEXT\"):
+					raritytext.label_settings.set_font_color(\"ababab\")
+				if raritytext.text == tr(\"UNCOMMON_TEXT\"):
+					raritytext.label_settings.set_font_color(\"4c9644\")
+				if raritytext.text == tr(\"RARE_TEXT\"):
+					raritytext.label_settings.set_font_color(\"5d8bf7\")
+				if raritytext.text == tr(\"EPIC_TEXT\"):
+					raritytext.label_settings.set_font_color(\"9050d8\")
+				if raritytext.text == tr(\"LEGENDARY_TEXT\"):
+					raritytext.label_settings.set_font_color(\"f68f37\")
+				if raritytext.text == tr(\"UNIQUE_TEXT\"):
+					raritytext.label_settings.set_font_color(\"f29e77\")
+					
+				if tooltip.get_node(\"Value\").text == str(0):
+					tooltip.get_node(\"Value\").text = \"\"
+					tooltip.get_node(\"Value\").position = Vector2(144, 138)
+				if int(tooltip.get_node(\"Value\").text) > 0:
+					tooltip.get_node(\"Value\").position = Vector2(126, 138)
+					
+				var damage_type_icon = tooltip.get_node(\"Value/Sprite2D\")
+				if hovered_item.get(\"weapon_type\") == \"Melee\":
+					damage_type_icon.set_texture(load(\"res://Textures/misc_textures/damageicon.png\"))
+				if hovered_item.get(\"weapon_type\") == \"Ranged\":
+					damage_type_icon.set_texture(load(\"res://Textures/misc_textures/rangeddamageicon.png\"))  
+				if hovered_item.get(\"weapon_type\") == \"Magic\":
+					damage_type_icon.set_texture(load(\"res://Textures/misc_textures/magicdamageicon.png\")) 
+				if hovered_item.get(\"weapon_type\") == \"Armor\":
+					damage_type_icon.set_texture(load(\"res://Textures/misc_textures/armoricon.png\"))
+				if hovered_item.get(\"weapon_type\") == \"Misc\":
+					damage_type_icon.set_texture(load(\"res://Textures/misc_textures/miscicon.png\"))
+	else:
+		tooltip.visible = false
+"
+
+[sub_resource type="Animation" id="Animation_dssis"]
+resource_name = "inv_hide"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_k3mch"]
+resource_name = "inv_show"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ykb4o"]
+_data = {
+&"inv_hide": SubResource("Animation_dssis"),
+&"inv_show": SubResource("Animation_k3mch")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v2srq"]
+bg_color = Color(0.622402, 0.536205, 0.393283, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.152941, 0.152941, 0.152941, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3so5j"]
+bg_color = Color(0.584314, 0.72549, 0.356863, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.0745098, 0.0745098, 0.0745098, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 20
+shadow_color = Color(0, 0, 0, 0.321569)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8xnsg"]
+bg_color = Color(0, 0, 0, 0.756863)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1h60d"]
+content_margin_left = 25.0
+content_margin_top = 28.0
+content_margin_bottom = 25.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7lsxc"]
+bg_color = Color(0.662745, 0.670588, 0.603922, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.0705882, 0.0705882, 0.0705882, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_7ap84"]
+font_size = 30
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0ypeh"]
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_e5xr6"]
+font_size = 26
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dnm6c"]
+font_size = 14
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vtbki"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.317647)
+shadow_size = 3
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lo5tj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ho2u1"]
+bg_color = Color(0.721569, 0.572549, 0.505882, 0.858824)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l1xgj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m1m55"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.317647)
+shadow_size = 3
+
+[sub_resource type="LabelSettings" id="LabelSettings_k3s05"]
+font_size = 28
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8gf7i"]
+font_color = Color(0.670588, 0.670588, 0.670588, 1)
+outline_size = 7
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ji7sf"]
+bg_color = Color(0.490196, 0.458824, 0.352941, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.0705882, 0.0705882, 0.0705882, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_jutym"]
+font_size = 14
+outline_size = 7
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vwun5"]
+line_spacing = 0.0
+font_size = 32
+font_color = Color(0.878431, 0.878431, 0.878431, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="InventoryScene" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_ssgrx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ykb4o")
+}
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 0
+offset_left = -7120.0
+offset_top = -4064.0
+offset_right = 8552.0
+offset_bottom = 4608.0
+metadata/_edit_lock_ = true
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -446.0
+offset_top = -216.0
+offset_right = 446.0
+offset_bottom = 216.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v2srq")
+
+[node name="Inventory" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -48.0
+offset_right = 424.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("1_862ni")
+
+[node name="Outline" type="Panel" parent="Inventory"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -229.0
+offset_top = -106.0
+offset_right = 229.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3so5j")
+
+[node name="BG" type="Panel" parent="Inventory"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.211
+anchor_top = -0.312
+anchor_right = 7.421
+anchor_bottom = 1.375
+offset_left = -1106.86
+offset_top = -910.192
+offset_right = 644.904
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8xnsg")
+
+[node name="InventoryStorage" type="Control" parent="Inventory"]
+visible = false
+anchors_preset = 0
+offset_left = -280.0
+offset_top = -96.0
+offset_right = -240.0
+offset_bottom = -56.0
+
+[node name="VScrollBar" type="ScrollContainer" parent="Inventory"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -96.0
+offset_right = 228.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(624, 72)
+theme_override_styles/panel = SubResource("StyleBoxEmpty_1h60d")
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="InventoryDisplayItems" type="GridContainer" parent="Inventory/VScrollBar"]
+layout_mode = 2
+theme_override_constants/h_separation = 56
+theme_override_constants/v_separation = 56
+columns = 8
+
+[node name="CharacterDisplay" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -424.0
+offset_top = -176.0
+offset_right = -312.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_qy25w")
+
+[node name="MainPerk" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -424.0
+offset_top = -48.0
+offset_right = -48.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7lsxc")
+
+[node name="Name1" type="Label" parent="MainPerk"]
+modulate = Color(1, 0.372549, 0.435294, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0625
+anchor_top = 0.6
+anchor_right = 0.969
+anchor_bottom = 0.975
+offset_left = 24.0
+offset_top = -59.0
+offset_right = 3.90399
+offset_bottom = -51.5
+text = "Łaska Boża
+"
+label_settings = SubResource("LabelSettings_7ap84")
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Desc1" type="Label" parent="MainPerk"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0625
+anchor_top = 0.6
+anchor_right = 0.969
+anchor_bottom = 0.975
+offset_left = -17.4375
+offset_top = -19.0
+offset_right = 5.121
+offset_bottom = -0.5
+text = "Восстанавливайте 10% здоровья после каждого 
+"
+label_settings = SubResource("LabelSettings_0ypeh")
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_direction = 1
+script = ExtResource("8_wv74q")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 16
+_current_font_size = 16
+_last_size_state = 1
+
+[node name="passive1" type="Sprite2D" parent="MainPerk"]
+position = Vector2(24, 24)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("9_1f7jf")
+
+[node name="SecondaryPerk" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -424.0
+offset_top = 72.0
+offset_right = -112.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7lsxc")
+
+[node name="Name1" type="Label" parent="SecondaryPerk"]
+modulate = Color(0.796723, 0.846643, 0.754112, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0625
+anchor_top = 0.6
+anchor_right = 0.969
+anchor_bottom = 0.975
+offset_left = 28.5
+offset_top = -49.8
+offset_right = 3.672
+offset_bottom = -40.8
+text = "Łaska Boża
+"
+label_settings = SubResource("LabelSettings_e5xr6")
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Desc1" type="Label" parent="SecondaryPerk"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0625
+anchor_top = 0.6
+anchor_right = 0.969
+anchor_bottom = 0.975
+offset_left = -11.5
+offset_top = -12.8
+offset_right = 1.672
+offset_bottom = 2.2
+text = "Восстанавливайте 10% здоровья после каждого б
+"
+label_settings = SubResource("LabelSettings_dnm6c")
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_direction = 1
+script = ExtResource("8_wv74q")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 14
+_current_font_size = 14
+_last_size_state = 1
+
+[node name="passive1" type="Sprite2D" parent="SecondaryPerk"]
+position = Vector2(24, 24)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("9_1f7jf")
+
+[node name="HpBar" parent="." instance=ExtResource("10_ddt8o")]
+layout_mode = 1
+offset_left = -224.0
+offset_top = -128.0
+offset_right = -176.0
+offset_bottom = -118.0
+
+[node name="ManaBar" parent="." instance=ExtResource("11_usu6b")]
+layout_mode = 1
+offset_left = -16.0
+offset_top = -128.0
+offset_right = 19.0
+offset_bottom = -118.0
+
+[node name="gold_counter" type="TextureRect" parent="." groups=["gold_counter"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 136.0
+offset_top = -152.0
+offset_right = 152.0
+offset_bottom = -138.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+texture = ExtResource("12_3vv0q")
+
+[node name="goldnumber" type="Label" parent="gold_counter"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = 1.0
+offset_right = 79.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+theme_override_colors/font_color = Color(0.913725, 0.823529, 0.454902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 25
+text = "32"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="goldtext" type="Label" parent="gold_counter"]
+layout_mode = 0
+offset_left = -16.0
+offset_top = -8.0
+offset_right = 147.0
+offset_bottom = 32.0
+scale = Vector2(0.3, 0.3)
+theme_override_colors/font_color = Color(0.913725, 0.823529, 0.454902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 25
+text = "GOLD_TEXT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="gold_collect_timer" type="Timer" parent="gold_counter"]
+wait_time = 0.5
+one_shot = true
+
+[node name="shadow" type="Panel" parent="gold_counter"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 6.25
+offset_top = 5.0
+offset_right = 7.25
+offset_bottom = 6.0
+scale = Vector2(4, 4)
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtbki")
+
+[node name="Runes" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 208.0
+offset_top = 128.0
+offset_right = 208.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_lo5tj")
+
+[node name="RunesSlots" type="Control" parent="Runes"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 48.0
+offset_top = -296.0
+offset_right = 48.0
+offset_bottom = -296.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RuneSlot1" type="Panel" parent="Runes/RunesSlots"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 56.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ho2u1")
+
+[node name="DummyContainer" type="Panel" parent="Runes/RunesSlots/RuneSlot1"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_l1xgj")
+
+[node name="RuneSlot2" type="Panel" parent="Runes/RunesSlots"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 32.0
+offset_right = 112.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ho2u1")
+
+[node name="DummyContainer" type="Panel" parent="Runes/RunesSlots/RuneSlot2"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_l1xgj")
+
+[node name="RuneSlot3" type="Panel" parent="Runes/RunesSlots"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 32.0
+offset_right = 168.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ho2u1")
+
+[node name="DummyContainer" type="Panel" parent="Runes/RunesSlots/RuneSlot3"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_l1xgj")
+
+[node name="RunesText" type="Label" parent="Runes"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 56.0
+offset_top = -320.0
+offset_right = 189.0
+offset_bottom = -266.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+theme_override_colors/font_color = Color(0.780392, 0.615686, 0.52549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 25
+text = "RUNES_TEXT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="shadow" type="Panel" parent="Runes"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 52.0
+offset_top = -270.0
+offset_right = 94.0
+offset_bottom = -258.0
+scale = Vector2(4, 4)
+theme_override_styles/panel = SubResource("StyleBoxFlat_m1m55")
+
+[node name="Close_inv_button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = 200.0
+offset_right = 96.0
+offset_bottom = 253.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(128, 32)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 19
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("13_uobp3")
+theme_override_styles/hover = ExtResource("14_338y8")
+theme_override_styles/pressed = ExtResource("13_uobp3")
+theme_override_styles/focus = ExtResource("14_338y8")
+text = "CLOSE_BUTTON"
+
+[node name="Tooltip" type="Button" parent="."]
+modulate = Color(1, 1, 1, 0.819608)
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1192.0
+offset_top = -1672.0
+offset_right = -944.0
+offset_bottom = -1407.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(128, 112)
+theme_override_constants/outline_size = 0
+theme_override_styles/normal = ExtResource("13_uobp3")
+theme_override_styles/hover = ExtResource("14_338y8")
+theme_override_styles/pressed = ExtResource("13_uobp3")
+theme_override_styles/focus = ExtResource("13_uobp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Tooltip"]
+position = Vector2(124, 103)
+scale = Vector2(5, 5)
+texture = ExtResource("15_2m4w5")
+
+[node name="Name" type="Label" parent="Tooltip"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 2.0
+offset_right = 232.0
+offset_bottom = 42.0
+text = "Swogrdy"
+label_settings = SubResource("LabelSettings_k3s05")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("8_wv74q")
+_max_steps = 8
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 28
+_current_font_size = 28
+_last_size_state = 1
+
+[node name="Rarity" type="Label" parent="Tooltip"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 37.0
+offset_right = 245.0
+offset_bottom = 63.0
+text = "Common"
+label_settings = SubResource("LabelSettings_8gf7i")
+horizontal_alignment = 1
+
+[node name="Descborder" type="Panel" parent="Tooltip"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 181.0
+offset_right = 240.0
+offset_bottom = 257.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ji7sf")
+
+[node name="Desc" type="Label" parent="Tooltip"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0645161
+anchor_top = 0.69434
+anchor_right = 0.326964
+anchor_bottom = 0.785298
+offset_right = 150.913
+offset_bottom = 44.8961
+text = "Inflige 5 DGT, +1 DGT par tranche de 20 PO en poche."
+label_settings = SubResource("LabelSettings_jutym")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("8_wv74q")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 14
+_current_font_size = 14
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Value" type="Label" parent="Tooltip"]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 138.0
+offset_right = 162.0
+offset_bottom = 183.0
+theme_override_font_sizes/font_size = 24
+text = "1"
+label_settings = SubResource("LabelSettings_vwun5")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Tooltip/Value"]
+position = Vector2(-20, 24)
+scale = Vector2(2, 2)
+texture = ExtResource("16_8er1p")
+
+[connection signal="pressed" from="Close_inv_button" to="." method="_on_close_inv_button_pressed"]

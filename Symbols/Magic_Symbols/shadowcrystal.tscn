@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3 uid="uid://bc6ohoo1vs3jm"]
+
+[ext_resource type="Texture2D" uid="uid://dgebi2nkxseq0" path="res://Textures/symbols_textures/shadowcrystal.png" id="1_wxggh"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"SHADOW_CRYSTAL_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"SHADOW_CRYSTAL_DESC\")
+var calc_priority = 32
+var effect_priority = 2
+var weapon_type = \"Magic\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var mana_value = 4
+
+func effect():
+	var debuffs_name_array:Array = []
+	for status in Globals.all_debuffs:
+		debuffs_name_array.append(status.get(\"status_name\"))
+		
+	for status in Globals.game.get(\"statuses_enemy\").get_children():
+		if status.get(\"status_name\") in debuffs_name_array:
+			Globals.game.set(\"current_mana\", int(Globals.game.current_mana + mana_value))
+			
+	var manatext = Globals.mana_text.duplicate()
+	add_child(manatext)
+	manatext.global_position = global_position - Vector2(70,22)
+	effect_anim()
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="ShadowCrystal" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_wxggh")
+offset = Vector2(0.5, -0.5)

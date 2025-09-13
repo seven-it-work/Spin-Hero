@@ -1,0 +1,157 @@
+[gd_scene load_steps=2 format=3 uid="uid://i1xsrc6ca5ro"]
+
+[sub_resource type="GDScript" id="GDScript_dcsoy"]
+script/source = "extends Control
+func _process(_delta):
+	if Globals.demo == true: 
+		$ELAINE.disabled = true
+		$BALDWIN.disabled = true
+		$JANGO.disabled = true
+		$UNLOCKCURSE.disabled = true
+func _input(event):
+	if event.is_action_pressed(\"show_debug\") and visible == false:
+		visible = true
+	elif event.is_action_pressed(\"show_debug\") and visible == true:
+		visible = false
+
+func _on_elaine_pressed():
+	Globals.elaine_unlocked = true
+	Globals.save()
+func _on_baldwin_pressed():
+	Globals.baldwin_unlocked = true
+	Globals.save()
+func _on_jango_pressed():
+	Globals.jango_unlocked = true
+	Globals.save()
+func _on_lv_4_pressed():
+	Globals.alaric_total_xp = Globals.xp_needed_to_lvl[3] +1
+	Globals.elaine_total_xp = Globals.xp_needed_to_lvl[3] +1
+	Globals.baldwin_total_xp = Globals.xp_needed_to_lvl[3] +1
+	Globals.jango_total_xp = Globals.xp_needed_to_lvl[3] +1
+	Globals.save()
+
+func _on_lv_8_pressed():
+	Globals.alaric_total_xp = Globals.xp_needed_to_lvl[-1] +1
+	Globals.elaine_total_xp = Globals.xp_needed_to_lvl[-1] +1
+	Globals.baldwin_total_xp = Globals.xp_needed_to_lvl[-1] +1
+	Globals.jango_total_xp = Globals.xp_needed_to_lvl[-1] +1
+	Globals.save()
+
+func _on_reset_pressed():
+	Globals.alaric_total_xp = Globals.xp_needed_to_lvl[0] 
+	Globals.elaine_total_xp = Globals.xp_needed_to_lvl[0]
+	Globals.baldwin_total_xp = Globals.xp_needed_to_lvl[0] 
+	Globals.jango_total_xp = Globals.xp_needed_to_lvl[0] 
+	
+	
+	Globals.unlock_highest_damage_dealt_in_spin = 0
+	Globals.unlock_total_elites_slain = 0
+	Globals.unlock_total_shop_items_bought = 0
+	Globals.jango_unlocked = false
+	Globals.baldwin_unlocked = false
+	Globals.elaine_unlocked = false
+	Globals.jango_curse_unlocked = 0
+	Globals.alaric_curse_unlocked = 0
+	Globals.elaine_curse_unlocked = 0
+	Globals.baldwin_curse_unlocked = 0
+	Globals.save()
+
+
+func _on_unlockcurse_pressed():
+	Globals.jango_curse_unlocked = 5
+	Globals.alaric_curse_unlocked = 5
+	Globals.elaine_curse_unlocked = 5
+	Globals.baldwin_curse_unlocked = 5
+	Globals.save()
+"
+
+[node name="DEBUG" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_dcsoy")
+
+[node name="BG" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 236.0
+
+[node name="DEBUGNAME" type="Label" parent="."]
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 18.0
+text = "DEBUG MENU"
+horizontal_alignment = 1
+
+[node name="ELAINE" type="Button" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 39.0
+text = "Unlock Elaine"
+
+[node name="BALDWIN" type="Button" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 48.0
+offset_right = 128.0
+offset_bottom = 71.0
+text = "Unlock BALDWIN"
+
+[node name="JANGO" type="Button" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 80.0
+offset_right = 128.0
+offset_bottom = 103.0
+text = "Unlock  jango"
+
+[node name="LV4" type="Button" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 112.0
+offset_right = 128.0
+offset_bottom = 135.0
+text = "ALL HERO  LV 4"
+
+[node name="LV8" type="Button" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 144.0
+offset_right = 128.0
+offset_bottom = 167.0
+text = "ALL HERO  LV 8"
+
+[node name="UNLOCKCURSE" type="Button" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 172.0
+offset_right = 128.0
+offset_bottom = 195.0
+text = "ALL CURSE LV 5 "
+
+[node name="RESET" type="Button" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 204.0
+offset_right = 128.0
+offset_bottom = 227.0
+text = "Reset progress"
+
+[connection signal="pressed" from="ELAINE" to="." method="_on_elaine_pressed"]
+[connection signal="pressed" from="BALDWIN" to="." method="_on_baldwin_pressed"]
+[connection signal="pressed" from="JANGO" to="." method="_on_jango_pressed"]
+[connection signal="pressed" from="LV4" to="." method="_on_lv_4_pressed"]
+[connection signal="pressed" from="LV8" to="." method="_on_lv_8_pressed"]
+[connection signal="pressed" from="UNLOCKCURSE" to="." method="_on_unlockcurse_pressed"]
+[connection signal="pressed" from="RESET" to="." method="_on_reset_pressed"]

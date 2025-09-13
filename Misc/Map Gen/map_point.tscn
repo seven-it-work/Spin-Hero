@@ -1,0 +1,295 @@
+[gd_scene load_steps=14 format=3 uid="uid://dk2ggfnkn1q5q"]
+
+[ext_resource type="Texture2D" uid="uid://bee3c5ergexsn" path="res://Misc/Map Gen/map_icons/battle_icon.png" id="1_ixi0i"]
+[ext_resource type="Texture2D" uid="uid://6tc4pjsxlmxs" path="res://Misc/Map Gen/map_icons/disabled_cross.png" id="2_71v8c"]
+[ext_resource type="Texture2D" uid="uid://bqqwttg1mmtlb" path="res://Misc/Map Gen/map_icons/selected_circle.png" id="3_bumyr"]
+
+[sub_resource type="GDScript" id="GDScript_cq62s"]
+script/source = "extends Node2D
+@onready var animation = get_node(\"AnimationPlayer\")
+var hovered = false
+@onready var point_type = \"battle\"
+
+func _process(_delta):
+	if get_global_mouse_position().distance_to(self.global_position) < 30 and animation.get_current_animation() == \"active\" and Globals.game.get_node(\"OptionsMenu\").visible == false:
+		scale = Vector2(1.4, 1.4)
+		hovered = true
+	elif get_global_mouse_position().distance_to(self.global_position) >= 30 and Globals.game.get_node(\"OptionsMenu\").visible == false:
+		scale = Vector2(1, 1)
+		hovered = false
+		
+	if point_type == \"campfire\":
+		$point_icon.set_texture(load(\"res://Misc/Map Gen/map_icons/campfire_icon.png\"))
+	if point_type == \"battle\":
+		$point_icon.set_texture(load(\"res://Misc/Map Gen/map_icons/battle_icon.png\"))
+	if point_type == \"elite\":
+		$point_icon.set_texture(load(\"res://Misc/Map Gen/map_icons/elite_icon.png\"))
+	if point_type == \"corrupted_elite\":
+		$point_icon.set_texture(load(\"res://Misc/Map Gen/map_icons/corrupted_elite.png\"))
+	if point_type == \"boss\":
+		$point_icon.set_texture(load(\"res://Misc/Map Gen/map_icons/boss_icon.png\"))
+	if point_type == \"closed_chest\":
+		$point_icon.set_texture(load(\"res://Misc/Map Gen/map_icons/closed_chest_icon.png\"))
+	if point_type == \"open_chest\":
+		$point_icon.set_texture(load(\"res://Misc/Map Gen/map_icons/open_chest_icon.png\"))
+	if point_type == \"shop\":
+		$point_icon.set_texture(load(\"res://Misc/Map Gen/map_icons/shop_icon.png\"))
+"
+
+[sub_resource type="Gradient" id="Gradient_ldy7s"]
+offsets = PackedFloat32Array(0.89375, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3wcib"]
+gradient = SubResource("Gradient_ldy7s")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6ti8r"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 6.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 4.0
+color = Color(0.677085, 0.000362521, 0.681566, 1)
+color_ramp = SubResource("GradientTexture1D_3wcib")
+hue_variation_min = -0.04
+hue_variation_max = 0.02
+
+[sub_resource type="Animation" id="Animation_ro6ps"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("point_icon:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("point_icon:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("point_icon/disabled:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("point_icon/selected:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_m47n4"]
+resource_name = "active"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("point_icon:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(4, 4), Vector2(4.7, 4.7)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("point_icon:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_fk581"]
+resource_name = "disabled"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("point_icon:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("point_icon:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.662745)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("point_icon/disabled:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("point_icon/selected:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ptgqq"]
+resource_name = "inactive"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("point_icon:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.52549, 0.52549, 0.52549, 0.631373)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("point_icon:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 4)]
+}
+
+[sub_resource type="Animation" id="Animation_xd4o2"]
+resource_name = "selected"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("point_icon:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("point_icon:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("point_icon/selected:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rtwb2"]
+_data = {
+&"RESET": SubResource("Animation_ro6ps"),
+&"active": SubResource("Animation_m47n4"),
+&"disabled": SubResource("Animation_fk581"),
+&"inactive": SubResource("Animation_ptgqq"),
+&"selected": SubResource("Animation_xd4o2")
+}
+
+[node name="Map_Point" type="Node2D" groups=["map_point"]]
+script = SubResource("GDScript_cq62s")
+
+[node name="Corrupted_particle" type="GPUParticles2D" parent="."]
+visible = false
+amount = 40
+process_material = SubResource("ParticleProcessMaterial_6ti8r")
+lifetime = 4.5
+
+[node name="point_icon" type="Sprite2D" parent="."]
+scale = Vector2(4, 4)
+texture = ExtResource("1_ixi0i")
+
+[node name="disabled" type="Sprite2D" parent="point_icon"]
+visible = false
+texture = ExtResource("2_71v8c")
+
+[node name="selected" type="Sprite2D" parent="point_icon"]
+visible = false
+show_behind_parent = true
+scale = Vector2(1.26923, 1.26923)
+texture = ExtResource("3_bumyr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_rtwb2")
+}

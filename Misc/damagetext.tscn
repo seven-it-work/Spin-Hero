@@ -1,0 +1,77 @@
+[gd_scene load_steps=2 format=3 uid="uid://c8m0ndea202hn"]
+
+[sub_resource type="GDScript" id="GDScript_exlau"]
+script/source = "extends Label
+@onready var particle = preload(\"res://Misc/damage_add_particle.tscn\")
+@onready var timer = get_node(\"Timer\")
+@onready var meleesum = get_tree().get_first_node_in_group(\"meleesum\")
+@onready var rangedsum = get_tree().get_first_node_in_group(\"rangedsum\")
+@onready var magicsum = get_tree().get_first_node_in_group(\"magicsum\")
+@onready var armorsum = get_tree().get_first_node_in_group(\"armorsum\")
+@onready var game = get_tree().get_first_node_in_group(\"game\")
+func _ready():
+	var type = get_parent().weapon_type
+	var randint = randf_range(0.3,0.4)
+	if type == \"Melee\":
+		add_theme_color_override(\"font_color\", \"ff6e4a\")
+		await timer.timeout
+		var tweenmove = create_tween()
+		tweenmove.tween_property(self, \"global_position\", meleesum.global_position, randint).set_trans(Tween.TRANS_SINE)
+		await tweenmove.finished
+		meleesum.add_child(particle.instantiate())
+		game.meleedamage += int(self.text)
+	if type == \"Ranged\":
+		add_theme_color_override(\"font_color\", \"6ab675\")
+		await timer.timeout
+		var tweenmove = create_tween()
+		tweenmove.tween_property(self, \"global_position\", rangedsum.global_position, randint).set_trans(Tween.TRANS_SINE)
+		await tweenmove.finished
+		rangedsum.add_child(particle.instantiate())
+		game.rangeddamage += int(self.text)
+	if type == \"Magic\":
+		add_theme_color_override(\"font_color\", \"48aedd\")
+		await timer.timeout
+		var tweenmove = create_tween()
+		tweenmove.tween_property(self, \"global_position\", magicsum.global_position, randint).set_trans(Tween.TRANS_SINE)
+		await tweenmove.finished
+		magicsum.add_child(particle.instantiate())
+		game.magicdamage += int(self.text)
+	if type == \"Armor\":
+		add_theme_color_override(\"font_color\", \"b8d5f7\")
+		await timer.timeout
+		var tweenmove = create_tween()
+		tweenmove.tween_property(self, \"global_position\", armorsum.global_position, randint).set_trans(Tween.TRANS_SINE)
+		await tweenmove.finished
+		armorsum.add_child(particle.instantiate())
+		game.armor += int(self.text)
+	queue_free()
+	
+"
+
+[node name="damagetext" type="Label"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = -496.0
+offset_bottom = -313.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(72, 24)
+size_flags_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 30
+text = "142"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = SubResource("GDScript_exlau")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.6
+one_shot = true
+autostart = true

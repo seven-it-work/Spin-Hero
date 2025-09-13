@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3 uid="uid://14j4uau47a6a"]
+
+[ext_resource type="Texture2D" uid="uid://ciustbw645s3l" path="res://Textures/symbols_textures/venomflask.png" id="1_x3lod"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"VENOM_FLASK_NAME\")
+var rarity = tr(\"UNCOMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"VENOM_FLASK_DESC\")
+var calc_priority = 25
+var weapon_type = \"Ranged\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var flasks_amount = 0
+
+func calculate():
+	calc_anim()
+	
+	flasks_amount = 0
+	for symbol in Globals.game.get(\"inventory\").keys():
+		var flask 
+		if symbol.get(\"symbol_name\") == tr(\"VENOM_FLASK_NAME\"):
+			flask = symbol
+			flasks_amount += Globals.game.get(\"inventory\")[flask] -1
+	Globals.game.add_status_enemy(tr(\"POISON_NAME\"), 6+ flasks_amount*2)
+	return value + modifier
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="VenomFlask" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.25, 2.5)
+texture = ExtResource("1_x3lod")

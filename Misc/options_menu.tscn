@@ -1,0 +1,888 @@
+[gd_scene load_steps=28 format=3 uid="uid://5eyawr7rba7p"]
+
+[ext_resource type="StyleBox" uid="uid://bac2ww6064ef" path="res://Styles/optionboxnormal.tres" id="1_qlvj0"]
+[ext_resource type="Texture2D" uid="uid://crvpebh5mj5hw" path="res://Misc/tick.png" id="2_bx0lc"]
+[ext_resource type="StyleBox" uid="uid://br8clt4xieev8" path="res://Misc/dropdown_normal.tres" id="2_k4t03"]
+[ext_resource type="StyleBox" uid="uid://bxg4bphbikrl5" path="res://Styles/optionboxhover.tres" id="2_os1g7"]
+[ext_resource type="AudioStream" uid="uid://d4h4oe6jvpfxu" path="res://Sounds/Effects/button_click.mp3" id="3_c5cgl"]
+[ext_resource type="Theme" uid="uid://ddmslc0cfaghy" path="res://Misc/checkbox.tres" id="3_gp4sy"]
+[ext_resource type="Script" uid="uid://b17mphn4bjhyj" path="res://addons/label_font_auto_sizer/label_auto_sizer.gd" id="8_7d7gh"]
+
+[sub_resource type="GDScript" id="GDScript_6qtf6"]
+script/source = "extends MenuBar
+@onready var anim = $AnimationPlayer
+var anim_started = false
+var music_volume = Globals.get(\"music_volume\")
+var effect_volume = Globals.get(\"effect_volume\")
+var default_music_volume = Globals.get(\"default_music_volume\")
+var default_effect_volume = Globals.get(\"default_effect_volume\")
+
+var resolutions_list = [\\
+	Vector2i(3840, 2160),\\
+	Vector2i(2560, 1140),\\
+	Vector2i(1920, 1080),\\
+	Vector2i(1680, 1050),\\
+	Vector2i(1600, 900),\\
+	Vector2i(1440, 900),\\
+	Vector2i(1366, 768),\\
+	Vector2i(1280, 1024),\\
+	Vector2i(1280, 720),\\
+	Vector2i(1280, 800),\\
+	Vector2i(1024, 768),\\
+	Vector2i(1024, 576),\\
+	]
+	
+var fps_list = [30, 60, 120, 240]
+
+var languages_list = [\\
+	\"English\",\\
+	\"Français\",\\
+	\"Deutsch\",\\
+	\"Español\",\\
+	\"Polski\",\\
+	\"Русский\",\\
+	\"简体中文\",\\
+	\"繁體中文\",\\
+	\"日本語\",\\
+	\"한국어\",\\
+	]
+
+func _ready():
+	add_dropdown_items()
+	if TranslationServer.get_locale().begins_with(\"en\"): 
+		Globals.language_selected = 0
+	if TranslationServer.get_locale().begins_with(\"fr\"): 
+		Globals.language_selected = 1
+	if TranslationServer.get_locale().begins_with(\"de\"): 
+		Globals.language_selected = 2
+	if TranslationServer.get_locale().begins_with(\"es\"): 
+		Globals.language_selected = 3
+	if TranslationServer.get_locale().begins_with(\"pl\"): 
+		Globals.language_selected = 4
+	if TranslationServer.get_locale().begins_with(\"ru\"): 
+		Globals.language_selected = 5
+	if TranslationServer.get_locale().begins_with(\"sch\"): 
+		Globals.language_selected = 6
+	if TranslationServer.get_locale().begins_with(\"tch\"): 
+		Globals.language_selected = 7
+	if TranslationServer.get_locale().begins_with(\"jp\"): 
+		Globals.language_selected = 8
+	if TranslationServer.get_locale().begins_with(\"ko\"): 
+		Globals.language_selected = 9
+
+func _process(_delta):
+	
+	set_current_resolution()
+	set_current_fps()
+	set_current_lang()
+	music_volume = Globals.get(\"music_volume\")
+	effect_volume = Globals.get(\"effect_volume\")
+	default_music_volume = Globals.get(\"default_music_volume\")
+	default_effect_volume = Globals.get(\"default_effect_volume\")
+	$OptionBox/SliderVbox/musicvolumeslider.value = music_volume
+	for music in get_tree().get_nodes_in_group(\"music\"):
+		music.volume_db = music_volume
+		
+	$OptionBox/SliderVbox/effectsvolumeslider.value = effect_volume
+	for sound_effect in get_tree().get_nodes_in_group(\"sound_effect\"):
+		sound_effect.volume_db = effect_volume
+		
+	if get_parent().name == \"MainMenu\":
+		$OptionBox/PanelContainer/Language.disabled = false
+		$OptionBox/Back_To_Main_Menu.text = tr(\"CLOSE_BUTTON\")
+	if get_parent().name == \"Game\":
+		$OptionBox/PanelContainer/Language.disabled = true
+		$OptionBox/Back_To_Main_Menu.text = tr(\"MENU_BUTTON\")
+		
+	if Globals.fullscreen_mode == true:
+		$OptionBox/PanelContainer/Fullscreen_checkbox.button_pressed = true
+		$OptionBox/PanelContainer/Resolution.disabled = true
+	if Globals.fullscreen_mode == false:
+		$OptionBox/PanelContainer/Fullscreen_checkbox.button_pressed = false
+	
+func options_open():
+	anim.play(\"Options_menu_show\")
+func options_close():
+	anim.play(\"Options_menu_hide\")
+		
+func _on_closebutton_pressed():
+	$button_click.play()
+	anim.play(\"Options_menu_hide\")
+
+func _on_musicvolumeslider_value_changed(value):
+	Globals.set(\"music_volume\", value)
+	if value == -40: Globals.set(\"music_volume\", -80)
+	for music in get_tree().get_nodes_in_group(\"music\"):
+		music.volume_db = music_volume
+	Globals.save()
+
+func _on_effectsvolumeslider_value_changed(value):
+	if visible == true:
+		$button_click.play()
+	
+	Globals.set(\"effect_volume\", value)
+	if value == -40: Globals.set(\"effect_volume\", -80)
+	Globals.save()
+	for sound_effect in get_tree().get_nodes_in_group(\"sound_effect\"):
+		sound_effect.volume_db = effect_volume
+
+func _on_fullscreen_checkbox_toggled(button_pressed):
+	if button_pressed == true:
+		Globals.fullscreen_mode = true
+		Globals.save()
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		$OptionBox/PanelContainer/Resolution.disabled = true
+		$OptionBox/PanelContainer/Resolution.select($OptionBox/PanelContainer/Resolution.item_count-1)
+	if button_pressed == false:
+		Globals.fullscreen_mode = false
+		Globals.save()
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		$OptionBox/PanelContainer/Resolution.disabled = false
+		
+		
+		for index in $OptionBox/PanelContainer/Resolution.item_count:
+			if $OptionBox/PanelContainer/Resolution.get_item_text(index) == str(Globals.screen_resolution_x)+\"X\"+str(Globals.screen_resolution_y):
+				$OptionBox/PanelContainer/Resolution.select(index)
+				DisplayServer.window_set_size(Vector2i(Globals.screen_resolution_x, Globals.screen_resolution_y))
+		
+
+func _on_back_to_main_menu_pressed():
+	
+	
+	if get_parent().name == \"MainMenu\":
+		_on_closebutton_pressed()
+	if get_parent().name == \"Game\":
+		$AnimationPlayer.play(\"Confirm_box_show\")
+		
+
+func add_dropdown_items():
+	
+	if DisplayServer.screen_get_size() not in resolutions_list:
+		resolutions_list.append(DisplayServer.screen_get_size())
+	resolutions_list.sort()
+	
+	for resolution in resolutions_list:
+		if resolution <= DisplayServer.screen_get_size():
+			$OptionBox/PanelContainer/Resolution.add_item(str(resolution.x)+\"X\"+str(resolution.y))
+			
+	$OptionBox/PanelContainer/Resolution.select($OptionBox/PanelContainer/Resolution.item_count - 1) 
+	for fps in fps_list:
+		$OptionBox/PanelContainer/FPS.add_item(str(fps))
+		
+	for lang in languages_list:
+		$OptionBox/PanelContainer/Language.add_item(str(lang))
+func _on_resolution_item_selected(index):
+	var selected_resolution = $OptionBox/PanelContainer/Resolution.get_item_text(index)
+	for resolution in resolutions_list:
+		if selected_resolution == str(resolution.x)+\"X\"+str(resolution.y):
+			DisplayServer.window_set_size(resolution)
+			
+	if selected_resolution == str(DisplayServer.screen_get_size().x)+\"X\"+str(DisplayServer.screen_get_size().y):
+		Globals.fullscreen_mode = true
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		$OptionBox/PanelContainer/Resolution.disabled = true
+	elif selected_resolution != str(DisplayServer.screen_get_size().x)+\"X\"+str(DisplayServer.screen_get_size().y):
+		Globals.screen_resolution_x = DisplayServer.window_get_size().x
+		Globals.screen_resolution_y = DisplayServer.window_get_size().y
+		
+	Globals.save()
+func set_current_resolution():
+	for index in $OptionBox/PanelContainer/Resolution.item_count:
+		if $OptionBox/PanelContainer/Resolution.get_item_text(index) == str(DisplayServer.window_get_size().x)+\"X\"+str(DisplayServer.window_get_size().y):
+			$OptionBox/PanelContainer/Resolution.select(index)
+			
+func set_current_lang():
+	$OptionBox/PanelContainer/Language.select(Globals.language_selected)
+	
+func _on_fps_item_selected(index):
+	Engine.max_fps = int($OptionBox/PanelContainer/FPS.get_item_text(index))
+	Globals.max_fps = int($OptionBox/PanelContainer/FPS.get_item_text(index))
+	Globals.save()
+func set_current_fps():
+	for index in $OptionBox/PanelContainer/FPS.item_count:
+		if $OptionBox/PanelContainer/FPS.get_item_text(index) == str(Engine.max_fps):
+			$OptionBox/PanelContainer/FPS.select(index)
+
+
+func _on_yes_pressed():
+	get_tree().change_scene_to_file(\"res://Misc/main_menu.tscn\")
+
+func _on_no_pressed():
+	$AnimationPlayer.play(\"Confirm_box_hide\")
+
+
+func _on_language_item_selected(index):
+	Globals.language_selected = index
+	Globals.save()
+	TranslationServer.set_locale(Globals.locale_list[index])
+	
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_gy7ar"]
+font_size = 44
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hklo4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xa468"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7upvk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rdvio"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n7t05"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_72f6l"]
+bg_color = Color(0.372549, 0.168627, 0.0431373, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tl76q"]
+bg_color = Color(0.65098, 0.317647, 0.113725, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="ImageTexture" id="ImageTexture_ralgp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q2qkh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_okuki"]
+content_margin_left = 20.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.380392, 0.396078, 0.368627, 0.372549)
+border_width_left = 16
+border_width_top = 16
+border_width_right = 16
+border_width_bottom = 16
+border_color = Color(0.180392, 0.180392, 0.180392, 1)
+border_blend = true
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k5776"]
+content_margin_left = 20.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0.372549)
+border_width_left = 16
+border_width_top = 16
+border_width_right = 16
+border_width_bottom = 16
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="ImageTexture" id="ImageTexture_331w8"]
+
+[sub_resource type="Animation" id="Animation_abgmy"]
+resource_name = "Confirm_box_hide"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Confirmation:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Confirmation:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_4jqab"]
+resource_name = "Confirm_box_show"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Confirmation:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Confirmation:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_gpajp"]
+resource_name = "Options_menu_hide"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_lp125"]
+resource_name = "Options_menu_show"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tk0sr"]
+_data = {
+&"Confirm_box_hide": SubResource("Animation_abgmy"),
+&"Confirm_box_show": SubResource("Animation_4jqab"),
+&"Options_menu_hide": SubResource("Animation_gpajp"),
+&"Options_menu_show": SubResource("Animation_lp125")
+}
+
+[sub_resource type="Theme" id="Theme_2gjfe"]
+
+[node name="OptionsMenu" type="MenuBar"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+start_index = 0
+script = SubResource("GDScript_6qtf6")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1968.0
+offset_top = -1384.0
+offset_right = 2056.0
+offset_bottom = 1240.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 320)
+
+[node name="OptionBox" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -284.0
+offset_right = 256.0
+offset_bottom = 264.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("1_qlvj0")
+
+[node name="OptionsTitle" type="Label" parent="OptionBox"]
+layout_mode = 2
+offset_left = 8.0
+offset_top = 12.0
+offset_right = 512.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 0
+text = "OPTIONS_TITLE"
+label_settings = SubResource("LabelSettings_gy7ar")
+horizontal_alignment = 1
+
+[node name="Closebutton" type="Button" parent="OptionBox"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 224.0
+offset_top = -318.0
+offset_right = 280.0
+offset_bottom = -230.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(28, 31)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 24
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hklo4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_xa468")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_7upvk")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_rdvio")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n7t05")
+text = "x"
+
+[node name="SliderVbox" type="VBoxContainer" parent="OptionBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 84.0
+offset_right = -32.0
+offset_bottom = -279.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_stretch_ratio = 0.0
+alignment = 1
+
+[node name="musicvolumetext" type="Label" parent="OptionBox/SliderVbox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.823529, 0.823529, 0.823529, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 26
+text = "MUSIC_VOLUME_TEXT"
+vertical_alignment = 1
+uppercase = true
+
+[node name="musicvolumeslider" type="HSlider" parent="OptionBox/SliderVbox"]
+layout_mode = 2
+theme_override_icons/tick = ExtResource("2_bx0lc")
+theme_override_styles/slider = SubResource("StyleBoxFlat_72f6l")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_tl76q")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_tl76q")
+min_value = -40.0
+max_value = 0.0
+step = 5.0
+
+[node name="effectsvolumetext" type="Label" parent="OptionBox/SliderVbox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.823529, 0.823529, 0.823529, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 26
+text = "EFFECTS_VOLUME_TEXT"
+vertical_alignment = 1
+uppercase = true
+
+[node name="effectsvolumeslider" type="HSlider" parent="OptionBox/SliderVbox"]
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_72f6l")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_tl76q")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_tl76q")
+min_value = -40.0
+max_value = 0.0
+step = 5.0
+value = -20.0
+
+[node name="Back_To_Main_Menu" type="Button" parent="OptionBox"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = 210.0
+offset_right = 96.0
+offset_bottom = 263.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(128, 32)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 19
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("1_qlvj0")
+theme_override_styles/hover = ExtResource("2_os1g7")
+theme_override_styles/pressed = ExtResource("1_qlvj0")
+theme_override_styles/focus = ExtResource("2_os1g7")
+text = "CLOSE_BUTTON"
+
+[node name="PanelContainer" type="Control" parent="OptionBox"]
+anchors_preset = 0
+offset_left = 32.0
+offset_top = 284.0
+offset_right = 480.0
+offset_bottom = 380.0
+
+[node name="Resolutiontext" type="Label" parent="OptionBox/PanelContainer"]
+layout_mode = 2
+offset_top = 8.0
+offset_right = 224.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.823529, 0.823529, 0.823529, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 26
+text = "RESOLUTION_TEXT"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Resolution" type="OptionButton" parent="OptionBox/PanelContainer"]
+layout_mode = 2
+offset_top = 48.0
+offset_right = 136.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_gp4sy")
+theme_override_colors/font_color = Color(0.823529, 0.823529, 0.823529, 1)
+theme_override_colors/font_disabled_color = Color(0.572549, 0.572549, 0.572549, 0.701961)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 24
+theme_override_icons/arrow = SubResource("ImageTexture_ralgp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_q2qkh")
+theme_override_styles/normal = ExtResource("2_k4t03")
+theme_override_styles/hover = SubResource("StyleBoxFlat_okuki")
+theme_override_styles/pressed = ExtResource("2_k4t03")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_k5776")
+theme_override_styles/normal_mirrored = ExtResource("2_k4t03")
+theme_override_styles/hover_mirrored = ExtResource("2_k4t03")
+theme_override_styles/pressed_mirrored = ExtResource("2_k4t03")
+theme_override_styles/disabled_mirrored = ExtResource("2_k4t03")
+
+[node name="FPStext" type="Label" parent="OptionBox/PanelContainer"]
+layout_mode = 2
+offset_top = 96.0
+offset_right = 224.0
+offset_bottom = 135.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.823529, 0.823529, 0.823529, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 26
+text = "MAX_FPS_TEXT"
+vertical_alignment = 1
+uppercase = true
+
+[node name="FPS" type="OptionButton" parent="OptionBox/PanelContainer"]
+layout_mode = 2
+offset_top = 136.0
+offset_right = 72.0
+offset_bottom = 176.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 2
+theme = ExtResource("3_gp4sy")
+theme_override_colors/font_color = Color(0.823529, 0.823529, 0.823529, 1)
+theme_override_colors/font_disabled_color = Color(0.572549, 0.572549, 0.572549, 0.701961)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 24
+theme_override_icons/arrow = SubResource("ImageTexture_331w8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_q2qkh")
+theme_override_styles/normal = ExtResource("2_k4t03")
+theme_override_styles/hover = SubResource("StyleBoxFlat_okuki")
+theme_override_styles/pressed = ExtResource("2_k4t03")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_k5776")
+theme_override_styles/normal_mirrored = ExtResource("2_k4t03")
+theme_override_styles/hover_mirrored = ExtResource("2_k4t03")
+theme_override_styles/pressed_mirrored = ExtResource("2_k4t03")
+theme_override_styles/disabled_mirrored = ExtResource("2_k4t03")
+
+[node name="Fullscreentext" type="Label" parent="OptionBox/PanelContainer"]
+layout_mode = 2
+offset_left = 232.0
+offset_top = 8.0
+offset_right = 440.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.823529, 0.823529, 0.823529, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 26
+text = "FULLSCREEN_TEXT"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Fullscreen_checkbox" type="CheckBox" parent="OptionBox/PanelContainer"]
+layout_mode = 2
+offset_left = 232.0
+offset_top = 48.0
+offset_right = 272.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_gp4sy")
+button_pressed = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Languagetext" type="Label" parent="OptionBox/PanelContainer"]
+layout_mode = 2
+offset_left = 232.0
+offset_top = 96.0
+offset_right = 448.0
+offset_bottom = 135.0
+theme_override_colors/font_color = Color(0.823529, 0.823529, 0.823529, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 26
+text = "LANGUAGE_TEXT"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Language" type="OptionButton" parent="OptionBox/PanelContainer"]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 136.0
+offset_right = 344.0
+offset_bottom = 176.0
+theme = ExtResource("3_gp4sy")
+theme_override_colors/font_color = Color(0.823529, 0.823529, 0.823529, 1)
+theme_override_colors/font_disabled_color = Color(0.572549, 0.572549, 0.572549, 0.701961)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 24
+theme_override_icons/arrow = SubResource("ImageTexture_ralgp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_q2qkh")
+theme_override_styles/normal = ExtResource("2_k4t03")
+theme_override_styles/hover = SubResource("StyleBoxFlat_okuki")
+theme_override_styles/pressed = ExtResource("2_k4t03")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_k5776")
+theme_override_styles/normal_mirrored = ExtResource("2_k4t03")
+theme_override_styles/hover_mirrored = ExtResource("2_k4t03")
+theme_override_styles/pressed_mirrored = ExtResource("2_k4t03")
+theme_override_styles/disabled_mirrored = ExtResource("2_k4t03")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_tk0sr")
+}
+
+[node name="button_click" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("3_c5cgl")
+volume_db = -20.0
+
+[node name="Confirmation" type="Control" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Confirmation"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1968.0
+offset_top = -1292.0
+offset_right = 2056.0
+offset_bottom = 1332.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 320)
+
+[node name="ConfirmBox" type="Panel" parent="Confirmation"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -120.0
+offset_right = 240.0
+offset_bottom = 116.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("1_qlvj0")
+
+[node name="AreyousureTitle" type="Label" parent="Confirmation"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -232.0
+offset_top = -111.0
+offset_right = 232.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_2gjfe")
+theme_type_variation = &"HeaderLarge"
+text = "YOU_SURE_TEXT"
+label_settings = SubResource("LabelSettings_gy7ar")
+horizontal_alignment = 1
+
+[node name="wontbesavedtext" type="Label" parent="Confirmation"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -232.0
+offset_top = -48.0
+offset_right = 232.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.823529, 0.823529, 0.823529, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 21
+text = "CONFIRM_BOX_TEXT"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("8_7d7gh")
+_max_steps = 20
+_size_per_step = 1
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 21
+_current_font_size = 21
+_last_size_state = 1
+
+[node name="Yes" type="Button" parent="Confirmation"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = 56.0
+offset_right = -24.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(128, 32)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 19
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("1_qlvj0")
+theme_override_styles/hover = ExtResource("2_os1g7")
+theme_override_styles/pressed = ExtResource("1_qlvj0")
+theme_override_styles/focus = ExtResource("2_os1g7")
+text = "YES_BUTTON"
+
+[node name="No" type="Button" parent="Confirmation"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = 56.0
+offset_right = 120.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(128, 32)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 19
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("1_qlvj0")
+theme_override_styles/hover = ExtResource("2_os1g7")
+theme_override_styles/pressed = ExtResource("1_qlvj0")
+theme_override_styles/focus = ExtResource("2_os1g7")
+text = "NO_BUTTON"
+
+[connection signal="pressed" from="OptionBox/Closebutton" to="." method="_on_closebutton_pressed"]
+[connection signal="value_changed" from="OptionBox/SliderVbox/musicvolumeslider" to="." method="_on_musicvolumeslider_value_changed"]
+[connection signal="value_changed" from="OptionBox/SliderVbox/effectsvolumeslider" to="." method="_on_effectsvolumeslider_value_changed"]
+[connection signal="pressed" from="OptionBox/Back_To_Main_Menu" to="." method="_on_back_to_main_menu_pressed"]
+[connection signal="item_selected" from="OptionBox/PanelContainer/Resolution" to="." method="_on_resolution_item_selected"]
+[connection signal="item_selected" from="OptionBox/PanelContainer/FPS" to="." method="_on_fps_item_selected"]
+[connection signal="toggled" from="OptionBox/PanelContainer/Fullscreen_checkbox" to="." method="_on_fullscreen_checkbox_toggled"]
+[connection signal="item_selected" from="OptionBox/PanelContainer/Language" to="." method="_on_language_item_selected"]
+[connection signal="pressed" from="Confirmation/Yes" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="Confirmation/No" to="." method="_on_no_pressed"]

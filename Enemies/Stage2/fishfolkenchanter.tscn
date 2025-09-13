@@ -1,0 +1,188 @@
+[gd_scene load_steps=20 format=3 uid="uid://5vnofht4nhd1"]
+
+[ext_resource type="Texture2D" uid="uid://o5tuyusbmkwt" path="res://Textures/enemies_textures/Stage 2/Fishfolk Hypnotist Sprite Sheet.png" id="1_k3o2v"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_swkn4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5klw"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(0, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygqu4"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(64, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2hwl"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(128, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ins24"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(192, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkju2"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(256, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rytp2"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(320, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cl5pn"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(0, 160, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qby8k"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(64, 160, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8nsws"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(128, 160, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3oe72"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(192, 160, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sc3ik"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(256, 160, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wub6d"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lu12c"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qkq5j"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olq1p"]
+atlas = ExtResource("1_k3o2v")
+region = Rect2(192, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5klw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ygqu4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2hwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ins24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkju2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rytp2")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cl5pn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qby8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8nsws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3oe72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sc3ik")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wub6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lu12c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qkq5j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olq1p")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"FISHFOLK_ENCHANTER_NAME\")
+var max_health:int = 25
+var current_health:int
+var intent_pos_y = 175
+
+var attacking = true
+var base_damage:int = 5
+var damage:int
+
+var blocking = false
+var base_armor_gain = 0
+var armor = 0
+
+var buffing = false
+var buff_type = \"\"
+var buff_amount = 0
+var buff = 1
+
+var debuffing = true
+var debuff_type = tr(\"FRAIL_NAME\")
+var debuff_amount = 3
+var debuff = 1
+
+var attack_pattern = 0
+
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func calc_intent():
+	if attack_pattern % 2 == 0:
+		debuff_type = tr(\"FRAIL_NAME\")
+	if attack_pattern % 2 == 1:
+		debuff_type = tr(\"POISON_NAME\")
+	
+	attack_pattern += 1
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="fishfolkenchanter" type="AnimatedSprite2D"]
+position = Vector2(0, -24)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.391501
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_swkn4")
+volume_db = -25.073
+pitch_scale = 0.95

@@ -1,0 +1,215 @@
+[gd_scene load_steps=25 format=3 uid="uid://d00w8bo2eu6ix"]
+
+[ext_resource type="Texture2D" uid="uid://byp8etacmkiay" path="res://Textures/enemies_textures/Stage 5/Wendigo Sprite Sheet.png" id="1_kt6e4"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_7i2kn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_led3g"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dw20"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3nnb"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3eppv"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smm3i"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(256, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ff1t2"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(320, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8yrj8"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(384, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tb6bx"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(448, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pys27"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(0, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkm4y"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(64, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8720m"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(128, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvugj"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(192, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1wc6r"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(256, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7yrux"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(320, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0gy3s"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(384, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7toin"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(448, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfvnr"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u700g"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gfqbm"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4doy"]
+atlas = ExtResource("1_kt6e4")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_led3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dw20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e3nnb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3eppv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smm3i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ff1t2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8yrj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tb6bx")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pys27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkm4y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8720m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvugj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1wc6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7yrux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0gy3s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7toin")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfvnr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u700g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gfqbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4doy")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 8.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"WENDIGO_GHOST_NAME\")
+var max_health:int = 34
+var current_health:int
+var intent_pos_y = 90
+
+var attacking = true
+var base_damage:int = 7
+var damage:int
+
+var blocking = false
+var base_armor_gain = 0
+var armor = 0
+
+var buffing = true
+var buff_type = tr(\"RAGE_NAME\")
+var buff_amount = 2
+var buff = 1
+
+var debuffing = true
+var debuff_type = tr(\"BLEEDING_NAME\")
+var debuff_amount = 4
+var debuff = 1
+
+	
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="FrozenViking" type="AnimatedSprite2D"]
+modulate = Color(0.878431, 1, 1, 0.654902)
+position = Vector2(8, -120)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.883156
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_7i2kn")
+volume_db = -25.073
+pitch_scale = 0.95

@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://c4b1h5iscairp"]
+
+[ext_resource type="Texture2D" uid="uid://b1uwrv8ppt8qe" path="res://Textures/status_textures/fireicon.png" id="1_d176y"]
+[ext_resource type="Script" uid="uid://w8jwtvvbxcoe" path="res://Misc/burning.gd" id="1_xs3qo"]
+[ext_resource type="AudioStream" uid="uid://cdewi5ud8lj5m" path="res://Sounds/Effects/magicsfc.mp3" id="2_t5lnf"]
+[ext_resource type="AudioStream" uid="uid://c6gi1y0xqli31" path="res://Sounds/Effects/burningSFX.mp3" id="3_wg7vw"]
+
+[node name="Burning" type="Control" groups=["status"]]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_xs3qo")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_d176y")
+
+[node name="Counter" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_right = 151.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.752941, 0.741176, 0.752941, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 64
+text = "2"
+horizontal_alignment = 1
+
+[node name="enemydebuff" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_t5lnf")
+volume_db = -20.0
+pitch_scale = 1.13
+
+[node name="burningSFX" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("3_wg7vw")
+volume_db = -20.0
+pitch_scale = 0.65

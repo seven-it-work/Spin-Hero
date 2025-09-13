@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3 uid="uid://bvg4ln1yxnjnl"]
+
+[ext_resource type="Texture2D" uid="uid://bv0o7ek8dxnlk" path="res://Textures/symbols_textures/shadowchakram.png" id="1_hsa4y"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"SHADOW_CHAKRAM_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 12
+var desc = tr(\"SHADOW_CHAKRAM_DESC\")
+var calc_priority = 25
+var weapon_type = \"Ranged\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+func calculate():
+	var debuffs_name_array:Array = []
+	for status in Globals.all_debuffs:
+		debuffs_name_array.append(status.get(\"status_name\"))
+		
+	for status in Globals.game.get(\"statuses_enemy\").get_children():
+		if status.get(\"status_name\") in debuffs_name_array:
+			modifier += 8
+				
+	calc_anim()
+	return value + modifier
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+
+"
+
+[node name="ShadowChakram" type="Control" groups=["ranged", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_hsa4y")

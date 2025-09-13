@@ -1,0 +1,1934 @@
+[gd_scene load_steps=57 format=3 uid="uid://bgmnnamit3v2p"]
+
+[ext_resource type="StyleBox" uid="uid://bac2ww6064ef" path="res://Styles/optionboxnormal.tres" id="1_ive3l"]
+[ext_resource type="StyleBox" uid="uid://bxg4bphbikrl5" path="res://Styles/optionboxhover.tres" id="2_74rbo"]
+[ext_resource type="Texture2D" uid="uid://bee3c5ergexsn" path="res://Misc/Map Gen/map_icons/battle_icon.png" id="2_kbdlm"]
+[ext_resource type="Script" uid="uid://b17mphn4bjhyj" path="res://addons/label_font_auto_sizer/label_auto_sizer.gd" id="2_rnjs6"]
+[ext_resource type="Texture2D" uid="uid://bt15rratcrsxi" path="res://Misc/Map Gen/map_icons/corrupted_elite.png" id="3_vghoi"]
+[ext_resource type="Texture2D" uid="uid://cyh388rysuaw0" path="res://Misc/Map Gen/map_icons/campfire_icon.png" id="3_vl6fc"]
+[ext_resource type="Texture2D" uid="uid://rkgtxvnvlkg6" path="res://Misc/Map Gen/map_icons/shop_icon.png" id="4_vjwma"]
+[ext_resource type="Texture2D" uid="uid://dxdeyb0jmygst" path="res://Misc/Map Gen/map_icons/elite_icon.png" id="5_xfeto"]
+[ext_resource type="Texture2D" uid="uid://dmyk4vtxaofeb" path="res://Misc/Map Gen/map_icons/boss_icon.png" id="6_vo152"]
+[ext_resource type="Texture2D" uid="uid://dso216roldmnk" path="res://Misc/Map Gen/map_icons/closed_chest_icon.png" id="7_mxc5n"]
+[ext_resource type="Texture2D" uid="uid://bjg5wnand0x41" path="res://Misc/Map Gen/map_icons/open_chest_icon.png" id="8_e658q"]
+[ext_resource type="Texture2D" uid="uid://dcsa6eiee42yl" path="res://Textures/misc_textures/damageicon.png" id="11_2r31m"]
+[ext_resource type="Texture2D" uid="uid://c1j7pqrqtwvhk" path="res://Textures/misc_textures/rangeddamageicon.png" id="12_yykjv"]
+[ext_resource type="Texture2D" uid="uid://bjqedgy6n2at2" path="res://Textures/misc_textures/magicdamageicon.png" id="13_5g2o0"]
+[ext_resource type="Texture2D" uid="uid://bmbwod78r2g3b" path="res://Textures/misc_textures/armoricon.png" id="14_ce4kb"]
+[ext_resource type="Texture2D" uid="uid://bhm36q3mwq1oo" path="res://Textures/misc_textures/miscicon.png" id="15_l5m2y"]
+[ext_resource type="Texture2D" uid="uid://dq0nqdua8lok5" path="res://Textures/status_textures/poisonicon.png" id="16_jo38t"]
+[ext_resource type="Texture2D" uid="uid://b74favfjbofu" path="res://Textures/status_textures/rageicon.png" id="18_f6wd0"]
+[ext_resource type="Texture2D" uid="uid://b1uwrv8ppt8qe" path="res://Textures/status_textures/fireicon.png" id="19_kox6j"]
+[ext_resource type="Texture2D" uid="uid://bqb3312ubb205" path="res://Textures/status_textures/regenerationicon.png" id="20_47n32"]
+[ext_resource type="Texture2D" uid="uid://0eq1ad68c8lj" path="res://Textures/status_textures/frailicon.png" id="21_dm5r6"]
+[ext_resource type="Texture2D" uid="uid://b01konprhwgjb" path="res://Textures/status_textures/strengthicon.png" id="23_af8br"]
+[ext_resource type="Texture2D" uid="uid://dlgohqs717pfg" path="res://Textures/status_textures/weaknessicon.png" id="23_th8m8"]
+[ext_resource type="Texture2D" uid="uid://6eq3c7eo2qb1" path="res://Textures/status_textures/vampirismicon.png" id="24_u0r36"]
+[ext_resource type="Texture2D" uid="uid://8bdp0n16opxh" path="res://Textures/status_textures/bleedingicon.png" id="25_qcxhr"]
+[ext_resource type="Texture2D" uid="uid://3hx8hxanuwl7" path="res://Textures/status_textures/thornsicon.png" id="26_fp3br"]
+[ext_resource type="Texture2D" uid="uid://cmatuhkvw4l0" path="res://Textures/status_textures/shockicon.png" id="27_wqmqj"]
+[ext_resource type="Texture2D" uid="uid://cu2ed4lkjb4qn" path="res://Textures/status_textures/fortifiedicon.png" id="28_78o5e"]
+
+[sub_resource type="GDScript" id="GDScript_4donx"]
+script/source = "extends Control
+
+func _on_map_pressed():
+	for sound in get_tree().get_nodes_in_group(\"sound_effect\"):
+		if sound.name == \"button_click\": sound.play()
+	for section in get_tree().get_nodes_in_group(\"RightPanel\"):
+		section.visible = false
+	$Panel/RightPanel/Map.visible = true
+
+func _on_combat_pressed():
+	for sound in get_tree().get_nodes_in_group(\"sound_effect\"):
+		if sound.name == \"button_click\": sound.play()
+	for section in get_tree().get_nodes_in_group(\"RightPanel\"):
+		section.visible = false
+	$Panel/RightPanel/Combat.visible = true
+
+func _on_symbols_pressed():
+	for sound in get_tree().get_nodes_in_group(\"sound_effect\"):
+		if sound.name == \"button_click\": sound.play()
+	for section in get_tree().get_nodes_in_group(\"RightPanel\"):
+		section.visible = false
+	$Panel/RightPanel/Symbols.visible = true
+
+func _on_runes_pressed():
+	for sound in get_tree().get_nodes_in_group(\"sound_effect\"):
+		if sound.name == \"button_click\": sound.play()
+	for section in get_tree().get_nodes_in_group(\"RightPanel\"):
+		section.visible = false
+	$Panel/RightPanel/Runes.visible = true
+
+func _on_status_effects_pressed():
+	for sound in get_tree().get_nodes_in_group(\"sound_effect\"):
+		if sound.name == \"button_click\": sound.play()
+	for section in get_tree().get_nodes_in_group(\"RightPanel\"):
+		section.visible = false
+	$Panel/RightPanel/StatusEffects.visible = true
+
+
+func _on_close_button_pressed():
+	for sound in get_tree().get_nodes_in_group(\"sound_effect\"):
+		if sound.name == \"button_click\": sound.play()
+	$AnimationPlayer.play(\"Guide_hide\")
+
+
+func _on_status_effects_2_pressed():
+	for sound in get_tree().get_nodes_in_group(\"sound_effect\"):
+		if sound.name == \"button_click\": sound.play()
+	for section in get_tree().get_nodes_in_group(\"RightPanel\"):
+		section.visible = false
+	$Panel/RightPanel/StatusEffects2.visible = true
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8bwgi"]
+bg_color = Color(0.523247, 0.447463, 0.315194, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6yqux"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rebqp"]
+bg_color = Color(0.630853, 0.544146, 0.400439, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.152941, 0.152941, 0.152941, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0oe4q"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_se6vc"]
+font_size = 20
+font_color = Color(0.863315, 0.859743, 0.856686, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_uosd3"]
+font_size = 18
+font_color = Color(0.670588, 0.670588, 0.670588, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_780nm"]
+font_size = 18
+font_color = Color(0.298039, 0.588235, 0.266667, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_18kv3"]
+font_size = 18
+font_color = Color(0.364706, 0.545098, 0.968627, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qjsb2"]
+font_size = 18
+font_color = Color(0.564706, 0.313726, 0.847059, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_f0sk4"]
+font_size = 18
+font_color = Color(0.964706, 0.560784, 0.215686, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ueaad"]
+font_size = 18
+font_color = Color(0.94902, 0.619608, 0.466667, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mw7a4"]
+line_spacing = -4.0
+font_size = 24
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_q73f3"]
+font_size = 24
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_exk5o"]
+font_size = 24
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2uq3u"]
+font_size = 24
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3a7ke"]
+font_size = 22
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bkwie"]
+font_size = 24
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kiore"]
+font_size = 24
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tchbl"]
+font_size = 24
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_se37u"]
+font_size = 24
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bevwn"]
+font_size = 24
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ykxvr"]
+font_size = 22
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7cbkg"]
+font_size = 24
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_h8xxq"]
+font_size = 24
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_t0t4a"]
+resource_name = "Guide_hide"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yxmik"]
+resource_name = "Guide_show"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kxd6o"]
+_data = {
+&"Guide_hide": SubResource("Animation_t0t4a"),
+&"Guide_show": SubResource("Animation_yxmik")
+}
+
+[node name="Adventure_Guide" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_4donx")
+
+[node name="BG" type="Panel" parent="."]
+layout_mode = 0
+offset_left = -3080.0
+offset_top = -2272.0
+offset_right = 5120.0
+offset_bottom = 3336.0
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -424.0
+offset_top = -288.0
+offset_right = 432.0
+offset_bottom = 264.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("1_ive3l")
+
+[node name="Guide_Text" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -416.0
+offset_top = -272.0
+offset_right = 416.0
+offset_bottom = -216.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.749498, 0.87776, 0.56848, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 32
+text = "ADVENTURE_GUIDE_NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeftPanel" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 64.0
+offset_right = 264.0
+offset_bottom = 528.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8bwgi")
+
+[node name="GridContainer" type="GridContainer" parent="Panel/LeftPanel"]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 208.0
+offset_bottom = 464.0
+
+[node name="Map" type="Button" parent="Panel/LeftPanel/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6yqux")
+theme_override_styles/hover = ExtResource("2_74rbo")
+theme_override_styles/pressed = ExtResource("1_ive3l")
+theme_override_styles/normal = ExtResource("1_ive3l")
+text = "MAP_BUTTON"
+
+[node name="Symbols" type="Button" parent="Panel/LeftPanel/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6yqux")
+theme_override_styles/hover = ExtResource("2_74rbo")
+theme_override_styles/pressed = ExtResource("1_ive3l")
+theme_override_styles/normal = ExtResource("1_ive3l")
+text = "SYMBOLS_BUTTON"
+
+[node name="Runes" type="Button" parent="Panel/LeftPanel/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6yqux")
+theme_override_styles/hover = ExtResource("2_74rbo")
+theme_override_styles/pressed = ExtResource("1_ive3l")
+theme_override_styles/normal = ExtResource("1_ive3l")
+text = "RUNES_TEXT"
+
+[node name="Combat" type="Button" parent="Panel/LeftPanel/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6yqux")
+theme_override_styles/hover = ExtResource("2_74rbo")
+theme_override_styles/pressed = ExtResource("1_ive3l")
+theme_override_styles/normal = ExtResource("1_ive3l")
+text = "COMBAT_BUTTON"
+
+[node name="Status Effects" type="Button" parent="Panel/LeftPanel/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6yqux")
+theme_override_styles/hover = ExtResource("2_74rbo")
+theme_override_styles/pressed = ExtResource("1_ive3l")
+theme_override_styles/normal = ExtResource("1_ive3l")
+text = "STATUS_EFFECTS_BUTTON"
+
+[node name="Status Effects2" type="Button" parent="Panel/LeftPanel/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6yqux")
+theme_override_styles/hover = ExtResource("2_74rbo")
+theme_override_styles/pressed = ExtResource("1_ive3l")
+theme_override_styles/normal = ExtResource("1_ive3l")
+text = "STATUS_EFFECTS2_BUTTON"
+
+[node name="RightPanel" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 64.0
+offset_right = 824.0
+offset_bottom = 528.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rebqp")
+
+[node name="Map" type="Panel" parent="Panel/RightPanel" groups=["RightPanel"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.0
+offset_top = -232.0
+offset_right = 264.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0oe4q")
+
+[node name="Header" type="Label" parent="Panel/RightPanel/Map"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -224.0
+offset_right = 256.0
+offset_bottom = -172.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.806798, 0.68844, 0.21833, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 28
+text = "MAP_BUTTON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="Panel/RightPanel/Map"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -176.0
+offset_right = 256.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.949234, 0.946713, 0.94504, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_TEXT1"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 16
+_current_font_size = 16
+_last_size_state = 1
+
+[node name="Legend" type="GridContainer" parent="Panel/RightPanel/Map"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -164.0
+offset_top = -44.0
+offset_right = 209.0
+offset_bottom = 188.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 100
+theme_override_constants/v_separation = 15
+columns = 2
+
+[node name="legend_text7" type="Label" parent="Panel/RightPanel/Map/Legend"]
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 6
+text = "GUIDE_TEXT2"
+label_settings = SubResource("LabelSettings_se6vc")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/Map/Legend/legend_text7"]
+position = Vector2(-24, 8)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("3_vl6fc")
+
+[node name="legend_text5" type="Label" parent="Panel/RightPanel/Map/Legend"]
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 6
+text = "GUIDE_TEXT6"
+label_settings = SubResource("LabelSettings_se6vc")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/Map/Legend/legend_text5"]
+position = Vector2(-24, 5)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("6_vo152")
+
+[node name="legend_text1" type="Label" parent="Panel/RightPanel/Map/Legend"]
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 6
+text = "GUIDE_TEXT3"
+label_settings = SubResource("LabelSettings_se6vc")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/Map/Legend/legend_text1"]
+position = Vector2(-24, 10)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_kbdlm")
+
+[node name="legend_text8" type="Label" parent="Panel/RightPanel/Map/Legend"]
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 6
+text = "GUIDE_TEXT7"
+label_settings = SubResource("LabelSettings_se6vc")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/Map/Legend/legend_text8"]
+position = Vector2(-24, 11)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("8_e658q")
+
+[node name="legend_text4" type="Label" parent="Panel/RightPanel/Map/Legend"]
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 6
+text = "GUIDE_TEXT4"
+label_settings = SubResource("LabelSettings_se6vc")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/Map/Legend/legend_text4"]
+position = Vector2(-24, 7)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("5_xfeto")
+
+[node name="legend_text6" type="Label" parent="Panel/RightPanel/Map/Legend"]
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 6
+text = "GUIDE_TEXT9"
+label_settings = SubResource("LabelSettings_se6vc")
+vertical_alignment = 1
+
+[node name="Sprite2D2" type="Sprite2D" parent="Panel/RightPanel/Map/Legend/legend_text6"]
+position = Vector2(-24, 12)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("7_mxc5n")
+
+[node name="legend_text2" type="Label" parent="Panel/RightPanel/Map/Legend"]
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 6
+text = "GUIDE_TEXT5"
+label_settings = SubResource("LabelSettings_se6vc")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/Map/Legend/legend_text2"]
+position = Vector2(-24, 6)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("3_vghoi")
+
+[node name="legend_text3" type="Label" parent="Panel/RightPanel/Map/Legend"]
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 6
+text = "GUIDE_TEXT8"
+label_settings = SubResource("LabelSettings_se6vc")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/Map/Legend/legend_text3"]
+position = Vector2(-24, 8)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("4_vjwma")
+
+[node name="Combat" type="Panel" parent="Panel/RightPanel" groups=["RightPanel"]]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.0
+offset_top = -232.0
+offset_right = 264.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0oe4q")
+
+[node name="Header" type="Label" parent="Panel/RightPanel/Combat"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -224.0
+offset_right = 256.0
+offset_bottom = -172.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.968718, 0.559033, 0.591281, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 28
+text = "COMBAT_BUTTON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="Panel/RightPanel/Combat"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -160.0
+offset_right = 256.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.949234, 0.946713, 0.94504, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_TEXT10"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Text2" type="Label" parent="Panel/RightPanel/Combat"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -252.0
+offset_top = 72.0
+offset_right = 260.0
+offset_bottom = 224.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.949234, 0.946713, 0.94504, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_TEXT11"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Symbols" type="Panel" parent="Panel/RightPanel" groups=["RightPanel"]]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.0
+offset_top = -232.0
+offset_right = 264.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0oe4q")
+
+[node name="Header" type="Label" parent="Panel/RightPanel/Symbols"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -224.0
+offset_right = 256.0
+offset_bottom = -172.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.682353, 0.654902, 0.831373, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 28
+text = "SYMBOLS_BUTTON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="Panel/RightPanel/Symbols"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -176.0
+offset_right = 256.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.949234, 0.946713, 0.94504, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_TEXT12"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 16
+_current_font_size = 16
+_last_size_state = 1
+
+[node name="Text2" type="Label" parent="Panel/RightPanel/Symbols"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -252.0
+offset_top = 20.0
+offset_right = 252.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.949234, 0.946713, 0.94504, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_TEXT13"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 16
+_current_font_size = 16
+_last_size_state = 1
+
+[node name="GridContainer" type="GridContainer" parent="Panel/RightPanel/Symbols"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -44.0
+offset_right = 180.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3
+
+[node name="legend_text7" type="Label" parent="Panel/RightPanel/Symbols/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 7
+size_flags_vertical = 6
+text = "COMMON_TEXT"
+label_settings = SubResource("LabelSettings_uosd3")
+vertical_alignment = 1
+
+[node name="legend_text8" type="Label" parent="Panel/RightPanel/Symbols/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 7
+size_flags_vertical = 6
+text = "UNCOMMON_TEXT"
+label_settings = SubResource("LabelSettings_780nm")
+vertical_alignment = 1
+
+[node name="legend_text9" type="Label" parent="Panel/RightPanel/Symbols/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 7
+size_flags_vertical = 6
+text = "RARE_TEXT"
+label_settings = SubResource("LabelSettings_18kv3")
+vertical_alignment = 1
+
+[node name="legend_text10" type="Label" parent="Panel/RightPanel/Symbols/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 7
+size_flags_vertical = 6
+text = "EPIC_TEXT"
+label_settings = SubResource("LabelSettings_qjsb2")
+vertical_alignment = 1
+
+[node name="legend_text11" type="Label" parent="Panel/RightPanel/Symbols/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 7
+size_flags_vertical = 6
+text = "LEGENDARY_TEXT"
+label_settings = SubResource("LabelSettings_f0sk4")
+vertical_alignment = 1
+
+[node name="legend_text12" type="Label" parent="Panel/RightPanel/Symbols/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 7
+size_flags_vertical = 6
+text = "UNIQUE_TEXT"
+label_settings = SubResource("LabelSettings_ueaad")
+vertical_alignment = 1
+
+[node name="Legend" type="GridContainer" parent="Panel/RightPanel/Symbols"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -164.0
+offset_top = 108.0
+offset_right = 263.0
+offset_bottom = 340.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 50
+theme_override_constants/v_separation = 25
+columns = 3
+
+[node name="legend_text5" type="Label" parent="Panel/RightPanel/Symbols/Legend"]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "GUIDE_TEXT14"
+label_settings = SubResource("LabelSettings_se6vc")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/Symbols/Legend/legend_text5"]
+position = Vector2(-24, 5)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("11_2r31m")
+
+[node name="legend_text1" type="Label" parent="Panel/RightPanel/Symbols/Legend"]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "GUIDE_TEXT15"
+label_settings = SubResource("LabelSettings_se6vc")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/Symbols/Legend/legend_text1"]
+position = Vector2(-24, 10)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("12_yykjv")
+
+[node name="legend_text7" type="Label" parent="Panel/RightPanel/Symbols/Legend"]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "GUIDE_TEXT16"
+label_settings = SubResource("LabelSettings_se6vc")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/Symbols/Legend/legend_text7"]
+position = Vector2(-24, 8)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("13_5g2o0")
+
+[node name="legend_text4" type="Label" parent="Panel/RightPanel/Symbols/Legend"]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "GUIDE_TEXT17"
+label_settings = SubResource("LabelSettings_se6vc")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/Symbols/Legend/legend_text4"]
+position = Vector2(-24, 7)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("14_ce4kb")
+
+[node name="legend_text8" type="Label" parent="Panel/RightPanel/Symbols/Legend"]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "GUIDE_TEXT18"
+label_settings = SubResource("LabelSettings_se6vc")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/Symbols/Legend/legend_text8"]
+position = Vector2(-24, 8)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("15_l5m2y")
+
+[node name="Runes" type="Panel" parent="Panel/RightPanel" groups=["RightPanel"]]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.0
+offset_top = -232.0
+offset_right = 264.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0oe4q")
+
+[node name="Header" type="Label" parent="Panel/RightPanel/Runes"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -224.0
+offset_right = 256.0
+offset_bottom = -172.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.831373, 0.623529, 0.580392, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 28
+text = "RUNES_TEXT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="Panel/RightPanel/Runes"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -176.0
+offset_right = 256.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.949234, 0.946713, 0.94504, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_TEXT19"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 16
+_current_font_size = 16
+_last_size_state = 1
+
+[node name="Text2" type="Label" parent="Panel/RightPanel/Runes"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -252.0
+offset_top = 36.0
+offset_right = 252.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.949234, 0.946713, 0.94504, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_TEXT20"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 16
+_current_font_size = 16
+_last_size_state = 1
+
+[node name="GridContainer" type="GridContainer" parent="Panel/RightPanel/Runes"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -36.0
+offset_right = 180.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3
+
+[node name="legend_text9" type="Label" parent="Panel/RightPanel/Runes/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 7
+size_flags_vertical = 6
+text = "RARE_TEXT"
+label_settings = SubResource("LabelSettings_18kv3")
+vertical_alignment = 1
+
+[node name="legend_text10" type="Label" parent="Panel/RightPanel/Runes/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 7
+size_flags_vertical = 6
+text = "EPIC_TEXT"
+label_settings = SubResource("LabelSettings_qjsb2")
+vertical_alignment = 1
+
+[node name="legend_text11" type="Label" parent="Panel/RightPanel/Runes/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 7
+size_flags_vertical = 6
+text = "LEGENDARY_TEXT"
+label_settings = SubResource("LabelSettings_f0sk4")
+vertical_alignment = 1
+
+[node name="StatusEffects" type="Panel" parent="Panel/RightPanel" groups=["RightPanel"]]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.0
+offset_top = -232.0
+offset_right = 264.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0oe4q")
+
+[node name="Header" type="Label" parent="Panel/RightPanel/StatusEffects"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -224.0
+offset_right = 256.0
+offset_bottom = -172.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.415437, 0.756879, 0.663347, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 28
+text = "STATUS_EFFECTS_BUTTON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="Panel/RightPanel/StatusEffects"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -176.0
+offset_right = 256.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.949234, 0.946713, 0.94504, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_TEXT21"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 16
+_current_font_size = 16
+_last_size_state = 1
+
+[node name="Container" type="Control" parent="Panel/RightPanel/StatusEffects"]
+layout_mode = 2
+anchors_preset = 0
+offset_left = 260.0
+offset_top = 452.0
+offset_right = 260.0
+offset_bottom = 452.0
+scale = Vector2(0.95, 0.95)
+
+[node name="StatusTooltip" type="Panel" parent="Panel/RightPanel/StatusEffects/Container"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -277.895
+offset_top = -362.105
+offset_right = 24.1052
+offset_bottom = -221.105
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(152, 72)
+theme_override_styles/panel = ExtResource("1_ive3l")
+
+[node name="Name" type="Label" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 299.0
+offset_bottom = 44.0
+text = "POISON_NAME"
+label_settings = SubResource("LabelSettings_mw7a4")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip"]
+position = Vector2(151, 55)
+scale = Vector2(2.7, 2.453)
+texture = ExtResource("16_jo38t")
+
+[node name="Desc" type="Label" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0198676
+anchor_top = 0.510638
+anchor_right = 0.967136
+anchor_bottom = 0.930709
+offset_right = 196.925
+offset_bottom = 48.77
+scale = Vector2(0.6, 0.6)
+text = "POISON_DESC"
+label_settings = SubResource("LabelSettings_q73f3")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 24
+_current_font_size = 24
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusTooltip3" type="Panel" parent="Panel/RightPanel/StatusEffects/Container"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.2631
+offset_top = -126.316
+offset_right = 276.737
+offset_bottom = 14.6842
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(152, 72)
+theme_override_styles/panel = ExtResource("1_ive3l")
+
+[node name="Name" type="Label" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip3"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 299.0
+offset_bottom = 44.0
+text = "RAGE_NAME"
+label_settings = SubResource("LabelSettings_mw7a4")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip3"]
+position = Vector2(151, 55)
+scale = Vector2(2.7, 2.453)
+texture = ExtResource("18_f6wd0")
+
+[node name="Desc" type="Label" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0198676
+anchor_top = 0.510638
+anchor_right = 0.967136
+anchor_bottom = 0.930709
+offset_right = 196.925
+offset_bottom = 48.77
+scale = Vector2(0.6, 0.6)
+text = "RAGE_DESC"
+label_settings = SubResource("LabelSettings_exk5o")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 24
+_current_font_size = 24
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusTooltip4" type="Panel" parent="Panel/RightPanel/StatusEffects/Container"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -277.895
+offset_top = -244.211
+offset_right = 24.1052
+offset_bottom = -103.211
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(152, 72)
+theme_override_styles/panel = ExtResource("1_ive3l")
+
+[node name="Name" type="Label" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip4"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 299.0
+offset_bottom = 44.0
+text = "BURNING_NAME"
+label_settings = SubResource("LabelSettings_mw7a4")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip4"]
+position = Vector2(151, 55)
+scale = Vector2(2.7, 2.453)
+texture = ExtResource("19_kox6j")
+
+[node name="Desc" type="Label" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0198676
+anchor_top = 0.510638
+anchor_right = 0.967136
+anchor_bottom = 0.930709
+offset_right = 196.925
+offset_bottom = 48.77
+scale = Vector2(0.6, 0.6)
+text = "BURNING_DESC"
+label_settings = SubResource("LabelSettings_2uq3u")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 24
+_current_font_size = 24
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusTooltip5" type="Panel" parent="Panel/RightPanel/StatusEffects/Container"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.2631
+offset_top = -244.211
+offset_right = 276.737
+offset_bottom = -103.211
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(152, 72)
+theme_override_styles/panel = ExtResource("1_ive3l")
+
+[node name="Name" type="Label" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip5"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 299.0
+offset_bottom = 44.0
+text = "REGENERATION_NAME"
+label_settings = SubResource("LabelSettings_mw7a4")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip5"]
+position = Vector2(151, 55)
+scale = Vector2(2.7, 2.453)
+texture = ExtResource("20_47n32")
+
+[node name="Desc" type="Label" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip5"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0198676
+anchor_top = 0.510638
+anchor_right = 0.967136
+anchor_bottom = 0.930709
+offset_right = 196.925
+offset_bottom = 48.77
+scale = Vector2(0.6, 0.6)
+text = "REGENERATION_DESC"
+label_settings = SubResource("LabelSettings_3a7ke")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 22
+_current_font_size = 22
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusTooltip6" type="Panel" parent="Panel/RightPanel/StatusEffects/Container"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -277.895
+offset_top = -126.316
+offset_right = 24.1052
+offset_bottom = 14.6842
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(152, 72)
+theme_override_styles/panel = ExtResource("1_ive3l")
+
+[node name="Name" type="Label" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip6"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 299.0
+offset_bottom = 44.0
+text = "FRAIL_NAME"
+label_settings = SubResource("LabelSettings_mw7a4")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip6"]
+position = Vector2(151, 55)
+scale = Vector2(2.7, 2.453)
+texture = ExtResource("21_dm5r6")
+
+[node name="Desc" type="Label" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip6"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0198676
+anchor_top = 0.510638
+anchor_right = 0.967136
+anchor_bottom = 0.930709
+offset_right = 196.925
+offset_bottom = 48.77
+scale = Vector2(0.6, 0.6)
+text = "FRAIL_DESC"
+label_settings = SubResource("LabelSettings_bkwie")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 24
+_current_font_size = 24
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusTooltip8" type="Panel" parent="Panel/RightPanel/StatusEffects/Container"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.2631
+offset_top = -362.105
+offset_right = 276.737
+offset_bottom = -221.105
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(152, 72)
+theme_override_styles/panel = ExtResource("1_ive3l")
+
+[node name="Name" type="Label" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip8"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 299.0
+offset_bottom = 44.0
+text = "POWER_NAME"
+label_settings = SubResource("LabelSettings_mw7a4")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip8"]
+position = Vector2(151, 55)
+scale = Vector2(2.7, 2.453)
+texture = ExtResource("23_af8br")
+
+[node name="Desc" type="Label" parent="Panel/RightPanel/StatusEffects/Container/StatusTooltip8"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0198676
+anchor_top = 0.510638
+anchor_right = 0.967136
+anchor_bottom = 0.930709
+offset_right = 196.925
+offset_bottom = 48.77
+scale = Vector2(0.6, 0.6)
+text = "POWER_DESC"
+label_settings = SubResource("LabelSettings_kiore")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 24
+_current_font_size = 24
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusEffects2" type="Panel" parent="Panel/RightPanel" groups=["RightPanel"]]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.0
+offset_top = -232.0
+offset_right = 264.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0oe4q")
+
+[node name="Header" type="Label" parent="Panel/RightPanel/StatusEffects2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -224.0
+offset_right = 256.0
+offset_bottom = -172.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.415437, 0.756879, 0.663347, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 28
+text = "STATUS_EFFECTS2_BUTTON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="Panel/RightPanel/StatusEffects2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -176.0
+offset_right = 256.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 0)
+theme_override_colors/font_color = Color(0.949234, 0.946713, 0.94504, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_TEXT21"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 16
+_current_font_size = 16
+_last_size_state = 1
+
+[node name="Container" type="Control" parent="Panel/RightPanel/StatusEffects2"]
+layout_mode = 2
+anchors_preset = 0
+offset_left = 260.0
+offset_top = 452.0
+offset_right = 260.0
+offset_bottom = 452.0
+scale = Vector2(0.95, 0.95)
+
+[node name="StatusTooltip" type="Panel" parent="Panel/RightPanel/StatusEffects2/Container"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -277.895
+offset_top = -362.105
+offset_right = 24.1052
+offset_bottom = -221.105
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(152, 72)
+theme_override_styles/panel = ExtResource("1_ive3l")
+
+[node name="Name" type="Label" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 299.0
+offset_bottom = 44.0
+text = "WEAKNESS_NAME"
+label_settings = SubResource("LabelSettings_mw7a4")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip"]
+position = Vector2(151, 55)
+scale = Vector2(2.7, 2.453)
+texture = ExtResource("23_th8m8")
+
+[node name="Desc" type="Label" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0198676
+anchor_top = 0.510638
+anchor_right = 0.967136
+anchor_bottom = 0.930709
+offset_right = 196.925
+offset_bottom = 48.77
+scale = Vector2(0.6, 0.6)
+text = "WEAKNESS_DESC"
+label_settings = SubResource("LabelSettings_tchbl")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 24
+_current_font_size = 24
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusTooltip3" type="Panel" parent="Panel/RightPanel/StatusEffects2/Container"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.2631
+offset_top = -126.316
+offset_right = 276.737
+offset_bottom = 14.6842
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(152, 72)
+theme_override_styles/panel = ExtResource("1_ive3l")
+
+[node name="Name" type="Label" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip3"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 299.0
+offset_bottom = 44.0
+text = "VAMPIRISM_NAME"
+label_settings = SubResource("LabelSettings_mw7a4")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip3"]
+position = Vector2(151, 55)
+scale = Vector2(2.7, 2.453)
+texture = ExtResource("24_u0r36")
+
+[node name="Desc" type="Label" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0198676
+anchor_top = 0.510638
+anchor_right = 0.967136
+anchor_bottom = 0.930709
+offset_right = 196.925
+offset_bottom = 48.77
+scale = Vector2(0.6, 0.6)
+text = "VAMPIRISM_DESC"
+label_settings = SubResource("LabelSettings_se37u")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 24
+_current_font_size = 24
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusTooltip4" type="Panel" parent="Panel/RightPanel/StatusEffects2/Container"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -277.895
+offset_top = -244.211
+offset_right = 24.1052
+offset_bottom = -103.211
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(152, 72)
+theme_override_styles/panel = ExtResource("1_ive3l")
+
+[node name="Name" type="Label" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip4"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 299.0
+offset_bottom = 44.0
+text = "BLEEDING_NAME"
+label_settings = SubResource("LabelSettings_mw7a4")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip4"]
+position = Vector2(151, 55)
+scale = Vector2(2.7, 2.453)
+texture = ExtResource("25_qcxhr")
+
+[node name="Desc" type="Label" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0198676
+anchor_top = 0.510638
+anchor_right = 0.967136
+anchor_bottom = 0.930709
+offset_right = 196.925
+offset_bottom = 48.77
+scale = Vector2(0.6, 0.6)
+text = "BLEEDING_DESC"
+label_settings = SubResource("LabelSettings_bevwn")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 24
+_current_font_size = 24
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusTooltip5" type="Panel" parent="Panel/RightPanel/StatusEffects2/Container"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.2631
+offset_top = -244.211
+offset_right = 276.737
+offset_bottom = -103.211
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(152, 72)
+theme_override_styles/panel = ExtResource("1_ive3l")
+
+[node name="Name" type="Label" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip5"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 299.0
+offset_bottom = 44.0
+text = "THORNS_NAME"
+label_settings = SubResource("LabelSettings_mw7a4")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip5"]
+position = Vector2(151, 55)
+scale = Vector2(2.7, 2.453)
+texture = ExtResource("26_fp3br")
+
+[node name="Desc" type="Label" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip5"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0198676
+anchor_top = 0.510638
+anchor_right = 0.967136
+anchor_bottom = 0.930709
+offset_right = 196.925
+offset_bottom = 48.77
+scale = Vector2(0.6, 0.6)
+text = "THORNS_DESC"
+label_settings = SubResource("LabelSettings_ykxvr")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 22
+_current_font_size = 22
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusTooltip6" type="Panel" parent="Panel/RightPanel/StatusEffects2/Container"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -277.895
+offset_top = -126.316
+offset_right = 24.1052
+offset_bottom = 14.6842
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(152, 72)
+theme_override_styles/panel = ExtResource("1_ive3l")
+
+[node name="Name" type="Label" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip6"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 299.0
+offset_bottom = 44.0
+text = "SHOCK_NAME"
+label_settings = SubResource("LabelSettings_mw7a4")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip6"]
+position = Vector2(151, 55)
+scale = Vector2(2.7, 2.453)
+texture = ExtResource("27_wqmqj")
+
+[node name="Desc" type="Label" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip6"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0198676
+anchor_top = 0.510638
+anchor_right = 0.967136
+anchor_bottom = 0.930709
+offset_right = 196.925
+offset_bottom = 48.77
+scale = Vector2(0.6, 0.6)
+text = "SHOCK_DESC"
+label_settings = SubResource("LabelSettings_7cbkg")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 24
+_current_font_size = 24
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusTooltip8" type="Panel" parent="Panel/RightPanel/StatusEffects2/Container"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.2631
+offset_top = -362.105
+offset_right = 276.737
+offset_bottom = -221.105
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(152, 72)
+theme_override_styles/panel = ExtResource("1_ive3l")
+
+[node name="Name" type="Label" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip8"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 299.0
+offset_bottom = 44.0
+text = "FORTIFIED_NAME"
+label_settings = SubResource("LabelSettings_mw7a4")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip8"]
+position = Vector2(151, 55)
+scale = Vector2(2.7, 2.453)
+texture = ExtResource("28_78o5e")
+
+[node name="Desc" type="Label" parent="Panel/RightPanel/StatusEffects2/Container/StatusTooltip8"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0198676
+anchor_top = 0.510638
+anchor_right = 0.967136
+anchor_bottom = 0.930709
+offset_right = 196.925
+offset_bottom = 48.77
+scale = Vector2(0.6, 0.6)
+text = "FORTIFIED_DESC"
+label_settings = SubResource("LabelSettings_h8xxq")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("2_rnjs6")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 24
+_current_font_size = 24
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CloseButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = 252.0
+offset_right = 148.0
+offset_bottom = 313.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(128, 32)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 24
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = ExtResource("2_74rbo")
+theme_override_styles/hover = ExtResource("2_74rbo")
+theme_override_styles/pressed = ExtResource("1_ive3l")
+theme_override_styles/normal = ExtResource("1_ive3l")
+text = "CLOSE_BUTTON"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_kxd6o")
+}
+
+[connection signal="pressed" from="Panel/LeftPanel/GridContainer/Map" to="." method="_on_map_pressed"]
+[connection signal="pressed" from="Panel/LeftPanel/GridContainer/Symbols" to="." method="_on_symbols_pressed"]
+[connection signal="pressed" from="Panel/LeftPanel/GridContainer/Runes" to="." method="_on_runes_pressed"]
+[connection signal="pressed" from="Panel/LeftPanel/GridContainer/Combat" to="." method="_on_combat_pressed"]
+[connection signal="pressed" from="Panel/LeftPanel/GridContainer/Status Effects" to="." method="_on_status_effects_pressed"]
+[connection signal="pressed" from="Panel/LeftPanel/GridContainer/Status Effects2" to="." method="_on_status_effects_2_pressed"]
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]

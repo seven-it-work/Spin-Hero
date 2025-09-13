@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://crgibu1lidxiq"]
+
+[node name="modifier_text" type="Label" groups=["modifier"]]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -647.0
+offset_top = -350.0
+offset_right = -571.0
+offset_bottom = -288.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(16, 12)
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.854902, 0.67451, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 48
+text = "+13"
+horizontal_alignment = 1
+vertical_alignment = 1

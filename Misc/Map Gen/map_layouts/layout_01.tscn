@@ -1,0 +1,114 @@
+[gd_scene load_steps=4 format=3 uid="uid://crwwuiywlnki2"]
+
+[ext_resource type="Texture2D" uid="uid://0a0ceq5cnhfd" path="res://Misc/Map Gen/paper_panel_617_x_342.png" id="2_oyd3u"]
+[ext_resource type="PackedScene" uid="uid://dk2ggfnkn1q5q" path="res://Misc/Map Gen/map_point.tscn" id="3_pqj5x"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k0q1i"]
+texture = ExtResource("2_oyd3u")
+
+[node name="Map_Layout_01" type="Control" groups=["map_layout"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Map" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -512.0
+offset_top = -284.0
+offset_right = 512.0
+offset_bottom = 276.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_k0q1i")
+
+[node name="Lines" type="Node2D" parent="Map"]
+position = Vector2(-64, -40)
+
+[node name="Map_Point" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(128, 408)
+
+[node name="Map_Point2" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(128, 152)
+
+[node name="Map_Point3" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(256, 280)
+
+[node name="Map_Point4" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(192, 472)
+
+[node name="Map_Point5" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(192, 216)
+
+[node name="Map_Point6" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(192, 88)
+
+[node name="Map_Point7" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(448, 88)
+
+[node name="Map_Point8" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(320, 88)
+
+[node name="Map_Point9" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(192, 344)
+
+[node name="Map_Point10" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(320, 472)
+
+[node name="Map_Point11" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(448, 344)
+
+[node name="Map_Point12" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(512, 280)
+
+[node name="Map_Point13" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(384, 280)
+
+[node name="Map_Point14" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(576, 344)
+
+[node name="Map_Point15" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(384, 408)
+
+[node name="Map_Point16" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(576, 216)
+
+[node name="Map_Point17" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(768, 280)
+
+[node name="Map_Point18" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(512, 152)
+
+[node name="Map_Point20" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(832, 344)
+
+[node name="Map_Point21" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(832, 216)
+
+[node name="Map_Point22" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(640, 152)
+
+[node name="Map_Point23" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(640, 408)
+
+[node name="Map_Point24" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(704, 472)
+
+[node name="Map_Point25" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(768, 152)
+
+[node name="Map_Point26" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(704, 216)
+
+[node name="Map_Point27" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(768, 408)
+
+[node name="Map_Point19" parent="Map" instance=ExtResource("3_pqj5x")]
+position = Vector2(896, 280)

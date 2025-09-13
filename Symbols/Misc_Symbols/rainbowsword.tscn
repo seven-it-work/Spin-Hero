@@ -1,0 +1,48 @@
+[gd_scene load_steps=3 format=3 uid="uid://bc33566g7tmr5"]
+
+[ext_resource type="Texture2D" uid="uid://ym2orl6ja0ho" path="res://Textures/symbols_textures/rainbowsword.png" id="1_qn08f"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"RAINBOW_SWORD_NAME\")
+var rarity = tr(\"LEGENDARY_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"RAINBOW_SWORD_DESC\")
+var calc_priority = 19
+var weapon_type = \"Melee\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+func calculate():
+	value = 0
+	check_adjacent(\"symbol\")
+	if value + modifier > 0:
+		calc_anim()
+		return value + modifier
+	if value + modifier <= 0:
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+
+func check_adjacent(group:String):
+	var selected_group = get_tree().get_nodes_in_group(group)
+	for symbol in selected_group:
+		if symbol.get_parent() in Globals.game.columns and symbol.get(\"symbol_name\") != tr(\"RAINBOW_SWORD_NAME\"):
+			var overall_symbol_damage = 0
+			if symbol.get(\"value\"): overall_symbol_damage += symbol.get(\"value\")
+			if symbol.get(\"modifier\"): overall_symbol_damage += symbol.get(\"modifier\")
+			if overall_symbol_damage > value:
+				print(overall_symbol_damage)
+				value = overall_symbol_damage
+"
+
+[node name="Rainbowsword" type="Control" groups=["melee", "sword", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_qn08f")

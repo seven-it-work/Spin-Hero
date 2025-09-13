@@ -1,0 +1,82 @@
+[gd_scene load_steps=4 format=3 uid="uid://5h2cvltfa5vj"]
+
+[ext_resource type="Texture2D" uid="uid://bqb3312ubb205" path="res://Textures/status_textures/regenerationicon.png" id="1_uhy7a"]
+[ext_resource type="AudioStream" uid="uid://b82j4e5kx3qlh" path="res://Sounds/EnemiesSFX/enemy_buff.wav" id="2_j3oe6"]
+
+[sub_resource type="GDScript" id="GDScript_e2va5"]
+script/source = "extends Control
+var status_name = tr(\"REGENERATION_NAME\")
+var desc = tr(\"REGENERATION_DESC\")
+var enemy
+var player
+var status_count = 0.0
+
+func _process(_delta):
+	get_node(\"Counter\").text = str(status_count)
+	enemy = Globals.game.get(\"enemy\")
+	player = Globals.game
+	
+func trigger_effect():
+	if get_parent() and get_parent().name == \"StatusEffectsEnemy\":
+		if enemy.get(\"current_health\") > 0:
+			enemy.set(\"current_health\", enemy.get(\"current_health\") + status_count)
+			trigger_anim()
+			status_count = round(status_count/2)
+			if status_count <= 0:
+				get_parent().remove_child(self)
+				queue_free()
+	if get_parent() and get_parent().name == \"StatusEffectsPlayer\":
+		player.set(\"current_health\", player.get(\"current_health\") + status_count)
+		trigger_anim()
+		status_count = round(status_count/2)
+		if status_count <= 0:
+			get_parent().remove_child(self)
+			queue_free()
+			
+func trigger_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.4, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func enemy_buff_anim():
+	$enemybuff.play()
+	var tween = create_tween()
+	tween.tween_property(Globals.game.currentenemy, \"modulate:r\", 2, 0.05)
+	tween.tween_property(Globals.game.currentenemy, \"scale\", Vector2(1.2, 1.2), 0.1)
+	tween.chain().tween_property(Globals.game.currentenemy, \"modulate:r\", 1, 0.15)
+	tween.chain().tween_property(Globals.game.currentenemy, \"scale\", Vector2(1, 1), 0.1)
+"
+
+[node name="Regeneration" type="Control" groups=["status"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_e2va5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_uhy7a")
+
+[node name="Counter" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_right = 112.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.752941, 0.741176, 0.752941, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 64
+text = "2"
+horizontal_alignment = 1
+
+[node name="enemybuff" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_j3oe6")
+volume_db = -24.524
+pitch_scale = 1.74

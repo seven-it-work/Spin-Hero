@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://d1jnbmu4wrbr8"]
+
+[ext_resource type="FontFile" uid="uid://bl4asyl31e76y" path="res://Font/NotoSans_ExtraCondensed-Bold.ttf" id="1_2kol1"]
+
+[resource]
+default_font = ExtResource("1_2kol1")

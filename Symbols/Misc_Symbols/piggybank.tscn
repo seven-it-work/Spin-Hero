@@ -1,0 +1,71 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxirvevh0a0g0"]
+
+[ext_resource type="Texture2D" uid="uid://6jx83ahur7dx" path="res://Textures/symbols_textures/piggybank.png" id="1_tfoi6"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"PIGGY_BANK_NAME\")
+var rarity = tr(\"UNCOMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"PIGGY_BANK_DESC\")
+var effect_priority = 2
+var weapon_type = \"Misc\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var coin_counter = 0
+
+
+func _process(_delta):
+	$Sprite2D/PermModifier.text = str(coin_counter)
+	
+func effect():
+	if coin_counter < 200:
+		coin_counter += 20
+		effect_anim()
+		
+	if coin_counter <= 0:
+		$Sprite2D/PermModifier.visible = false
+	if coin_counter > 0:
+		$Sprite2D/PermModifier.visible = true
+	if coin_counter >= 200:
+		for x in range(coin_counter):
+			var coinflying = preload(\"res://Misc/coinflying.tscn\")
+			var coin = coinflying.instantiate()
+			Globals.game.enemy.add_child(coin)
+			coin.global_position = self.global_position - Vector2(randi_range(40,0), randi_range(40,0))
+		Globals.game.destroy_symbol(self)
+	
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="piggybank" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_tfoi6")
+
+[node name="PermModifier" type="Label" parent="Sprite2D"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.7
+offset_top = -14.9
+offset_right = 15.3
+offset_bottom = 6.1
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.956863, 0.8, 0.0235294, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "50"
+vertical_alignment = 1

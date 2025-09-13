@@ -1,0 +1,176 @@
+[gd_scene load_steps=18 format=3 uid="uid://c664fr0l7j0jm"]
+
+[ext_resource type="Texture2D" uid="uid://c26usxt6jom6j" path="res://Textures/enemies_textures/Stage 1/Boar Sprite Sheet.png" id="1_do62q"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_rq4pw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vq223"]
+atlas = ExtResource("1_do62q")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mm7pm"]
+atlas = ExtResource("1_do62q")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vvwmo"]
+atlas = ExtResource("1_do62q")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1qxe"]
+atlas = ExtResource("1_do62q")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jj02"]
+atlas = ExtResource("1_do62q")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebush"]
+atlas = ExtResource("1_do62q")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qx8tt"]
+atlas = ExtResource("1_do62q")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jo5oe"]
+atlas = ExtResource("1_do62q")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1wlcb"]
+atlas = ExtResource("1_do62q")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fmbi"]
+atlas = ExtResource("1_do62q")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxtna"]
+atlas = ExtResource("1_do62q")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4c74t"]
+atlas = ExtResource("1_do62q")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31jwe"]
+atlas = ExtResource("1_do62q")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vq223")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mm7pm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vvwmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n1qxe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5jj02")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebush")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qx8tt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jo5oe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1wlcb")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0fmbi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rxtna")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4c74t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31jwe")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"WILD_BOAR_NAME\")
+var max_health:int = 34
+var current_health:int
+var intent_pos_y = 150
+
+var attacking = true
+var base_damage:int = 6
+var damage:int
+
+var blocking = false
+var base_armor_gain = 0
+var armor = 0
+
+var buffing = true
+var buff_type = tr(\"RAGE_NAME\")
+var buff_amount = 3
+var buff = 1
+
+var debuffing = false
+var debuff_type = \"\"
+var debuff_amount = 0
+var debuff = 1
+
+var attack_pattern = 0
+
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func calc_intent():
+	if attack_pattern % 2 == 0:
+		attacking = true
+		buffing = false
+	if attack_pattern % 2 == 1:
+		attacking = false
+		buffing = true
+	
+	attack_pattern += 1
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="WildBoar" type="AnimatedSprite2D"]
+position = Vector2(0, -8)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.162177
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_rq4pw")
+volume_db = -25.073
+pitch_scale = 0.95

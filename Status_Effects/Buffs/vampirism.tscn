@@ -1,0 +1,61 @@
+[gd_scene load_steps=4 format=3 uid="uid://le646n1sxuhp"]
+
+[ext_resource type="Texture2D" uid="uid://6eq3c7eo2qb1" path="res://Textures/status_textures/vampirismicon.png" id="1_e8ib8"]
+[ext_resource type="AudioStream" uid="uid://b82j4e5kx3qlh" path="res://Sounds/EnemiesSFX/enemy_buff.wav" id="2_65ajc"]
+
+[sub_resource type="GDScript" id="GDScript_e2va5"]
+script/source = "extends Control
+var status_name = tr(\"VAMPIRISM_NAME\")
+var desc = tr(\"VAMPIRISM_DESC\")
+var enemy
+var status_count = 0.0
+
+
+func _process(_delta):
+	$Counter.text = str(status_count)
+	enemy = Globals.game.get(\"enemy\")
+
+func trigger_vampirism():
+	if get_parent() and get_parent().name == \"StatusEffectsEnemy\":
+		enemy.set(\"current_health\", enemy.get(\"current_health\") + (enemy.get(\"damage\") * (status_count*0.1)))
+		trigger_anim()
+			
+func trigger_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.4, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="Vampirism" type="Control" groups=["status"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_e2va5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_e8ib8")
+
+[node name="Counter" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_right = 97.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.752941, 0.741176, 0.752941, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 64
+text = "2"
+horizontal_alignment = 1
+
+[node name="enemybuff" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_65ajc")
+volume_db = -24.524
+pitch_scale = 1.74

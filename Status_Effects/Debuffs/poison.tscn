@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://jchvh407o8q1"]
+
+[ext_resource type="Script" uid="uid://b4g0pffyhikqa" path="res://Misc/poison.gd" id="1_dv02w"]
+[ext_resource type="Texture2D" uid="uid://dq0nqdua8lok5" path="res://Textures/status_textures/poisonicon.png" id="1_vqel8"]
+[ext_resource type="AudioStream" uid="uid://cdewi5ud8lj5m" path="res://Sounds/Effects/magicsfc.mp3" id="2_tdxni"]
+[ext_resource type="AudioStream" uid="uid://ciy61xnpvri5n" path="res://Sounds/Effects/poisonSFX.mp3" id="3_siu8q"]
+
+[node name="Poison" type="Control" groups=["status"]]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_dv02w")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_vqel8")
+
+[node name="Counter" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_right = 151.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.752941, 0.741176, 0.752941, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 64
+text = "2"
+horizontal_alignment = 1
+
+[node name="enemydebuff" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_tdxni")
+volume_db = -20.0
+pitch_scale = 1.13
+
+[node name="poisonSFX" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("3_siu8q")
+volume_db = -20.0
+pitch_scale = 1.49

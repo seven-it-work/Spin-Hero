@@ -1,0 +1,41 @@
+[gd_resource type="Theme" load_steps=8 format=3 uid="uid://ddmslc0cfaghy"]
+
+[ext_resource type="Texture2D" uid="uid://c4hjayv3311xp" path="res://Misc/checkmark.png" id="1_s78hy"]
+[ext_resource type="StyleBox" uid="uid://bmyin16qb2dae" path="res://Misc/checkbox_normal.tres" id="2_ypvj6"]
+[ext_resource type="StyleBox" uid="uid://d20wck6gixd6h" path="res://Misc/checkbox_pressed.tres" id="3_cdnqd"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_6x4ls"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7xs7l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ml1rj"]
+bg_color = Color(0.854902, 0.788235, 0.670588, 1)
+border_width_top = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mrab"]
+bg_color = Color(0.639216, 0.552941, 0.407843, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[resource]
+default_font_size = 16
+CheckBox/icons/checked = ExtResource("1_s78hy")
+CheckBox/icons/unchecked = SubResource("ImageTexture_6x4ls")
+CheckBox/styles/disabled = ExtResource("2_ypvj6")
+CheckBox/styles/focus = SubResource("StyleBoxEmpty_7xs7l")
+CheckBox/styles/hover = ExtResource("2_ypvj6")
+CheckBox/styles/hover_pressed = ExtResource("3_cdnqd")
+CheckBox/styles/normal = ExtResource("2_ypvj6")
+CheckBox/styles/pressed = ExtResource("3_cdnqd")
+PopupMenu/colors/font_color = Color(0.87451, 0.87451, 0.87451, 1)
+PopupMenu/colors/font_outline_color = Color(0, 0, 0, 1)
+PopupMenu/constants/h_separation = 4
+PopupMenu/constants/outline_size = 12
+PopupMenu/font_sizes/font_size = 20
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_ml1rj")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_7mrab")

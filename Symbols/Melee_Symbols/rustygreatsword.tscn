@@ -1,0 +1,130 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwoi6b3vvuno2"]
+
+[ext_resource type="Texture2D" uid="uid://b5if7vipoco2c" path="res://Textures/symbols_textures/rustygreatsword.png" id="1_r6i08"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"RUSTY_GREATSWORD_NAME\")
+var rarity = tr(\"COMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 25
+var desc = tr(\"RUSTY_GREATSWORD_DESC\")
+var calc_priority = 15
+var weapon_type = \"Melee\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+@onready var cooldown_indicator = get_node(\"Sprite2D/Counter\")
+@onready var counter = get_node(\"Sprite2D/Counter2\")
+
+var max_durability = value
+var durability_loss = 3
+var first_spin = true
+
+var cooldown = 0
+var cooldown_duration = 2
+
+func _process(_delta):
+	if cooldown > 0:
+		cooldown_indicator.visible = true
+		get_node(\"Sprite2D\").self_modulate.a = 0.6
+		cooldown_indicator.text = str(cooldown)
+	if cooldown <= 0:
+		cooldown_indicator.visible = false
+		get_node(\"Sprite2D\").self_modulate.a = 1
+		
+	if max_durability != value:
+		counter.visible = true
+		counter.text = str(-(max_durability - value))
+	if max_durability == value:
+		counter.visible = false
+		
+	if value < 0:
+		value = 0
+		
+func calculate():
+	if cooldown <= 0 and value + modifier > 0:
+		if first_spin == false: value -= durability_loss
+		first_spin = false
+		calc_anim()
+		cooldown = cooldown_duration
+		return value + modifier
+	if cooldown > 0 and value + modifier > 0:
+		on_cd_anim()
+		return 0
+	if value + modifier <= 0:
+		return 0
+		
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func on_cd_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"rotation_degrees\", -5, 0.05)
+	tween.chain().tween_property(self, \"rotation_degrees\", 10, 0.1)
+	tween.chain().tween_property(self, \"rotation_degrees\", 0, 0.1)
+
+func destroy_by_symbol():
+	Globals.game.destroy_symbol(self)
+	
+func check_for_blacksmith_hammer():
+	for symbol in get_tree().get_nodes_in_group(\"blacksmith_hammer\"):
+		if global_position.distance_to(symbol.global_position) < 140:
+			if symbol.get_parent() in Globals.game.columns:
+				print(\"found_hammer\")
+				return true
+"
+
+[node name="RustyGreatsword" type="Control" groups=["junk", "melee", "rusty", "sword", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_r6i08")
+
+[node name="Counter" type="Label" parent="Sprite2D"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.2
+offset_top = -6.4
+offset_right = 4.8
+offset_bottom = 11.6
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.552941, 0.564706, 0.666667, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "1"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Counter2" type="Label" parent="Sprite2D"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -5.6
+offset_right = 3.0
+offset_bottom = 12.4
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.596078, 0.227451, 0.243137, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "-2"
+horizontal_alignment = 2
+vertical_alignment = 2

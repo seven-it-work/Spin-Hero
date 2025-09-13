@@ -1,0 +1,279 @@
+[gd_scene load_steps=33 format=3 uid="uid://cd3ku0ur7b5h2"]
+
+[ext_resource type="Texture2D" uid="uid://d0gl03i72b0so" path="res://Textures/enemies_textures/Stage 5/Dwarven Guardian Construct Sprite Sheet.png" id="1_65ii1"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_rjbt6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fomps"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gr4nt"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0p0nl"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(128, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hjkd3"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(192, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dl6pb"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(256, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2v2in"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(320, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1pgb1"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(384, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7ad5"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(448, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ii83h"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(512, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8rx2"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(576, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8r5f"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(640, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmqsd"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(704, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0k8lq"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(0, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kl47"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(64, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w28fr"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(128, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2m7c"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(192, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0bdx"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(256, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkye6"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(320, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qaw6w"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(384, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kb241"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(448, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mj5vx"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(512, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhrwt"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(576, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8kxow"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(640, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6pi6"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(704, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jdyny"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujla1"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0j0qr"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aw1yr"]
+atlas = ExtResource("1_65ii1")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fomps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gr4nt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0p0nl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hjkd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dl6pb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2v2in")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1pgb1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7ad5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ii83h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8rx2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8r5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmqsd")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0k8lq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kl47")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w28fr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2m7c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0bdx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkye6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qaw6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kb241")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mj5vx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhrwt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8kxow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6pi6")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jdyny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujla1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0j0qr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aw1yr")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 8.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"DWARF_CONSTRUCT_NAME\")
+var max_health:int = 50
+var current_health:int
+var intent_pos_y = 85
+
+var attacking = true
+var base_damage:int = 6
+var damage:int
+
+var blocking = true
+var base_armor_gain = 5
+var armor = 0
+
+var buffing = false
+var buff_type = \"\"
+var buff_amount = 0
+var buff = 1
+
+var debuffing = true
+var debuff_type = tr(\"WEAKNESS_NAME\")
+var debuff_amount = 4
+var debuff = 1
+
+var attack_pattern = 0
+
+func calc_intent():
+	if attack_pattern % 2 == 0:
+		debuff_type = tr(\"WEAKNESS_NAME\")
+	if attack_pattern % 2 == 1:
+		debuff_type = tr(\"FRAIL_NAME\")
+	
+	attack_pattern += 1
+	
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="RockGolem" type="AnimatedSprite2D"]
+position = Vector2(0, -112)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.518906
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_rjbt6")
+volume_db = -25.073
+pitch_scale = 0.95

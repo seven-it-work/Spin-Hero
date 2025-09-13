@@ -1,0 +1,93 @@
+[gd_scene load_steps=3 format=3 uid="uid://wqrvtmb2p6p7"]
+
+[ext_resource type="Texture2D" uid="uid://dg5geccrg7a70" path="res://Textures/symbols_textures/tile048.png" id="1_78nj0"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"JUNK_COLLECTOR_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 10
+var desc = tr(\"JUNK_COLLECTOR_DESC\")
+var calc_priority = 15
+var effect_priority = 2
+var weapon_type = \"Melee\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var perm_modifier = 0
+
+@onready var perm_modifier_indicator = get_node(\"Sprite2D/PermModifier\")
+
+func _process(_delta):
+	if perm_modifier == 0:
+		perm_modifier_indicator.visible = false
+	if perm_modifier > 0:
+		perm_modifier_indicator.visible = true
+		perm_modifier_indicator.text = \"+\" + str(perm_modifier)
+		
+func effect():
+	check_adjacent(\"junk\")
+	check_adjacent(\"arrow\")
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"rotation_degrees\", -5, 0.1)
+	tween.chain().tween_property(self, \"rotation_degrees\", 40, 0.05)
+	tween.chain().tween_property(self, \"rotation_degrees\", 0, 0.2)
+	
+func calculate():
+	if value + modifier > 0:
+		calc_anim()
+		return value + modifier
+	if value + modifier <= 0:
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func check_adjacent(group:String):
+	var selected_group = get_tree().get_nodes_in_group(group)
+	for symbol in selected_group:
+		if symbol.get_parent() in Globals.game.columns:
+			if group == \"arrow\":
+				if symbol.get(\"ammo\") <= 0:
+					effect_anim()
+					symbol.destroy_by_symbol()
+					perm_modifier += 8
+					value += 8
+			if group == \"junk\":
+				if symbol.get(\"value\") <= 0:
+					effect_anim()
+					symbol.destroy_by_symbol()
+					perm_modifier += 8
+					value += 8
+"
+
+[node name="JunkCollector" type="Control" groups=["melee", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_78nj0")
+
+[node name="PermModifier" type="Label" parent="Sprite2D"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.2
+offset_top = -15.2
+offset_right = 27.8
+offset_bottom = 2.8
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.67451, 0.423529, 0.172549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "+12"

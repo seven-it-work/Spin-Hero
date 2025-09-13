@@ -1,0 +1,83 @@
+[gd_scene load_steps=4 format=3 uid="uid://dynnj2jhrmpa6"]
+
+[ext_resource type="Texture2D" uid="uid://cu66xnwqbcjon" path="res://Textures/runes_textures/big_clarity_rune.png" id="1_uptt3"]
+[ext_resource type="AudioStream" uid="uid://1s116wegrwjv" path="res://Sounds/Effects/cleanse_rune.mp3" id="2_bikmp"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var rune_name = tr(\"SUPERIOR_RUNE_OF_CLEANSE_NAME\")
+var rarity = tr(\"LEGENDARY_TEXT\") #Rare Epic Legendary
+var desc = tr(\"SUPERIOR_RUNE_OF_CLEANSE_DESC\")
+var desc_cooldown = tr(\"RUNE_COOLDOWN_3_COMBATS\")
+var cooldown = 0
+var cooldown_period = 3
+var cooldown_type = \"combat\" #combat stage
+
+func _process(_delta):
+	if cooldown < 0:
+		cooldown = 0
+		
+	$Counter.text = str(cooldown)
+	if cooldown > 0:
+		$Sprite2D.modulate = \"a7a7a7be\"
+		$Counter.visible = true
+	if cooldown <= 0:
+		$Counter.visible = false
+		$Sprite2D.modulate = \"ffffff\"
+	
+func use_rune():
+	if cooldown <= 0:
+		Globals.game.get(\"rune_bg\").get_theme_stylebox(\"panel\").border_color = \"6890c1\"
+		
+		if get_parent().get_parent().name == \"RuneSlot1\": Globals.game.rune_animation.play(\"rune_use1\")
+		if get_parent().get_parent().name == \"RuneSlot2\": Globals.game.rune_animation.play(\"rune_use2\")
+		if get_parent().get_parent().name == \"RuneSlot3\": Globals.game.rune_animation.play(\"rune_use3\")
+		$runeSFX.play()
+		
+		var debuffs_on_player: Array
+		for status in Globals.game.get_node(\"Icons/StatusEffectsPlayer\").get_children():
+			if status.get(\"status_type\") == \"debuff\":
+				debuffs_on_player.append(status)
+		for debuff in debuffs_on_player:
+			debuff.get_parent().remove_child(debuff)
+			debuff.queue_free()
+		
+		await Globals.game.rune_animation.animation_finished
+		get_parent().scale = Vector2(1,1)
+		cooldown = cooldown_period
+		
+"
+
+[node name="superior_cleanse_rune" type="Control" groups=["rune"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_uptt3")
+
+[node name="Counter" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_right = 16.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+theme_override_colors/font_color = Color(0.552941, 0.564706, 0.666667, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "1"
+
+[node name="runeSFX" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_bikmp")
+volume_db = -20.0
+pitch_scale = 0.99

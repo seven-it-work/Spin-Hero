@@ -1,0 +1,201 @@
+[gd_scene load_steps=23 format=3 uid="uid://cvhtjdpg0hojb"]
+
+[ext_resource type="Texture2D" uid="uid://jx55q1rlpe2t" path="res://Textures/enemies_textures/Stage 4/Kobold Dragonshield Sprite Sheet.png" id="1_vpxve"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_25mph"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vlr1v"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(0, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ug4n5"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(64, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tso2"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(128, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t2os5"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(192, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_876rp"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(256, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_815js"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(320, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gjqh"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(0, 192, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adgxx"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(64, 192, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qmoe"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(128, 192, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uhewh"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(192, 192, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w7d0c"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(256, 192, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fyug0"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(320, 192, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nucqw"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(384, 192, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iis72"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i8ndb"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nttrs"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbplc"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(192, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxvns"]
+atlas = ExtResource("1_vpxve")
+region = Rect2(256, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vlr1v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ug4n5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tso2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t2os5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_876rp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_815js")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gjqh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adgxx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qmoe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uhewh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w7d0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fyug0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nucqw")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iis72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i8ndb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nttrs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fbplc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxvns")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 8.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"DRACONIC_GUARD_NAME\")
+var max_health:int = 26
+var current_health:int
+var intent_pos_y = 200
+
+var attacking = true
+var base_damage:int = 6
+var damage:int
+
+var blocking = true
+var base_armor_gain = 6
+var armor = 0
+
+var buffing = false
+var buff_type = \"\"
+var buff_amount = 0
+var buff = 1
+
+var debuffing = false
+var debuff_type = \"\"
+var debuff_amount = 0
+var debuff = 1
+
+var attack_pattern = 0
+
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="KoboldGuard" type="AnimatedSprite2D"]
+position = Vector2(0, -24)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.674159
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_25mph")
+volume_db = -25.073
+pitch_scale = 0.95

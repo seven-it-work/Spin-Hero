@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://b74w1lnx40qnr"]
+
+[ext_resource type="Texture2D" uid="uid://box84vlp4hx0e" path="res://Textures/symbols_textures/tile029.png" id="1_kk8ak"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"VENOM_DAGGER_NAME\")
+var rarity = tr(\"UNCOMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 6
+var desc = tr(\"VENOM_DAGGER_DESC\")
+var calc_priority = 25
+var weapon_type = \"Ranged\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+func calculate():
+	calc_anim()
+	Globals.game.add_status_enemy(tr(\"POISON_NAME\"), 3)
+	return value + modifier
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="VenomDagger" type="Control" groups=["ranged", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.25, 2.5)
+texture = ExtResource("1_kk8ak")

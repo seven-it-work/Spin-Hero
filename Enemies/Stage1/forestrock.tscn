@@ -1,0 +1,196 @@
+[gd_scene load_steps=22 format=3 uid="uid://qcyu7w1t4ohm"]
+
+[ext_resource type="Texture2D" uid="uid://dsrsnnjdymgif" path="res://Textures/enemies_textures/Stage 1/Mini Golem Sprite Sheet.png" id="1_h42yr"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_g581f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5feh"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76nd4"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4bx7"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bmii"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7vne"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54ly1"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7k64a"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(192, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1b6d"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vid4m"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m87ra"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sltof"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6veas"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(128, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u250j"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oysyt"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_200tg"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ts6pp"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5j7oj"]
+atlas = ExtResource("1_h42yr")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5feh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76nd4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4bx7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6bmii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t7vne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54ly1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7k64a")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m1b6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vid4m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m87ra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sltof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6veas")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u250j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oysyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_200tg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ts6pp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5j7oj")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"FOREST_ROCK_NAME\")
+var max_health:int = 22
+var current_health:int
+var intent_pos_y = 210
+
+var attacking = true
+var base_damage:int = 5
+var damage:int
+
+var blocking = true
+var base_armor_gain = 3
+var armor = 0
+var fortified = false
+
+var buffing = false
+var buff_type = \"\"
+var buff_amount = 0
+var buff = 1
+
+var debuffing = false
+var debuff_type = \"\"
+var debuff_amount = 0
+var debuff = 1
+
+var attack_pattern = 0
+
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="forestrock" type="AnimatedSprite2D"]
+position = Vector2(8, -32)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Attack"
+autoplay = "Idle"
+frame = 6
+frame_progress = 1.0
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_g581f")
+volume_db = -25.073
+pitch_scale = 0.95

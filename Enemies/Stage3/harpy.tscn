@@ -1,0 +1,210 @@
+[gd_scene load_steps=22 format=3 uid="uid://mvmduyx8sare"]
+
+[ext_resource type="Texture2D" uid="uid://d110vga2tehn1" path="res://Textures/enemies_textures/Stage 3/Harpy Sprite Sheet Red.png" id="1_17rn4"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_to4q2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sp8qj"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ig4t8"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oh53a"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6vqv"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wohdm"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(256, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbnne"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(0, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd7ue"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(64, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0weg"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(128, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ja6me"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(192, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10b6g"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(256, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fv54"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(320, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6v0ff"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(384, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bf5jg"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etuxb"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufjws"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eugek"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wq33g"]
+atlas = ExtResource("1_17rn4")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sp8qj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ig4t8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oh53a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6vqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wohdm")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vbnne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd7ue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0weg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ja6me")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10b6g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fv54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6v0ff")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bf5jg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_etuxb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ufjws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eugek")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wq33g")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 8.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"SAND_HARPY_NAME\")
+var max_health:int = 24
+var current_health:int
+var intent_pos_y = 105
+
+var attacking = true
+var base_damage:int = 6
+var damage:int
+
+var blocking = false
+var base_armor_gain = 0
+var armor = 0
+
+var buffing = true
+var buff_type = tr(\"RAGE_NAME\")
+var buff_amount = 3
+var buff = 1
+
+var debuffing = true
+var debuff_type = tr(\"FRAIL_NAME\")
+var debuff_amount = 3
+var debuff = 1
+
+var attack_pattern = 0
+
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func calc_intent():
+	if attack_pattern % 3 == 0:
+		attacking = false
+		buffing = true
+		debuffing = true
+	if attack_pattern % 3 == 1:
+		attacking = true
+		buffing = false
+		debuffing = false
+	if attack_pattern % 3 == 2:
+		attacking = true
+		buffing = false
+		debuffing = false
+	
+	attack_pattern += 1
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="Harpy" type="AnimatedSprite2D"]
+position = Vector2(0, -112)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.284043
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_to4q2")
+volume_db = -25.073
+pitch_scale = 0.95

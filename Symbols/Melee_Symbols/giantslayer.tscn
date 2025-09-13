@@ -1,0 +1,83 @@
+[gd_scene load_steps=3 format=3 uid="uid://lc3ivl8t8qww"]
+
+[ext_resource type="Texture2D" uid="uid://7yy48tc1tinv" path="res://Textures/symbols_textures/giantslayer.png" id="1_hub0q"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"GIANTSLAYER_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 100
+var desc = tr(\"GIANTSLAYER_DESC\")
+var calc_priority = 15
+var weapon_type = \"Melee\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+@onready var cooldown_indicator = get_node(\"Sprite2D/Counter\")
+var cooldown = 0
+var cooldown_duration = 6
+
+func _process(_delta):
+	if cooldown > 0:
+		cooldown_indicator.visible = true
+		get_node(\"Sprite2D\").self_modulate.a = 0.6
+		cooldown_indicator.text = str(cooldown)
+	if cooldown == 0:
+		cooldown_indicator.visible = false
+		get_node(\"Sprite2D\").self_modulate.a = 1
+func calculate():
+	if cooldown <= 0 and value + modifier > 0:
+		calc_anim()
+		cooldown = cooldown_duration
+		return value + modifier
+	if cooldown > 0 and value + modifier > 0:
+		on_cd_anim()
+		return 0
+	if value + modifier <= 0:
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func on_cd_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"rotation_degrees\", -5, 0.05)
+	tween.chain().tween_property(self, \"rotation_degrees\", 10, 0.1)
+	tween.chain().tween_property(self, \"rotation_degrees\", 0, 0.1)
+
+func on_enemy_death():
+	if Globals.game.get(\"elite_encounter\") == true:
+		cooldown = 0
+	if Globals.game.get(\"boss_encounter\") == true:
+		cooldown = 0
+"
+
+[node name="GiantSlayer" type="Control" groups=["melee", "sword", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_hub0q")
+
+[node name="Counter" type="Label" parent="Sprite2D"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.2
+offset_top = -6.0
+offset_right = 4.8
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.552941, 0.564706, 0.666667, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "1"

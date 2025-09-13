@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dojillovaoock"
+path="res://.godot/imported/tom roll.wav-18c79833d1e57809a52c339484f3eba5.sample"
+
+[deps]
+
+source_file="res://Sounds/Effects/tom roll.wav"
+dest_files=["res://.godot/imported/tom roll.wav-18c79833d1e57809a52c339484f3eba5.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=48000
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=0
+compress/mode=0

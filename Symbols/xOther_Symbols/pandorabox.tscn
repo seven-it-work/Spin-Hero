@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3jrfbhx7mftv"]
+
+[ext_resource type="Texture2D" uid="uid://irqysqf45y84" path="res://Textures/symbols_textures/pandorabox.png" id="1_q4ye3"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = \"Pandora's Box\"
+var rarity = \"Legendary\" #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = \"Opens after spin, who knows what it may contain?\"
+var effect_priority = 2
+var weapon_type = \"Misc\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+func effect():
+	var pandora_outcome = randi_range(1,4)
+	
+	if pandora_outcome == 1:
+		Globals.game.add_status_player(\"poison\", 10)
+		
+	if pandora_outcome == 2:
+		Globals.game.add_status_player(\"burning\", 25)
+		
+	if pandora_outcome == 3:
+		Globals.game.add_status_player(\"fortified\", 1)
+		Globals.game.set(\"armor\", Globals.game.get(\"armor\") + 200)
+		Globals.game.set(\"max_health\", Globals.game.get(\"max_health\") + 30)
+		
+	if pandora_outcome == 4:
+		Globals.game.set(\"gold_count\", Globals.game.get(\"gold_count\") + 1500)
+
+	Globals.game.destroy_symbol(self)
+	
+"
+
+[node name="pandorabox" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_q4ye3")

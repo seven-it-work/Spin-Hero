@@ -1,0 +1,35 @@
+[gd_scene load_steps=3 format=3 uid="uid://cw2oqlwp4hn11"]
+
+[ext_resource type="Texture2D" uid="uid://b62m0lf1d0i81" path="res://Textures/symbols_textures/shardhealth2.png" id="1_xj1vp"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"LIFE_SHARD2_NAME\")
+var rarity = tr(\"UNCOMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"LIFE_SHARD2_DESC\")
+var effect_priority = 1
+var weapon_type = \"Misc\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var stacking = true
+var stack_name = \"Life Shard\"
+var stacks = 2
+var max_stacks = 2
+@onready var next_stack = load(\"res://Symbols/xOther_Symbols/throwingknives2.tscn\").instantiate()
+	
+func effect():
+	Globals.game.set(\"max_health\", Globals.game.get(\"max_health\") + 20)
+	Globals.game.set(\"current_health\", Globals.game.get(\"current_health\") + 20)
+	destroy_by_symbol()
+func destroy_by_symbol():
+	Globals.game.destroy_symbol(self)
+"
+
+[node name="LifeShard" type="Control" groups=["ranged", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.25, 2.5)
+texture = ExtResource("1_xj1vp")

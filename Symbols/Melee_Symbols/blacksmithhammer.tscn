@@ -1,0 +1,62 @@
+[gd_scene load_steps=4 format=3 uid="uid://wd7he04mvmve"]
+
+[ext_resource type="Texture2D" uid="uid://dlj0enm1bisq6" path="res://Textures/symbols_textures/blacksmithhammer.png" id="1_q4uy2"]
+[ext_resource type="AudioStream" uid="uid://cm5x8qiu5rea7" path="res://Sounds/Effects/arrmor_block.mp3" id="2_rs5ru"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"BLACKSMITH_HAMMER_NAME\")
+var rarity = tr(\"UNCOMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 3
+var desc = tr(\"BLACKSMITH_HAMMER_DESC\")
+var calc_priority = 12
+var weapon_type = \"Melee\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+func calculate():
+	if value + modifier > 0:
+		check_adjacent(\"rusty\")
+		calc_anim()
+		return value + modifier
+	if value + modifier <= 0:
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+
+func check_adjacent(group:String):
+	var selected_group = get_tree().get_nodes_in_group(group)
+	for symbol in selected_group:
+		if global_position.distance_to(symbol.global_position) < 140:
+			if symbol.get_parent() in Globals.game.columns:
+				symbol.set(\"value\", symbol.get(\"max_durability\"))
+				symbol.set(\"first_spin\", true)
+				$Sprite2D/Control/armorblocksfx.play()
+				var tween = create_tween()
+				tween.tween_property(symbol, \"scale\", symbol.scale*1.1, 0.1)
+				tween.chain().tween_property(symbol, \"scale\", Vector2(1, 1), 0.2)
+				await tween.finished
+				$Sprite2D/Control/armorblocksfx.play()
+"
+
+[node name="BlacksmithHammer" type="Control" groups=["melee", "sword", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_q4uy2")
+
+[node name="Control" type="Control" parent="Sprite2D"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="armorblocksfx" type="AudioStreamPlayer" parent="Sprite2D/Control" groups=["sound_effect"]]
+stream = ExtResource("2_rs5ru")
+volume_db = -20.0
+pitch_scale = 1.91

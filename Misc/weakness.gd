@@ -1,0 +1,33 @@
+extends Control
+var status_name = tr("WEAKNESS_NAME")
+var desc = tr("WEAKNESS_DESC")
+var status_type = "debuff"
+var enemy
+var player
+var status_count = 0
+var reduced_amount
+
+func _process(_delta):
+	get_node("Counter").text = str(status_count)
+	enemy = Globals.game.get("enemy")
+	player = Globals.game
+	reduced_amount = 2*status_count
+	if reduced_amount > 60: reduced_amount = 60
+	desc = tr("WEAKNESS_DESC") +"\n" + tr("WEAKNESS_REDUCED")+ " " +str(reduced_amount)+"%"
+	
+func trigger_weakness():
+	if get_parent().name == "StatusEffectsEnemy" and enemy != null:
+		if status_count <= 0:
+			get_parent().remove_child(self)
+			queue_free()
+			
+		if status_count > 0:
+			enemy.set("debuff", (1 - reduced_amount*0.01))
+	
+func enemy_debuff_anim():
+	$enemydebuff.play()
+	var tween = create_tween()
+	tween.tween_property(Globals.game.currentenemy, "modulate", Color(0.3,0.3,0.3,1), 0.05)
+	tween.tween_property(Globals.game.currentenemy, "scale", Vector2(1.2, 1.2), 0.1)
+	tween.chain().tween_property(Globals.game.currentenemy, "modulate", Color(1,1,1,1), 0.15)
+	tween.chain().tween_property(Globals.game.currentenemy, "scale", Vector2(1, 1), 0.1)

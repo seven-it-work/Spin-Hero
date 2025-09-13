@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://cok7y4prd7s4m"]
+
+[ext_resource type="Texture2D" uid="uid://by0oy8uj8yfli" path="res://Misc/Map Gen/map_icons/line_texture.png" id="1_ui3xc"]
+
+[node name="Line" type="Line2D" groups=["map_line"]]
+position = Vector2(-80, 0)
+points = PackedVector2Array(80, 0, 136, 0)
+width = 6.0
+default_color = Color(1, 1, 1, 0.74902)
+texture = ExtResource("1_ui3xc")
+texture_mode = 2

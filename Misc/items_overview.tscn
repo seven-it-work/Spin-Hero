@@ -1,0 +1,2037 @@
+[gd_scene load_steps=132 format=3 uid="uid://bfuhku3jtnagf"]
+
+[ext_resource type="PackedScene" uid="uid://ghjx00ttkdki" path="res://Symbols/Armor_Symbols/bardstunic.tscn" id="1_48sw4"]
+[ext_resource type="PackedScene" uid="uid://barttcyf0carq" path="res://Symbols/Armor_Symbols/blessedaegis.tscn" id="2_lc5uh"]
+[ext_resource type="PackedScene" uid="uid://dmbklma88ge8o" path="res://Symbols/Armor_Symbols/championshield.tscn" id="3_1eafg"]
+[ext_resource type="PackedScene" uid="uid://bk40p65rh42j8" path="res://Symbols/Armor_Symbols/knightsshield.tscn" id="4_rhvmy"]
+[ext_resource type="PackedScene" uid="uid://cmrryltggovuw" path="res://Symbols/Armor_Symbols/leatherboot.tscn" id="5_5cnxp"]
+[ext_resource type="PackedScene" uid="uid://civ5nrwsngpcq" path="res://Symbols/Armor_Symbols/linencap.tscn" id="6_6wpvy"]
+[ext_resource type="PackedScene" uid="uid://cpa1kdhu5sl18" path="res://Symbols/Armor_Symbols/platearmor.tscn" id="7_5fggb"]
+[ext_resource type="PackedScene" uid="uid://rxo34ho4u2sa" path="res://Symbols/Armor_Symbols/smallbuckler.tscn" id="8_s2yv7"]
+[ext_resource type="PackedScene" uid="uid://cqml0hbur1b0u" path="res://Symbols/Armor_Symbols/warmagehelm.tscn" id="9_yfbce"]
+[ext_resource type="PackedScene" uid="uid://nu63c341dhhl" path="res://Symbols/Armor_Symbols/woodenshield.tscn" id="10_cwk5k"]
+[ext_resource type="PackedScene" uid="uid://bldy5ycmyhbkr" path="res://Symbols/Magic_Symbols/adeptwand.tscn" id="11_x8el8"]
+[ext_resource type="PackedScene" uid="uid://dgclnkcarnmid" path="res://Symbols/Magic_Symbols/firestaff.tscn" id="12_7sreg"]
+[ext_resource type="PackedScene" uid="uid://bl0fhews0q4l6" path="res://Symbols/Magic_Symbols/divinestaff.tscn" id="13_qi4ky"]
+[ext_resource type="PackedScene" uid="uid://be1ncarjammry" path="res://Symbols/Magic_Symbols/manaring.tscn" id="14_2uype"]
+[ext_resource type="PackedScene" uid="uid://bc6ohoo1vs3jm" path="res://Symbols/Magic_Symbols/shadowcrystal.tscn" id="16_6xgtr"]
+[ext_resource type="PackedScene" uid="uid://coijhi3w3cm4m" path="res://Symbols/Melee_Symbols/blacksmithgem.tscn" id="17_mtt1u"]
+[ext_resource type="PackedScene" uid="uid://ckilub4c8w7q0" path="res://Symbols/Melee_Symbols/doubleaxe.tscn" id="18_q5um5"]
+[ext_resource type="PackedScene" uid="uid://d3bobw180xdcv" path="res://Symbols/Melee_Symbols/goldenaxe.tscn" id="19_jiapn"]
+[ext_resource type="PackedScene" uid="uid://dttjoqow3y2wx" path="res://Symbols/Melee_Symbols/rustyaxe.tscn" id="20_xel25"]
+[ext_resource type="PackedScene" uid="uid://du6ak1316efb2" path="res://Symbols/Melee_Symbols/steelaxe.tscn" id="21_iujg7"]
+[ext_resource type="PackedScene" uid="uid://dj4b053nwf5s0" path="res://Symbols/Melee_Symbols/shortsword.tscn" id="22_ttj27"]
+[ext_resource type="PackedScene" uid="uid://1bsj3wb4xr5u" path="res://Symbols/Melee_Symbols/ironaxe.tscn" id="23_gao5u"]
+[ext_resource type="PackedScene" uid="uid://c0heovx3xjfoa" path="res://Symbols/Ranged_Symbols/arrowquiver.tscn" id="24_ge6xd"]
+[ext_resource type="PackedScene" uid="uid://vx12igx3tk7y" path="res://Symbols/Ranged_Symbols/bigarrowquiver.tscn" id="25_b3qcr"]
+[ext_resource type="PackedScene" uid="uid://o0ukliixrx6q" path="res://Symbols/Ranged_Symbols/hawkpendant.tscn" id="26_qwcef"]
+[ext_resource type="PackedScene" uid="uid://qxn2v44o4g14" path="res://Symbols/Ranged_Symbols/infinitequiver.tscn" id="27_6hv7v"]
+[ext_resource type="PackedScene" uid="uid://dwxgwqpy8wwei" path="res://Symbols/Ranged_Symbols/shinobikunai.tscn" id="28_q7mbs"]
+[ext_resource type="PackedScene" uid="uid://dc8mdqmylyh3n" path="res://Symbols/Ranged_Symbols/multishotbow.tscn" id="29_1k5p0"]
+[ext_resource type="PackedScene" uid="uid://c35l7serrcp5n" path="res://Symbols/Ranged_Symbols/simplebow.tscn" id="30_b18kj"]
+[ext_resource type="PackedScene" uid="uid://b6ygg0u1jr723" path="res://Symbols/Armor_Symbols/platedboot.tscn" id="31_rgw8b"]
+[ext_resource type="PackedScene" uid="uid://do4hliilm6rul" path="res://Symbols/Armor_Symbols/bardshat.tscn" id="32_orwyc"]
+[ext_resource type="PackedScene" uid="uid://clywiwyake44b" path="res://Symbols/Armor_Symbols/heroarmor.tscn" id="33_ogamy"]
+[ext_resource type="PackedScene" uid="uid://eorab6in4ka5" path="res://Symbols/Armor_Symbols/druidtunic.tscn" id="34_ucb0b"]
+[ext_resource type="PackedScene" uid="uid://cujtk2uq824ly" path="res://Symbols/Melee_Symbols/clocksword.tscn" id="35_618sg"]
+[ext_resource type="PackedScene" uid="uid://dxs4j08gk4iyt" path="res://Symbols/Melee_Symbols/greatsword.tscn" id="36_yp3sp"]
+[ext_resource type="PackedScene" uid="uid://dygwnj0ulp42g" path="res://Symbols/Melee_Symbols/longsword.tscn" id="37_1ryq3"]
+[ext_resource type="PackedScene" uid="uid://7c7jkbnk8evv" path="res://Symbols/Melee_Symbols/bloodseeker.tscn" id="38_g2ioi"]
+[ext_resource type="PackedScene" uid="uid://222rx1oh6ftb" path="res://Symbols/Melee_Symbols/rustycleaver.tscn" id="39_7s6n7"]
+[ext_resource type="PackedScene" uid="uid://wqrvtmb2p6p7" path="res://Symbols/Melee_Symbols/junkcollector.tscn" id="40_00qmg"]
+[ext_resource type="PackedScene" uid="uid://bvgj10lkhdir2" path="res://Symbols/Melee_Symbols/famine.tscn" id="41_vqmr8"]
+[ext_resource type="PackedScene" uid="uid://dod3y6mas1xrq" path="res://Symbols/Melee_Symbols/banditsword.tscn" id="42_e28yv"]
+[ext_resource type="PackedScene" uid="uid://dcaa37iwxojsk" path="res://Symbols/Melee_Symbols/primalclub.tscn" id="43_6w8x2"]
+[ext_resource type="PackedScene" uid="uid://qp3yknis6ny8" path="res://Symbols/Melee_Symbols/mageslayer.tscn" id="44_bjj8t"]
+[ext_resource type="PackedScene" uid="uid://bjxjk7bjc5npx" path="res://Symbols/Melee_Symbols/smithhammer.tscn" id="45_u8srh"]
+[ext_resource type="PackedScene" uid="uid://clnymgpxoii4r" path="res://Symbols/Ranged_Symbols/elvenbow.tscn" id="46_e21io"]
+[ext_resource type="PackedScene" uid="uid://b74w1lnx40qnr" path="res://Symbols/Ranged_Symbols/venomdagger.tscn" id="47_pa6gw"]
+[ext_resource type="PackedScene" uid="uid://14j4uau47a6a" path="res://Symbols/Ranged_Symbols/venomflask.tscn" id="48_px8ic"]
+[ext_resource type="PackedScene" uid="uid://bb7tb45f3imav" path="res://Symbols/Ranged_Symbols/poisonedknife.tscn" id="49_hdoyp"]
+[ext_resource type="PackedScene" uid="uid://dw4dygthfxm03" path="res://Symbols/Ranged_Symbols/banechakram.tscn" id="49_mg1da"]
+[ext_resource type="PackedScene" uid="uid://cs3imeefwhc7g" path="res://Symbols/Ranged_Symbols/plaguesickle.tscn" id="50_yrxvh"]
+[ext_resource type="PackedScene" uid="uid://bstdy55c17ftl" path="res://Symbols/Ranged_Symbols/heavycrossbow.tscn" id="52_13jrk"]
+[ext_resource type="PackedScene" uid="uid://dch3xa6l1in6l" path="res://Symbols/Ranged_Symbols/shinobistar.tscn" id="53_pa38u"]
+[ext_resource type="PackedScene" uid="uid://hgr3e7ajk65x" path="res://Symbols/Ranged_Symbols/shinobishuriken.tscn" id="54_nxse0"]
+[ext_resource type="PackedScene" uid="uid://cm4rfk7ix2n5c" path="res://Symbols/Ranged_Symbols/shinobibelt.tscn" id="55_jv1nt"]
+[ext_resource type="PackedScene" uid="uid://dtohos6iirac4" path="res://Symbols/Ranged_Symbols/plague.tscn" id="56_7drj2"]
+[ext_resource type="PackedScene" uid="uid://cee5of2uvor36" path="res://Symbols/Magic_Symbols/naturestaff.tscn" id="56_g2xvf"]
+[ext_resource type="PackedScene" uid="uid://bohobm6c43s24" path="res://Symbols/Magic_Symbols/energystaff.tscn" id="57_eh2p0"]
+[ext_resource type="PackedScene" uid="uid://c8pq7iewtyc5r" path="res://Symbols/Magic_Symbols/arcanestaff.tscn" id="58_xsnn2"]
+[ext_resource type="PackedScene" uid="uid://dxy5maqfrbhbt" path="res://Symbols/Magic_Symbols/manaorb.tscn" id="59_c88qa"]
+[ext_resource type="PackedScene" uid="uid://cmqpagx8eibwb" path="res://Symbols/Magic_Symbols/apprenticestaff.tscn" id="60_wgwic"]
+[ext_resource type="PackedScene" uid="uid://c5614r062i83c" path="res://Symbols/Magic_Symbols/manascroll.tscn" id="61_bfw6d"]
+[ext_resource type="PackedScene" uid="uid://b24ghhe0r0olk" path="res://Symbols/Magic_Symbols/arcanetome.tscn" id="62_4o18c"]
+[ext_resource type="PackedScene" uid="uid://bfff17v0abqcm" path="res://Symbols/Magic_Symbols/sorcererstaff.tscn" id="63_wck8c"]
+[ext_resource type="PackedScene" uid="uid://b62wd5ov7xeu4" path="res://Symbols/Magic_Symbols/burningstick.tscn" id="64_362d0"]
+[ext_resource type="PackedScene" uid="uid://beew5nndv0qu8" path="res://Symbols/Unique_symbols/alaricssword.tscn" id="65_d0y46"]
+[ext_resource type="PackedScene" uid="uid://b2vv3ybr0kqqt" path="res://Symbols/Unique_symbols/elainedagger.tscn" id="66_5jvux"]
+[ext_resource type="PackedScene" uid="uid://cypjgob1wsi76" path="res://Symbols/Unique_symbols/baldwinhelmet.tscn" id="67_0hrnn"]
+[ext_resource type="PackedScene" uid="uid://b0vgbp05wr4eo" path="res://Symbols/Unique_symbols/jangobelt.tscn" id="68_og41o"]
+[ext_resource type="PackedScene" uid="uid://da2bcf725y28f" path="res://Symbols/Magic_Symbols/fieryorb.tscn" id="69_kyasi"]
+[ext_resource type="PackedScene" uid="uid://rbmypg0cakfx" path="res://Symbols/Magic_Symbols/scorchingpage.tscn" id="70_k5rmi"]
+[ext_resource type="PackedScene" uid="uid://pm2ccet2v1gr" path="res://Symbols/Magic_Symbols/blazingstaff.tscn" id="71_bog0c"]
+[ext_resource type="PackedScene" uid="uid://i5nfb4fhjvx3" path="res://Symbols/Misc_Symbols/coinbag.tscn" id="72_iciuj"]
+[ext_resource type="PackedScene" uid="uid://drxd80we7gmq0" path="res://Symbols/Misc_Symbols/coinsack.tscn" id="73_4yb7k"]
+[ext_resource type="PackedScene" uid="uid://bawywqpipd5fo" path="res://Symbols/Misc_Symbols/bronzekey.tscn" id="74_c0j0i"]
+[ext_resource type="PackedScene" uid="uid://d2pf5ykrxwffb" path="res://Symbols/Misc_Symbols/goldenkey.tscn" id="75_f2xyg"]
+[ext_resource type="PackedScene" uid="uid://dxirvevh0a0g0" path="res://Symbols/Misc_Symbols/piggybank.tscn" id="76_vscny"]
+[ext_resource type="PackedScene" uid="uid://xnu255re1fxb" path="res://Symbols/Misc_Symbols/whitebread.tscn" id="77_wlwfk"]
+[ext_resource type="PackedScene" uid="uid://bvem14wlkhnbp" path="res://Symbols/Misc_Symbols/redcherry.tscn" id="78_gg783"]
+[ext_resource type="PackedScene" uid="uid://hbuk2r4c0fyi" path="res://Symbols/Misc_Symbols/beefysteak.tscn" id="79_cb72y"]
+[ext_resource type="PackedScene" uid="uid://clqv7ak5wb2vd" path="res://Symbols/Misc_Symbols/heartcookie.tscn" id="80_c6pky"]
+[ext_resource type="PackedScene" uid="uid://b0rlkqc4ealu1" path="res://Symbols/Misc_Symbols/chickendrumstick.tscn" id="81_u4pyx"]
+[ext_resource type="PackedScene" uid="uid://dm3uaguikyh8i" path="res://Symbols/Melee_Symbols/woodenaxe.tscn" id="82_u0qvw"]
+[ext_resource type="PackedScene" uid="uid://wd7he04mvmve" path="res://Symbols/Melee_Symbols/blacksmithhammer.tscn" id="83_tavbj"]
+[ext_resource type="PackedScene" uid="uid://diqor8cw5bxic" path="res://Symbols/Melee_Symbols/reinforcedaxe.tscn" id="85_06dvj"]
+[ext_resource type="PackedScene" uid="uid://baqqcnd5ax5bv" path="res://Symbols/Melee_Symbols/spellblade.tscn" id="89_6bn5y"]
+[ext_resource type="PackedScene" uid="uid://lc3ivl8t8qww" path="res://Symbols/Melee_Symbols/giantslayer.tscn" id="89_dp33t"]
+[ext_resource type="PackedScene" uid="uid://daq4fbaqc1fvm" path="res://Symbols/Melee_Symbols/brokenblade.tscn" id="90_82rea"]
+[ext_resource type="PackedScene" uid="uid://ystkq3ikjuo" path="res://Symbols/Melee_Symbols/skullsplitteraxe.tscn" id="91_bvfqi"]
+[ext_resource type="PackedScene" uid="uid://dwoi6b3vvuno2" path="res://Symbols/Melee_Symbols/rustygreatsword.tscn" id="91_ri3xt"]
+[ext_resource type="PackedScene" uid="uid://cla08kdk4axak" path="res://Symbols/Ranged_Symbols/throwingknife.tscn" id="92_sh76d"]
+[ext_resource type="PackedScene" uid="uid://kp773wed1iu3" path="res://Symbols/Misc_Symbols/lifeshard.tscn" id="93_36wl4"]
+[ext_resource type="PackedScene" uid="uid://h4i4th2apc28" path="res://Symbols/Misc_Symbols/manashard.tscn" id="94_x8btq"]
+[ext_resource type="PackedScene" uid="uid://dm7gom7abjcja" path="res://Symbols/Ranged_Symbols/spectralbow.tscn" id="95_838pv"]
+[ext_resource type="PackedScene" uid="uid://d20eua6l24b3a" path="res://Symbols/Ranged_Symbols/assassinshiv.tscn" id="96_14o7m"]
+[ext_resource type="PackedScene" uid="uid://f56l2vxx855s" path="res://Symbols/Ranged_Symbols/poisonedquiver.tscn" id="97_l5sug"]
+[ext_resource type="PackedScene" uid="uid://ca2l0o57rrrdg" path="res://Symbols/Ranged_Symbols/arcanebow.tscn" id="98_sclfq"]
+[ext_resource type="PackedScene" uid="uid://c0tumehsjax7k" path="res://Symbols/Ranged_Symbols/rainbowquiver.tscn" id="99_jnehj"]
+[ext_resource type="PackedScene" uid="uid://dr7viixyqna8d" path="res://Symbols/Ranged_Symbols/veincutter.tscn" id="100_8u27g"]
+[ext_resource type="PackedScene" uid="uid://bh45nbii4hyxk" path="res://Symbols/Ranged_Symbols/crimsonslicers.tscn" id="101_ineeo"]
+[ext_resource type="PackedScene" uid="uid://b44frhh7gqr62" path="res://Symbols/Magic_Symbols/scholarswand.tscn" id="102_amk62"]
+[ext_resource type="PackedScene" uid="uid://c5ajkwr8s60qn" path="res://Symbols/Magic_Symbols/feeblewand.tscn" id="103_2eenc"]
+[ext_resource type="PackedScene" uid="uid://ck8vjd8c3yaom" path="res://Symbols/Magic_Symbols/diseasetome.tscn" id="104_rqw23"]
+[ext_resource type="PackedScene" uid="uid://bf43pjdab7hxq" path="res://Symbols/Magic_Symbols/cursedwand.tscn" id="105_hyk14"]
+[ext_resource type="PackedScene" uid="uid://c347idcfhehj5" path="res://Symbols/Magic_Symbols/manastone.tscn" id="106_6j5e4"]
+[ext_resource type="PackedScene" uid="uid://uddqgjv7mk4h" path="res://Symbols/Magic_Symbols/afflictiontome.tscn" id="107_3egwt"]
+[ext_resource type="PackedScene" uid="uid://cd53cthqq8ivd" path="res://Symbols/Magic_Symbols/infernostaff.tscn" id="108_htdsi"]
+[ext_resource type="PackedScene" uid="uid://b5imwy3bbnjy0" path="res://Symbols/Magic_Symbols/baneoftheliving.tscn" id="109_rejpr"]
+[ext_resource type="PackedScene" uid="uid://duffyd50072eq" path="res://Symbols/Armor_Symbols/bronzehelmet.tscn" id="110_5ng74"]
+[ext_resource type="PackedScene" uid="uid://2gsbxevjx3e5" path="res://Symbols/Armor_Symbols/fletcherscap.tscn" id="111_7k8xt"]
+[ext_resource type="PackedScene" uid="uid://cr1jgkula54g7" path="res://Symbols/Armor_Symbols/spikyshield.tscn" id="112_hldir"]
+[ext_resource type="PackedScene" uid="uid://d2cad4vmivmca" path="res://Symbols/Armor_Symbols/wizardhat.tscn" id="113_847un"]
+[ext_resource type="PackedScene" uid="uid://dqoydxlckh7kw" path="res://Symbols/Armor_Symbols/titansarmor.tscn" id="114_0mqwh"]
+[ext_resource type="PackedScene" uid="uid://crhgfpmfy6i64" path="res://Symbols/Misc_Symbols/bomb.tscn" id="115_igrm1"]
+[ext_resource type="PackedScene" uid="uid://qwr6uux3o8px" path="res://Symbols/Armor_Symbols/bristleplate.tscn" id="116_0l4nu"]
+[ext_resource type="PackedScene" uid="uid://dusxypvl3l2xm" path="res://Symbols/Misc_Symbols/dynamite.tscn" id="117_gagse"]
+[ext_resource type="PackedScene" uid="uid://d3xo1j315li0t" path="res://Symbols/Armor_Symbols/spikedhelmet.tscn" id="118_ivdbt"]
+[ext_resource type="PackedScene" uid="uid://hb5a2qsctyfh" path="res://Symbols/Misc_Symbols/thiefsgloves.tscn" id="119_6goqm"]
+[ext_resource type="PackedScene" uid="uid://dgi5cpgrgrkd" path="res://Symbols/Misc_Symbols/goldenapple.tscn" id="120_3eexh"]
+[ext_resource type="PackedScene" uid="uid://bu5fhagt4x00f" path="res://Symbols/Melee_Symbols/bombsword.tscn" id="121_8nqxo"]
+[ext_resource type="PackedScene" uid="uid://bmvsoivo76qks" path="res://Symbols/Misc_Symbols/regenerationring.tscn" id="121_swf01"]
+[ext_resource type="PackedScene" uid="uid://b0ouwtemi36yr" path="res://Symbols/Melee_Symbols/firecrackerpike.tscn" id="122_be338"]
+[ext_resource type="PackedScene" uid="uid://dfeble0p1ddtb" path="res://Symbols/Misc_Symbols/powerring.tscn" id="122_nh1dg"]
+[ext_resource type="PackedScene" uid="uid://bdg2ughb56spc" path="res://Symbols/Misc_Symbols/explosivecrate.tscn" id="123_oisag"]
+[ext_resource type="PackedScene" uid="uid://bvg4ln1yxnjnl" path="res://Symbols/Ranged_Symbols/shadowchakram.tscn" id="124_ervh7"]
+[ext_resource type="PackedScene" uid="uid://bc33566g7tmr5" path="res://Symbols/Misc_Symbols/rainbowsword.tscn" id="125_igu4e"]
+[ext_resource type="PackedScene" uid="uid://d2uvy5nhbq83q" path="res://Symbols/Misc_Symbols/tophat.tscn" id="126_1kin8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wfkj3"]
+bg_color = Color(0.47451, 0.47451, 0.47451, 0.337255)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntpjo"]
+bg_color = Color(0, 0.415686, 0.223529, 0.396078)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcik6"]
+bg_color = Color(0.203922, 0.305882, 0.682353, 0.396078)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t1vpa"]
+bg_color = Color(0.537255, 0.231373, 0.647059, 0.396078)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qaaax"]
+bg_color = Color(0.678431, 0.360784, 0.176471, 0.396078)
+
+[node name="Items Overview" type="Node"]
+
+[node name="Labels_Loc" type="Control" parent="."]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1208.0
+offset_top = 32.0
+offset_right = 1248.0
+offset_bottom = 55.0
+text = "157"
+
+[node name="Label2" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1264.0
+offset_top = 96.0
+offset_right = 1304.0
+offset_bottom = 119.0
+text = "159"
+
+[node name="Label3" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1200.0
+offset_top = 128.0
+offset_right = 1240.0
+offset_bottom = 151.0
+text = "161"
+
+[node name="Label4" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1264.0
+offset_top = 168.0
+offset_right = 1304.0
+offset_bottom = 191.0
+text = "163"
+
+[node name="Label5" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 376.0
+offset_right = 296.0
+offset_bottom = 399.0
+text = "367"
+
+[node name="Label6" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 384.0
+offset_right = 456.0
+offset_bottom = 407.0
+text = "365"
+
+[node name="Label7" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 376.0
+offset_right = 56.0
+offset_bottom = 399.0
+text = "363"
+
+[node name="Label8" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 376.0
+offset_right = 104.0
+offset_bottom = 399.0
+text = "361"
+
+[node name="Label9" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 376.0
+offset_right = 216.0
+offset_bottom = 399.0
+text = "359"
+
+[node name="Label10" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 904.0
+offset_top = 248.0
+offset_right = 944.0
+offset_bottom = 271.0
+text = "357"
+
+[node name="Label11" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 744.0
+offset_top = 304.0
+offset_right = 784.0
+offset_bottom = 327.0
+text = "355"
+
+[node name="Label12" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 792.0
+offset_top = 248.0
+offset_right = 832.0
+offset_bottom = 271.0
+text = "353"
+
+[node name="Label13" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 744.0
+offset_top = 248.0
+offset_right = 784.0
+offset_bottom = 271.0
+text = "351"
+
+[node name="Label14" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 840.0
+offset_top = 248.0
+offset_right = 880.0
+offset_bottom = 271.0
+text = "349"
+
+[node name="Label15" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 984.0
+offset_top = 320.0
+offset_right = 1024.0
+offset_bottom = 343.0
+text = "347"
+
+[node name="Label16" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1072.0
+offset_top = 264.0
+offset_right = 1112.0
+offset_bottom = 287.0
+text = "345"
+
+[node name="Label17" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1112.0
+offset_top = 248.0
+offset_right = 1152.0
+offset_bottom = 271.0
+text = "343"
+
+[node name="Label18" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 128.0
+offset_right = 664.0
+offset_bottom = 151.0
+text = "257"
+
+[node name="Label19" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 128.0
+offset_right = 296.0
+offset_bottom = 151.0
+text = "245"
+
+[node name="Label20" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 120.0
+offset_right = 488.0
+offset_bottom = 143.0
+text = "243"
+
+[node name="Label21" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 208.0
+offset_right = 480.0
+offset_bottom = 231.0
+text = "241"
+
+[node name="Label22" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 120.0
+offset_right = 416.0
+offset_bottom = 143.0
+text = "239"
+
+[node name="Label23" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 136.0
+offset_right = 104.0
+offset_bottom = 159.0
+text = "237"
+
+[node name="Label24" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 136.0
+offset_right = 48.0
+offset_bottom = 159.0
+text = "235"
+
+[node name="Label25" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 184.0
+offset_right = 168.0
+offset_bottom = 207.0
+text = "233"
+
+[node name="Label26" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 176.0
+offset_right = 224.0
+offset_bottom = 199.0
+text = "231"
+
+[node name="Label27" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 128.0
+offset_right = 176.0
+offset_bottom = 151.0
+text = "229"
+
+[node name="Label28" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 192.0
+offset_right = 48.0
+offset_bottom = 215.0
+text = "227"
+
+[node name="Label29" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 128.0
+offset_right = 224.0
+offset_bottom = 151.0
+text = "225"
+
+[node name="Label30" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 744.0
+offset_top = 8.0
+offset_right = 784.0
+offset_bottom = 31.0
+text = "223"
+
+[node name="Label31" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 848.0
+offset_right = 888.0
+offset_bottom = 23.0
+text = "221"
+
+[node name="Label32" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 792.0
+offset_right = 832.0
+offset_bottom = 23.0
+text = "219"
+
+[node name="Label33" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 912.0
+offset_right = 952.0
+offset_bottom = 23.0
+text = "217"
+
+[node name="Label34" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1104.0
+offset_right = 1144.0
+offset_bottom = 23.0
+text = "215"
+
+[node name="Label35" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1104.0
+offset_top = 56.0
+offset_right = 1144.0
+offset_bottom = 79.0
+text = "213"
+
+[node name="Label36" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 968.0
+offset_top = 56.0
+offset_right = 1008.0
+offset_bottom = 79.0
+text = "211"
+
+[node name="Label37" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1032.0
+offset_right = 1072.0
+offset_bottom = 23.0
+text = "209"
+
+[node name="Label38" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1040.0
+offset_top = 56.0
+offset_right = 1080.0
+offset_bottom = 79.0
+text = "207"
+
+[node name="Label39" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 616.0
+offset_right = 656.0
+offset_bottom = 23.0
+text = "199"
+
+[node name="Label40" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 520.0
+offset_right = 560.0
+offset_bottom = 23.0
+text = "205"
+
+[node name="Label41" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 56.0
+offset_right = 600.0
+offset_bottom = 79.0
+text = "203"
+
+[node name="Label42" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 56.0
+offset_right = 664.0
+offset_bottom = 79.0
+text = "201"
+
+[node name="Label43" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 568.0
+offset_right = 608.0
+offset_bottom = 23.0
+text = "197"
+
+[node name="Label44" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 384.0
+offset_right = 424.0
+offset_bottom = 23.0
+text = "187"
+
+[node name="Label45" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 440.0
+offset_right = 480.0
+offset_bottom = 23.0
+text = "185"
+
+[node name="Label46" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 264.0
+offset_right = 304.0
+offset_bottom = 23.0
+text = "183"
+
+[node name="Label47" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 320.0
+offset_right = 360.0
+offset_bottom = 23.0
+text = "181"
+
+[node name="Label48" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 64.0
+offset_right = 488.0
+offset_bottom = 89.0
+text = "179"
+
+[node name="Label49" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 64.0
+offset_right = 96.0
+offset_bottom = 87.0
+text = "177"
+
+[node name="Label50" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 48.0
+offset_bottom = 23.0
+text = "175"
+
+[node name="Label51" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 184.0
+offset_right = 224.0
+offset_bottom = 23.0
+text = "173"
+
+[node name="Label52" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 120.0
+offset_right = 160.0
+offset_bottom = 23.0
+text = "171"
+
+[node name="Label53" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 64.0
+offset_right = 152.0
+offset_bottom = 87.0
+text = "169"
+
+[node name="Label54" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 64.0
+offset_right = 224.0
+offset_bottom = 87.0
+text = "167"
+
+[node name="Label55" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label56" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label57" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label58" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label59" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label60" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label61" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label62" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label63" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label64" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label65" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label66" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label67" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label68" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label69" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label70" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 104.0
+offset_bottom = 23.0
+text = "165"
+
+[node name="Label71" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1024.0
+offset_top = 248.0
+offset_right = 1064.0
+offset_bottom = 271.0
+text = "341"
+
+[node name="Label72" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 195.0
+offset_right = 1016.0
+offset_bottom = 218.0
+text = "339"
+
+[node name="Label73" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 256.0
+offset_right = 1016.0
+offset_bottom = 279.0
+text = "337"
+
+[node name="Label74" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1112.0
+offset_top = 312.0
+offset_right = 1152.0
+offset_bottom = 335.0
+text = "335"
+
+[node name="Label75" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 672.0
+offset_top = 312.0
+offset_right = 712.0
+offset_bottom = 335.0
+text = "333"
+
+[node name="Label76" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 512.0
+offset_top = 248.0
+offset_right = 552.0
+offset_bottom = 271.0
+text = "331"
+
+[node name="Label77" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 568.0
+offset_top = 256.0
+offset_right = 608.0
+offset_bottom = 279.0
+text = "329"
+
+[node name="Label78" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 616.0
+offset_top = 312.0
+offset_right = 656.0
+offset_bottom = 335.0
+text = "327"
+
+[node name="Label79" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 672.0
+offset_top = 128.0
+offset_right = 712.0
+offset_bottom = 151.0
+text = "255"
+
+[node name="Label80" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 512.0
+offset_top = 312.0
+offset_right = 552.0
+offset_bottom = 335.0
+text = "325"
+
+[node name="Label81" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 672.0
+offset_top = 248.0
+offset_right = 712.0
+offset_bottom = 271.0
+text = "323"
+
+[node name="Label82" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 248.0
+offset_right = 664.0
+offset_bottom = 271.0
+text = "321"
+
+[node name="Label83" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 307.0
+offset_top = 197.0
+offset_right = 347.0
+offset_bottom = 220.0
+text = "319"
+
+[node name="Label84" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 256.0
+offset_right = 416.0
+offset_bottom = 279.0
+text = "317"
+
+[node name="Label85" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 256.0
+offset_right = 288.0
+offset_bottom = 279.0
+text = "315"
+
+[node name="Label86" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 312.0
+offset_right = 288.0
+offset_bottom = 335.0
+text = "313"
+
+[node name="Label87" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 296.0
+offset_right = 504.0
+offset_bottom = 319.0
+text = "311"
+
+[node name="Label88" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 568.0
+offset_top = 128.0
+offset_right = 608.0
+offset_bottom = 151.0
+text = "253"
+
+[node name="Label89" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 248.0
+offset_right = 472.0
+offset_bottom = 271.0
+text = "309"
+
+[node name="Label90" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 288.0
+offset_right = 464.0
+offset_bottom = 311.0
+text = "307"
+
+[node name="Label91" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 256.0
+offset_right = 352.0
+offset_bottom = 279.0
+text = "305"
+
+[node name="Label92" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 344.0
+offset_right = 472.0
+offset_bottom = 367.0
+text = "303"
+
+[node name="Label93" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 256.0
+offset_right = 56.0
+offset_bottom = 279.0
+text = "299"
+
+[node name="Label94" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 304.0
+offset_right = 104.0
+offset_bottom = 327.0
+text = "301"
+
+[node name="Label95" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 312.0
+offset_right = 160.0
+offset_bottom = 335.0
+text = "297"
+
+[node name="Label96" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 256.0
+offset_right = 224.0
+offset_bottom = 279.0
+text = "295"
+
+[node name="Label97" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 664.0
+offset_top = 184.0
+offset_right = 704.0
+offset_bottom = 207.0
+text = "251"
+
+[node name="Label98" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 256.0
+offset_right = 104.0
+offset_bottom = 279.0
+text = "293"
+
+[node name="Label99" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 256.0
+offset_right = 160.0
+offset_bottom = 279.0
+text = "291"
+
+[node name="Label100" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 312.0
+offset_right = 224.0
+offset_bottom = 335.0
+text = "289"
+
+[node name="Label101" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 904.0
+offset_top = 128.0
+offset_right = 944.0
+offset_bottom = 151.0
+text = "285"
+
+[node name="Label102" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 744.0
+offset_top = 120.0
+offset_right = 784.0
+offset_bottom = 143.0
+text = "287"
+
+[node name="Label103" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 744.0
+offset_top = 176.0
+offset_right = 784.0
+offset_bottom = 199.0
+text = "283"
+
+[node name="Label104" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 792.0
+offset_top = 176.0
+offset_right = 832.0
+offset_bottom = 199.0
+text = "281"
+
+[node name="Label105" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 848.0
+offset_top = 184.0
+offset_right = 888.0
+offset_bottom = 207.0
+text = "279"
+
+[node name="Label106" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 128.0
+offset_right = 352.0
+offset_bottom = 151.0
+text = "249"
+
+[node name="Label107" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 848.0
+offset_top = 128.0
+offset_right = 888.0
+offset_bottom = 151.0
+text = "277"
+
+[node name="Label108" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 136.0
+offset_right = 1016.0
+offset_bottom = 159.0
+text = "275"
+
+[node name="Label109" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1032.0
+offset_top = 128.0
+offset_right = 1084.0
+offset_bottom = 151.0
+text = "271/273"
+
+[node name="Label110" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1040.0
+offset_top = 192.0
+offset_right = 1080.0
+offset_bottom = 215.0
+text = "267/269"
+
+[node name="Label111" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1112.0
+offset_top = 128.0
+offset_right = 1152.0
+offset_bottom = 151.0
+text = "265"
+
+[node name="Label112" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 176.0
+offset_right = 600.0
+offset_bottom = 199.0
+text = "263"
+
+[node name="Label113" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 512.0
+offset_top = 184.0
+offset_right = 552.0
+offset_bottom = 207.0
+text = "261"
+
+[node name="Label114" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 512.0
+offset_top = 128.0
+offset_right = 552.0
+offset_bottom = 151.0
+text = "259"
+
+[node name="Label115" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 168.0
+offset_right = 472.0
+offset_bottom = 191.0
+text = "247"
+
+[node name="Label116" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 488.0
+offset_right = 104.0
+offset_bottom = 511.0
+text = "393"
+
+[node name="Label117" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 496.0
+offset_right = 224.0
+offset_bottom = 519.0
+text = "391"
+
+[node name="Label118" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 912.0
+offset_top = 384.0
+offset_right = 952.0
+offset_bottom = 407.0
+text = "389"
+
+[node name="Label119" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 744.0
+offset_top = 376.0
+offset_right = 784.0
+offset_bottom = 399.0
+text = "387"
+
+[node name="Label120" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 800.0
+offset_top = 376.0
+offset_right = 840.0
+offset_bottom = 399.0
+text = "385"
+
+[node name="Label121" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1032.0
+offset_top = 384.0
+offset_right = 1072.0
+offset_bottom = 407.0
+text = "383"
+
+[node name="Label122" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 1104.0
+offset_top = 376.0
+offset_right = 1144.0
+offset_bottom = 399.0
+text = "381"
+
+[node name="Label123" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 376.0
+offset_right = 664.0
+offset_bottom = 399.0
+text = "379"
+
+[node name="Label124" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 440.0
+offset_right = 664.0
+offset_bottom = 463.0
+text = "377"
+
+[node name="Label125" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 568.0
+offset_top = 376.0
+offset_right = 608.0
+offset_bottom = 399.0
+text = "375"
+
+[node name="Label126" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 672.0
+offset_top = 384.0
+offset_right = 712.0
+offset_bottom = 407.0
+text = "373"
+
+[node name="Label127" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 432.0
+offset_right = 472.0
+offset_bottom = 455.0
+text = "371"
+
+[node name="Label128" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 376.0
+offset_right = 352.0
+offset_bottom = 399.0
+text = "369"
+
+[node name="Label129" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 864.0
+offset_top = 488.0
+offset_right = 904.0
+offset_bottom = 511.0
+text = "407"
+
+[node name="Label130" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 664.0
+offset_top = 496.0
+offset_right = 704.0
+offset_bottom = 519.0
+text = "401"
+
+[node name="Label131" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 488.0
+offset_right = 424.0
+offset_bottom = 511.0
+text = "395"
+
+[node name="Label132" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 488.0
+offset_right = 352.0
+offset_bottom = 511.0
+text = "397"
+
+[node name="Label133" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 504.0
+offset_right = 600.0
+offset_bottom = 527.0
+text = "399"
+
+[node name="Label134" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 488.0
+offset_right = 792.0
+offset_bottom = 511.0
+text = "403"
+
+[node name="Label135" type="Label" parent="Labels_Loc"]
+layout_mode = 0
+offset_left = 808.0
+offset_top = 488.0
+offset_right = 848.0
+offset_bottom = 511.0
+text = "405"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 80.0
+offset_top = -56.0
+offset_right = 1364.0
+offset_bottom = -1.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 5
+theme_override_font_sizes/font_size = 40
+text = "STRENGTH          AGILITY                  MAGIC                 ARMOR                 MISC              UNIQUE"
+
+[node name="Panel" type="Panel" parent="Label"]
+layout_mode = 0
+offset_left = -80.0
+offset_top = 56.0
+offset_right = 1264.0
+offset_bottom = 696.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wfkj3")
+metadata/_edit_lock_ = true
+
+[node name="Panel" type="Panel" parent="Label/Panel"]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 1168.0
+offset_bottom = 256.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ntpjo")
+
+[node name="Panel" type="Panel" parent="Label/Panel/Panel"]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 1168.0
+offset_bottom = 256.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lcik6")
+metadata/_edit_lock_ = true
+
+[node name="Panel" type="Panel" parent="Label/Panel/Panel/Panel"]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 1152.0
+offset_bottom = 256.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_t1vpa")
+
+[node name="Panel" type="Panel" parent="Label/Panel/Panel/Panel/Panel"]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 1152.0
+offset_bottom = 256.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qaaax")
+
+[node name="Panel2" type="Panel" parent="Label"]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 56.0
+offset_right = 168.0
+offset_bottom = 696.0
+
+[node name="Panel2" type="Panel" parent="Label/Panel2"]
+layout_mode = 0
+offset_left = 264.0
+offset_right = 280.0
+offset_bottom = 640.0
+
+[node name="Panel2" type="Panel" parent="Label/Panel2/Panel2"]
+layout_mode = 0
+offset_left = 224.0
+offset_right = 240.0
+offset_bottom = 640.0
+
+[node name="Panel2" type="Panel" parent="Label/Panel2/Panel2/Panel2"]
+layout_mode = 0
+offset_left = 232.0
+offset_right = 248.0
+offset_bottom = 640.0
+
+[node name="Panel2" type="Panel" parent="Label/Panel2/Panel2/Panel2/Panel2"]
+layout_mode = 0
+offset_left = 200.0
+offset_right = 216.0
+offset_bottom = 640.0
+
+[node name="BardTunic" parent="." instance=ExtResource("1_48sw4")]
+offset_left = 864.0
+offset_top = 168.0
+offset_right = 864.0
+offset_bottom = 168.0
+
+[node name="Blessedaegis" parent="." instance=ExtResource("2_lc5uh")]
+offset_left = 888.0
+offset_top = 536.0
+offset_right = 888.0
+offset_bottom = 536.0
+
+[node name="championshield" parent="." instance=ExtResource("3_1eafg")]
+offset_left = 760.0
+offset_top = 424.0
+offset_right = 760.0
+offset_bottom = 424.0
+
+[node name="Knightsshield" parent="." instance=ExtResource("4_rhvmy")]
+offset_left = 760.0
+offset_top = 288.0
+offset_right = 760.0
+offset_bottom = 288.0
+
+[node name="Leatherboot" parent="." instance=ExtResource("5_5cnxp")]
+offset_left = 808.0
+offset_top = 40.0
+offset_right = 808.0
+offset_bottom = 40.0
+
+[node name="LinenCap" parent="." instance=ExtResource("6_6wpvy")]
+offset_left = 864.0
+offset_top = 40.0
+offset_right = 864.0
+offset_bottom = 40.0
+
+[node name="PlateArmor" parent="." instance=ExtResource("7_5fggb")]
+offset_left = 808.0
+offset_top = 288.0
+offset_right = 808.0
+offset_bottom = 288.0
+
+[node name="SmallBuckler" parent="." instance=ExtResource("8_s2yv7")]
+offset_left = 760.0
+offset_top = 48.0
+offset_right = 760.0
+offset_bottom = 48.0
+
+[node name="Warmagehelm" parent="." instance=ExtResource("9_yfbce")]
+offset_left = 920.0
+offset_top = 288.0
+offset_right = 920.0
+offset_bottom = 288.0
+
+[node name="Wooden Shield" parent="." instance=ExtResource("10_cwk5k")]
+offset_left = 760.0
+offset_top = 160.0
+offset_right = 760.0
+offset_bottom = 160.0
+
+[node name="adeptwand" parent="." instance=ExtResource("11_x8el8")]
+offset_left = 584.0
+offset_top = 32.0
+offset_right = 584.0
+offset_bottom = 32.0
+
+[node name="Battle staff" parent="." instance=ExtResource("12_7sreg")]
+offset_left = 640.0
+offset_top = 160.0
+offset_right = 640.0
+offset_bottom = 160.0
+
+[node name="divinestaff" parent="." instance=ExtResource("13_qi4ky")]
+offset_left = 536.0
+offset_top = 344.0
+offset_right = 536.0
+offset_bottom = 344.0
+
+[node name="manaring" parent="." instance=ExtResource("14_2uype")]
+offset_left = 528.0
+offset_top = 160.0
+offset_right = 528.0
+offset_bottom = 160.0
+
+[node name="manashard" parent="." instance=ExtResource("16_6xgtr")]
+offset_left = 688.0
+offset_top = 344.0
+offset_right = 688.0
+offset_bottom = 344.0
+
+[node name="BlacksmithGem" parent="." instance=ExtResource("17_mtt1u")]
+offset_left = 24.0
+offset_top = 224.0
+offset_right = 24.0
+offset_bottom = 224.0
+
+[node name="DoubleAxe" parent="." instance=ExtResource("18_q5um5")]
+offset_left = 80.0
+offset_top = 288.0
+offset_right = 80.0
+offset_bottom = 288.0
+
+[node name="GoldenAxe" parent="." instance=ExtResource("19_jiapn")]
+offset_left = 80.0
+offset_top = 416.0
+offset_right = 80.0
+offset_bottom = 416.0
+
+[node name="Steelaxe" parent="." instance=ExtResource("21_iujg7")]
+offset_left = 80.0
+offset_top = 168.0
+offset_right = 80.0
+offset_bottom = 168.0
+
+[node name="TraineeSword" parent="." instance=ExtResource("22_ttj27")]
+offset_left = 24.0
+offset_top = 40.0
+offset_right = 24.0
+offset_bottom = 40.0
+
+[node name="WoodenAxe" parent="." instance=ExtResource("23_gao5u")]
+offset_left = 80.0
+offset_top = 40.0
+offset_right = 80.0
+offset_bottom = 40.0
+
+[node name="arrowquiver" parent="." instance=ExtResource("24_ge6xd")]
+offset_left = 464.0
+offset_top = 104.0
+offset_right = 464.0
+offset_bottom = 104.0
+
+[node name="bigarrowquiver" parent="." instance=ExtResource("25_b3qcr")]
+offset_left = 472.0
+offset_top = 232.0
+offset_right = 472.0
+offset_bottom = 232.0
+
+[node name="hawkpendant" parent="." instance=ExtResource("26_qwcef")]
+offset_left = 272.0
+offset_top = 416.0
+offset_right = 272.0
+offset_bottom = 416.0
+
+[node name="infinitequiver" parent="." instance=ExtResource("27_6hv7v")]
+offset_left = 448.0
+offset_top = 312.0
+offset_right = 448.0
+offset_bottom = 312.0
+
+[node name="MultishotBow" parent="." instance=ExtResource("29_1k5p0")]
+offset_left = 472.0
+offset_top = 280.0
+offset_right = 472.0
+offset_bottom = 280.0
+
+[node name="SimpleBow" parent="." instance=ExtResource("30_b18kj")]
+offset_left = 464.0
+offset_top = 40.0
+offset_right = 464.0
+offset_bottom = 40.0
+
+[node name="Platedboot" parent="." instance=ExtResource("31_rgw8b")]
+offset_left = 816.0
+offset_top = 224.0
+offset_right = 816.0
+offset_bottom = 224.0
+
+[node name="Bardshat" parent="." instance=ExtResource("32_orwyc")]
+offset_left = 864.0
+offset_top = 288.0
+offset_right = 864.0
+offset_bottom = 288.0
+
+[node name="Heroarmor" parent="." instance=ExtResource("33_ogamy")]
+offset_left = 776.0
+offset_top = 536.0
+offset_right = 776.0
+offset_bottom = 536.0
+
+[node name="druidtunic" parent="." instance=ExtResource("34_ucb0b")]
+offset_left = 928.0
+offset_top = 424.0
+offset_right = 928.0
+offset_bottom = 424.0
+
+[node name="Clocksword" parent="." instance=ExtResource("35_618sg")]
+offset_left = 200.0
+offset_top = 416.0
+offset_right = 200.0
+offset_bottom = 416.0
+
+[node name="Greatsword" parent="." instance=ExtResource("36_yp3sp")]
+offset_left = 200.0
+offset_top = 216.0
+offset_right = 200.0
+offset_bottom = 216.0
+
+[node name="Longsword" parent="." instance=ExtResource("37_1ryq3")]
+offset_left = 200.0
+offset_top = 104.0
+offset_right = 200.0
+offset_bottom = 104.0
+
+[node name="Bloodseeker" parent="." instance=ExtResource("38_g2ioi")]
+offset_left = 200.0
+offset_top = 344.0
+offset_right = 200.0
+offset_bottom = 344.0
+
+[node name="RustyCleaver" parent="." instance=ExtResource("39_7s6n7")]
+offset_left = 144.0
+offset_top = 224.0
+offset_right = 144.0
+offset_bottom = 224.0
+
+[node name="RustyAxe" parent="." instance=ExtResource("20_xel25")]
+offset_left = 136.0
+offset_top = 40.0
+offset_right = 136.0
+offset_bottom = 40.0
+
+[node name="JunkCollector" parent="." instance=ExtResource("40_00qmg")]
+offset_left = 136.0
+offset_top = 344.0
+offset_right = 136.0
+offset_bottom = 344.0
+
+[node name="Famine" parent="." instance=ExtResource("41_vqmr8")]
+offset_left = 200.0
+offset_top = 536.0
+offset_right = 200.0
+offset_bottom = 536.0
+
+[node name="Banditsword" parent="." instance=ExtResource("42_e28yv")]
+offset_left = 200.0
+offset_top = 160.0
+offset_right = 200.0
+offset_bottom = 160.0
+
+[node name="PrimalClub" parent="." instance=ExtResource("43_6w8x2")]
+offset_left = 128.0
+offset_top = 104.0
+offset_right = 128.0
+offset_bottom = 104.0
+
+[node name="Mageslayer" parent="." instance=ExtResource("44_bjj8t")]
+offset_left = 24.0
+offset_top = 296.0
+offset_right = 24.0
+offset_bottom = 296.0
+
+[node name="Smithshammer" parent="." instance=ExtResource("45_u8srh")]
+offset_left = 24.0
+offset_top = 416.0
+offset_right = 24.0
+offset_bottom = 416.0
+
+[node name="ElvenBow" parent="." instance=ExtResource("46_e21io")]
+offset_left = 464.0
+offset_top = 408.0
+offset_right = 464.0
+offset_bottom = 408.0
+
+[node name="PoisonedDagger" parent="." instance=ExtResource("47_pa6gw")]
+offset_left = 336.0
+offset_top = 160.0
+offset_right = 336.0
+offset_bottom = 160.0
+
+[node name="VenomFlask" parent="." instance=ExtResource("48_px8ic")]
+offset_left = 337.0
+offset_top = 232.0
+offset_right = 337.0
+offset_bottom = 232.0
+
+[node name="Bane Chakram" parent="." instance=ExtResource("49_mg1da")]
+offset_left = 336.0
+offset_top = 288.0
+offset_right = 336.0
+offset_bottom = 288.0
+
+[node name="PoisonedKnife" parent="." instance=ExtResource("49_hdoyp")]
+offset_left = 336.0
+offset_top = 40.0
+offset_right = 336.0
+offset_bottom = 40.0
+
+[node name="PlagueSickle" parent="." instance=ExtResource("50_yrxvh")]
+offset_left = 336.0
+offset_top = 416.0
+offset_right = 336.0
+offset_bottom = 416.0
+
+[node name="Kunai" parent="." instance=ExtResource("28_q7mbs")]
+offset_left = 280.0
+offset_top = 40.0
+offset_right = 280.0
+offset_bottom = 40.0
+
+[node name="HeavyCrossbow" parent="." instance=ExtResource("52_13jrk")]
+offset_left = 472.0
+offset_top = 152.0
+offset_right = 472.0
+offset_bottom = 152.0
+
+[node name="ShinobiStar" parent="." instance=ExtResource("53_pa38u")]
+offset_left = 272.0
+offset_top = 168.0
+offset_right = 272.0
+offset_bottom = 168.0
+
+[node name="ShinobiShuriken" parent="." instance=ExtResource("54_nxse0")]
+offset_left = 272.0
+offset_top = 288.0
+offset_right = 272.0
+offset_bottom = 288.0
+
+[node name="Shinobibelt" parent="." instance=ExtResource("55_jv1nt")]
+offset_left = 272.0
+offset_top = 344.0
+offset_right = 272.0
+offset_bottom = 344.0
+
+[node name="Plague" parent="." instance=ExtResource("56_7drj2")]
+offset_left = 336.0
+offset_top = 536.0
+offset_right = 336.0
+offset_bottom = 536.0
+
+[node name="NatureStaff" parent="." instance=ExtResource("56_g2xvf")]
+offset_left = 536.0
+offset_top = 288.0
+offset_right = 536.0
+offset_bottom = 288.0
+
+[node name="EnergyStaff" parent="." instance=ExtResource("57_eh2p0")]
+offset_left = 584.0
+offset_top = 160.0
+offset_right = 584.0
+offset_bottom = 160.0
+
+[node name="ArcaneStaff" parent="." instance=ExtResource("58_xsnn2")]
+offset_left = 584.0
+offset_top = 544.0
+offset_right = 584.0
+offset_bottom = 544.0
+
+[node name="manashard2" parent="." instance=ExtResource("59_c88qa")]
+offset_left = 584.0
+offset_top = 288.0
+offset_right = 584.0
+offset_bottom = 288.0
+
+[node name="adeptwand2" parent="." instance=ExtResource("60_wgwic")]
+offset_left = 632.0
+offset_top = 32.0
+offset_right = 632.0
+offset_bottom = 32.0
+
+[node name="manashard3" parent="." instance=ExtResource("61_bfw6d")]
+offset_left = 584.0
+offset_top = 96.0
+offset_right = 584.0
+offset_bottom = 96.0
+
+[node name="arcanetome" parent="." instance=ExtResource("62_4o18c")]
+offset_left = 584.0
+offset_top = 416.0
+offset_right = 584.0
+offset_bottom = 416.0
+
+[node name="SorcererWand" parent="." instance=ExtResource("63_wck8c")]
+offset_left = 584.0
+offset_top = 216.0
+offset_right = 584.0
+offset_bottom = 216.0
+
+[node name="ApprenticeStaff" parent="." instance=ExtResource("64_362d0")]
+offset_left = 640.0
+offset_top = 96.0
+offset_right = 640.0
+offset_bottom = 96.0
+
+[node name="Bloodseeker2" parent="." instance=ExtResource("65_d0y46")]
+offset_left = 1224.0
+offset_top = 72.0
+offset_right = 1224.0
+offset_bottom = 72.0
+
+[node name="Alaricsword" parent="." instance=ExtResource("66_5jvux")]
+offset_left = 1280.0
+offset_top = 136.0
+offset_right = 1280.0
+offset_bottom = 136.0
+
+[node name="PlateArmor2" parent="." instance=ExtResource("67_0hrnn")]
+offset_left = 1216.0
+offset_top = 168.0
+offset_right = 1216.0
+offset_bottom = 168.0
+
+[node name="BaldwinHelmet" parent="." instance=ExtResource("68_og41o")]
+offset_left = 1280.0
+offset_top = 216.0
+offset_right = 1280.0
+offset_bottom = 216.0
+
+[node name="FieryOrb" parent="." instance=ExtResource("69_kyasi")]
+offset_left = 640.0
+offset_top = 344.0
+offset_right = 640.0
+offset_bottom = 344.0
+
+[node name="ScorchingScroll" parent="." instance=ExtResource("70_k5rmi")]
+offset_left = 640.0
+offset_top = 424.0
+offset_right = 640.0
+offset_bottom = 424.0
+
+[node name="BlazingStaff" parent="." instance=ExtResource("71_bog0c")]
+offset_left = 640.0
+offset_top = 280.0
+offset_right = 640.0
+offset_bottom = 280.0
+
+[node name="Wooden Shield2" parent="." instance=ExtResource("72_iciuj")]
+offset_left = 992.0
+offset_top = 296.0
+offset_right = 992.0
+offset_bottom = 296.0
+
+[node name="coinbag" parent="." instance=ExtResource("73_4yb7k")]
+offset_left = 984.0
+offset_top = 96.0
+offset_right = 984.0
+offset_bottom = 96.0
+
+[node name="bronzekey" parent="." instance=ExtResource("74_c0j0i")]
+offset_left = 1056.0
+offset_top = 32.0
+offset_right = 1056.0
+offset_bottom = 32.0
+
+[node name="goldenkey" parent="." instance=ExtResource("75_f2xyg")]
+offset_left = 1040.0
+offset_top = 288.0
+offset_right = 1040.0
+offset_bottom = 288.0
+
+[node name="coinbag2" parent="." instance=ExtResource("76_vscny")]
+offset_left = 992.0
+offset_top = 176.0
+offset_right = 992.0
+offset_bottom = 176.0
+
+[node name="coinsack" parent="." instance=ExtResource("77_wlwfk")]
+offset_left = 1120.0
+offset_top = 40.0
+offset_right = 1120.0
+offset_bottom = 40.0
+
+[node name="redcherry" parent="." instance=ExtResource("78_gg783")]
+offset_left = 1128.0
+offset_top = 96.0
+offset_right = 1128.0
+offset_bottom = 96.0
+
+[node name="redcherry2" parent="." instance=ExtResource("79_cb72y")]
+offset_left = 1128.0
+offset_top = 344.0
+offset_right = 1128.0
+offset_bottom = 344.0
+
+[node name="redcherry3" parent="." instance=ExtResource("80_c6pky")]
+offset_left = 1128.0
+offset_top = 280.0
+offset_right = 1128.0
+offset_bottom = 280.0
+
+[node name="redcherry4" parent="." instance=ExtResource("81_u4pyx")]
+offset_left = 1128.0
+offset_top = 168.0
+offset_right = 1128.0
+offset_bottom = 168.0
+
+[node name="BattleAxe" parent="." instance=ExtResource("82_u0qvw")]
+offset_left = 72.0
+offset_top = 104.0
+offset_right = 72.0
+offset_bottom = 104.0
+
+[node name="BlacksmithHammer" parent="." instance=ExtResource("83_tavbj")]
+offset_left = 144.0
+offset_top = 168.0
+offset_right = 144.0
+offset_bottom = 168.0
+
+[node name="GreatBattleAxe" parent="." instance=ExtResource("85_06dvj")]
+offset_left = 80.0
+offset_top = 344.0
+offset_right = 80.0
+offset_bottom = 344.0
+
+[node name="SpellBlade" parent="." instance=ExtResource("89_6bn5y")]
+offset_left = 32.0
+offset_top = 168.0
+offset_right = 32.0
+offset_bottom = 168.0
+
+[node name="RustyGreatsword" parent="." instance=ExtResource("91_ri3xt")]
+offset_left = 200.0
+offset_top = 48.0
+offset_right = 200.0
+offset_bottom = 48.0
+
+[node name="Greatsword2" parent="." instance=ExtResource("89_dp33t")]
+offset_left = 200.0
+offset_top = 288.0
+offset_right = 200.0
+offset_bottom = 288.0
+
+[node name="RustyCleaver2" parent="." instance=ExtResource("90_82rea")]
+offset_left = 144.0
+offset_top = 288.0
+offset_right = 144.0
+offset_bottom = 288.0
+
+[node name="Steelaxe2" parent="." instance=ExtResource("91_bvfqi")]
+offset_left = 80.0
+offset_top = 536.0
+offset_right = 80.0
+offset_bottom = 536.0
+
+[node name="PoisonedKnife2" parent="." instance=ExtResource("92_sh76d")]
+offset_left = 400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 40.0
+
+[node name="LifeShard" parent="." instance=ExtResource("93_36wl4")]
+offset_left = 1056.0
+offset_top = 224.0
+offset_right = 1056.0
+offset_bottom = 224.0
+
+[node name="LifeShard2" parent="." instance=ExtResource("94_x8btq")]
+offset_left = 1056.0
+offset_top = 168.0
+offset_right = 1056.0
+offset_bottom = 168.0
+
+[node name="SimpleBow2" parent="." instance=ExtResource("95_838pv")]
+offset_left = 472.0
+offset_top = 192.0
+offset_right = 472.0
+offset_bottom = 192.0
+
+[node name="ThrowingKnife" parent="." instance=ExtResource("96_14o7m")]
+offset_left = 392.0
+offset_top = 152.0
+offset_right = 392.0
+offset_bottom = 152.0
+
+[node name="poisonedquiver" parent="." instance=ExtResource("97_l5sug")]
+offset_left = 480.0
+offset_top = 320.0
+offset_right = 480.0
+offset_bottom = 320.0
+
+[node name="ArcaneBow" parent="." instance=ExtResource("98_sclfq")]
+offset_left = 472.0
+offset_top = 360.0
+offset_right = 472.0
+offset_bottom = 360.0
+
+[node name="infinitequiver2" parent="." instance=ExtResource("99_jnehj")]
+offset_left = 464.0
+offset_top = 464.0
+offset_right = 464.0
+offset_bottom = 464.0
+
+[node name="VeinCutter" parent="." instance=ExtResource("100_8u27g")]
+offset_left = 400.0
+offset_top = 288.0
+offset_right = 400.0
+offset_bottom = 288.0
+
+[node name="VeinCutter2" parent="." instance=ExtResource("101_ineeo")]
+offset_left = 408.0
+offset_top = 536.0
+offset_right = 408.0
+offset_bottom = 536.0
+
+[node name="AdeptWand" parent="." instance=ExtResource("102_amk62")]
+offset_left = 536.0
+offset_top = 216.0
+offset_right = 536.0
+offset_bottom = 216.0
+
+[node name="ApprenticeStaff2" parent="." instance=ExtResource("103_2eenc")]
+offset_left = 688.0
+offset_top = 160.0
+offset_right = 688.0
+offset_bottom = 160.0
+
+[node name="DiseaseTome" parent="." instance=ExtResource("104_rqw23")]
+offset_left = 688.0
+offset_top = 216.0
+offset_right = 688.0
+offset_bottom = 216.0
+
+[node name="FeebleWand" parent="." instance=ExtResource("105_hyk14")]
+offset_left = 688.0
+offset_top = 288.0
+offset_right = 688.0
+offset_bottom = 288.0
+
+[node name="ManaStone" parent="." instance=ExtResource("106_6j5e4")]
+offset_left = 536.0
+offset_top = 40.0
+offset_right = 536.0
+offset_bottom = 40.0
+
+[node name="CursedWand" parent="." instance=ExtResource("107_3egwt")]
+offset_left = 688.0
+offset_top = 416.0
+offset_right = 688.0
+offset_bottom = 416.0
+
+[node name="BlazingStaff2" parent="." instance=ExtResource("108_htdsi")]
+offset_left = 640.0
+offset_top = 480.0
+offset_right = 640.0
+offset_bottom = 480.0
+
+[node name="BaneOfTheLiving" parent="." instance=ExtResource("109_rejpr")]
+offset_left = 688.0
+offset_top = 544.0
+offset_right = 688.0
+offset_bottom = 544.0
+
+[node name="BronzeHelmet" parent="." instance=ExtResource("110_5ng74")]
+offset_left = 928.0
+offset_top = 40.0
+offset_right = 928.0
+offset_bottom = 40.0
+
+[node name="Heroarmor2" parent="." instance=ExtResource("111_7k8xt")]
+offset_left = 864.0
+offset_top = 224.0
+offset_right = 864.0
+offset_bottom = 224.0
+
+[node name="SpikyShield" parent="." instance=ExtResource("112_hldir")]
+offset_left = 760.0
+offset_top = 216.0
+offset_right = 760.0
+offset_bottom = 216.0
+
+[node name="Bardshat2" parent="." instance=ExtResource("113_847un")]
+offset_left = 928.0
+offset_top = 168.0
+offset_right = 928.0
+offset_bottom = 168.0
+
+[node name="druidtunic2" parent="." instance=ExtResource("114_0mqwh")]
+offset_left = 832.0
+offset_top = 536.0
+offset_right = 832.0
+offset_bottom = 536.0
+
+[node name="coinbag3" parent="." instance=ExtResource("115_igrm1")]
+offset_left = 1056.0
+offset_top = 96.0
+offset_right = 1056.0
+offset_bottom = 96.0
+
+[node name="titansarmor" parent="." instance=ExtResource("116_0l4nu")]
+offset_left = 816.0
+offset_top = 424.0
+offset_right = 816.0
+offset_bottom = 424.0
+
+[node name="dynamite" parent="." instance=ExtResource("117_gagse")]
+offset_left = 1008.0
+offset_top = 227.0
+offset_right = 1008.0
+offset_bottom = 227.0
+
+[node name="Warmagehelm2" parent="." instance=ExtResource("118_ivdbt")]
+offset_left = 760.0
+offset_top = 344.0
+offset_right = 760.0
+offset_bottom = 344.0
+
+[node name="bomb" parent="." instance=ExtResource("119_6goqm")]
+offset_left = 992.0
+offset_top = 352.0
+offset_right = 992.0
+offset_bottom = 352.0
+
+[node name="heartcookie" parent="." instance=ExtResource("120_3eexh")]
+offset_left = 1128.0
+offset_top = 416.0
+offset_right = 1128.0
+offset_bottom = 416.0
+
+[node name="regenerationring" parent="." instance=ExtResource("121_swf01")]
+offset_left = 1088.0
+offset_top = 304.0
+offset_right = 1088.0
+offset_bottom = 304.0
+
+[node name="regenerationring2" parent="." instance=ExtResource("122_nh1dg")]
+offset_left = 1056.0
+offset_top = 416.0
+offset_right = 1056.0
+offset_bottom = 416.0
+
+[node name="Bombsword" parent="." instance=ExtResource("121_8nqxo")]
+offset_left = 27.0
+offset_top = 346.0
+offset_right = 27.0
+offset_bottom = 346.0
+
+[node name="FirecrackerPike" parent="." instance=ExtResource("122_be338")]
+offset_left = 138.0
+offset_top = 412.0
+offset_right = 138.0
+offset_bottom = 412.0
+
+[node name="Explosive_Crate" parent="." instance=ExtResource("123_oisag")]
+offset_left = 1116.0
+offset_top = 220.0
+offset_right = 1116.0
+offset_bottom = 220.0
+
+[node name="ShadowChakram" parent="." instance=ExtResource("124_ervh7")]
+offset_left = 335.0
+offset_top = 344.0
+offset_right = 335.0
+offset_bottom = 344.0
+
+[node name="Rainbowsword" parent="." instance=ExtResource("125_igu4e")]
+offset_left = 1005.0
+offset_top = 539.0
+offset_right = 1005.0
+offset_bottom = 539.0
+
+[node name="bronzekey2" parent="." instance=ExtResource("126_1kin8")]
+offset_left = 1063.0
+offset_top = 542.0
+offset_right = 1063.0
+offset_bottom = 542.0

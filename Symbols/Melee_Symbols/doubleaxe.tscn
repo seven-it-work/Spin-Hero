@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckilub4c8w7q0"]
+
+[ext_resource type="Texture2D" uid="uid://xjs6twrsyqj1" path="res://Textures/symbols_textures/tile045.png" id="1_1qn4v"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"DOUBLE_AXE_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 10
+var desc = tr(\"DOUBLE_AXE_DESC\")
+var calc_priority = 16
+var effect_priority = 6
+var weapon_type = \"Melee\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+func effect():
+	effect_anim()
+	check_adjacent(\"axe\")
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+
+func calculate():
+	if value + modifier > 0:
+		calc_anim()
+		return value + modifier
+	if value + modifier <= 0:
+		return 0
+
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func check_adjacent(group:String):
+	var selected_group = get_tree().get_nodes_in_group(group)
+	for symbol in selected_group:
+		if global_position.distance_to(symbol.global_position) < 140 and global_position.distance_to(symbol.global_position) > 130 and global_position != symbol.global_position:
+			if symbol.get_parent() in Globals.game.columns:
+				var damage = Globals.damage_text.duplicate()
+				symbol.add_child(damage)
+				damage.text = str(symbol.calculate())
+				damage.global_position = symbol.global_position - Vector2(67,18)
+"
+
+[node name="DoubleAxe" type="Control" groups=["axe", "melee", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_1qn4v")

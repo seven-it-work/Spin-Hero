@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://dusxypvl3l2xm"]
+
+[ext_resource type="Texture2D" uid="uid://dgousd5njub5s" path="res://Textures/symbols_textures/dynamite.png" id="1_ajiye"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"DYNAMITE_NAME\")
+var rarity = tr(\"UNCOMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"DYNAMITE_DESC\")
+var effect_priority = 2
+var weapon_type = \"Misc\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+func effect():
+	Globals.game.bomb_explode_play()
+	Globals.game.enemy.set(\"current_health\", Globals.game.enemy.get(\"current_health\") - 100)
+	Globals.game.destroy_symbol(self)
+	Globals.game.set(\"explosives_exploded\", Globals.game.get(\"explosives_exploded\") + 1)
+	Globals.game.set(\"stat_explosive_damage_dealt\" , Globals.game.get(\"stat_explosive_damage_dealt\") + 100)
+	
+"
+
+[node name="dynamite" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_ajiye")

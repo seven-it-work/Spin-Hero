@@ -1,0 +1,175 @@
+[gd_scene load_steps=18 format=3 uid="uid://cxvee2uo26pnv"]
+
+[ext_resource type="Texture2D" uid="uid://b7gxdgr86g5mw" path="res://Textures/enemies_textures/Stage 1/Porcupine Sprite Sheet.png" id="1_wvcbb"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_yjjqi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ug87w"]
+atlas = ExtResource("1_wvcbb")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10jix"]
+atlas = ExtResource("1_wvcbb")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5awt"]
+atlas = ExtResource("1_wvcbb")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idx8q"]
+atlas = ExtResource("1_wvcbb")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfylq"]
+atlas = ExtResource("1_wvcbb")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwqlc"]
+atlas = ExtResource("1_wvcbb")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhnjy"]
+atlas = ExtResource("1_wvcbb")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5bxt"]
+atlas = ExtResource("1_wvcbb")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8uc7"]
+atlas = ExtResource("1_wvcbb")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_it75b"]
+atlas = ExtResource("1_wvcbb")
+region = Rect2(128, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_migg2"]
+atlas = ExtResource("1_wvcbb")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8s7c"]
+atlas = ExtResource("1_wvcbb")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kchq"]
+atlas = ExtResource("1_wvcbb")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ug87w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10jix")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5awt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idx8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfylq")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwqlc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhnjy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k5bxt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8uc7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_it75b")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_migg2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8s7c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kchq")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"PORCUPINE_NAME\")
+var max_health:int = 24
+var current_health:int
+var intent_pos_y = 200
+
+var attacking = true
+var base_damage:int = 5
+var damage:int
+
+var blocking = false
+var base_armor_gain = 0
+var armor = 0
+
+var buffing = true
+var buff_type = tr(\"THORNS_NAME\")
+var buff_amount = 3
+var buff = 1
+
+var debuffing = false
+var debuff_type = \"\"
+var debuff_amount = 0
+var debuff = 1
+
+var attack_pattern = 0
+
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func calc_intent():
+	if attack_pattern % 2 == 0:
+		attacking = true
+		buffing = false
+	if attack_pattern % 2 == 1:
+		attacking = false
+		buffing = true
+	
+	attack_pattern += 1
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="Porcupine" type="AnimatedSprite2D"]
+position = Vector2(0, -32)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Die"
+autoplay = "Idle"
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_yjjqi")
+volume_db = -25.073
+pitch_scale = 0.95

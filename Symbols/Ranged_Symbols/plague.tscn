@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://dtohos6iirac4"]
+
+[ext_resource type="Texture2D" uid="uid://vim1fj7q81ux" path="res://Textures/symbols_textures/plague.png" id="1_vdamu"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"PLAGUE_NAME\")
+var rarity = tr(\"LEGENDARY_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"PLAGUE_DESC\")
+var calc_priority = 28
+var weapon_type = \"Ranged\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+func calculate():
+	calc_anim()
+	var enemystatuses = Globals.game.get_node(\"Enemy/StatusEffectsEnemy\")
+	for status in enemystatuses.get_children():
+		if status.get(\"status_name\") == tr(\"POISON_NAME\"):
+			value = status.get(\"status_count\")
+	
+	return value + modifier
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="Plague" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.25, 2.5)
+texture = ExtResource("1_vdamu")

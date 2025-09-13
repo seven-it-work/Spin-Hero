@@ -1,0 +1,66 @@
+[gd_scene load_steps=3 format=3 uid="uid://cpa1kdhu5sl18"]
+
+[ext_resource type="Texture2D" uid="uid://bssc2ar2gyv7" path="res://Textures/symbols_textures/tile165.png" id="1_v2sp6"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"PLATE_ARMOR_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 10
+var desc = tr(\"PLATE_ARMOR_DESC\")
+var calc_priority = 45
+var effect_priority = 3
+var weapon_type = \"Armor\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+func effect():
+	effect_anim()
+	check_adjacent(\"melee\")
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func check_adjacent(group:String):
+	var selected_group = get_tree().get_nodes_in_group(group)
+	for symbol in selected_group:
+		if global_position.distance_to(symbol.global_position) < 140 and global_position != symbol.global_position:
+			if symbol.get_parent() in Globals.game.columns:
+				symbol.set(\"modifier\", symbol.get(\"modifier\")+2)
+				var tween = create_tween()
+				tween.tween_property(symbol, \"scale\", symbol.scale*1.1, 0.1)
+				tween.chain().tween_property(symbol, \"scale\", Vector2(1, 1), 0.2)
+				var modifiertext = Globals.modifier_text.duplicate()
+				var modifier_found = false
+				for child in symbol.get_children():
+					if child.name ==\"modifier_text\":
+						modifier_found = true
+						child.text = \"+\"+str(symbol.get(\"modifier\"))
+				if modifier_found == false:
+					symbol.add_child(modifiertext)
+					modifiertext.global_position = symbol.global_position + Vector2(5,-45)
+					modifiertext.text = \"+\"+str(symbol.get(\"modifier\"))
+
+func calculate():
+	calc_anim()
+	return value + modifier
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func destroy_by_symbol():
+	Globals.game.destroy_symbol(self)
+"
+
+[node name="PlateArmor" type="Control" groups=["armor", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1, -1)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_v2sp6")

@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2uvy5nhbq83q"]
+
+[ext_resource type="Texture2D" uid="uid://cws2xhct0cjmr" path="res://Textures/symbols_textures/tile147.png" id="1_6u4g5"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"TOP_HAT_NAME\")
+var rarity = tr(\"LEGENDARY_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"TOP_HAT_DESC\")
+var effect_priority = 2
+var weapon_type = \"Misc\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+	
+"
+
+[node name="tophat" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_6u4g5")

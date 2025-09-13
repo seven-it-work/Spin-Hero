@@ -1,0 +1,3579 @@
+[gd_scene load_steps=135 format=3 uid="uid://l5mnphcngymm"]
+
+[ext_resource type="Theme" uid="uid://d1jnbmu4wrbr8" path="res://Main_theme.tres" id="1_542sr"]
+[ext_resource type="AudioStream" uid="uid://d4h4oe6jvpfxu" path="res://Sounds/Effects/button_click.mp3" id="1_t6kr6"]
+[ext_resource type="AudioStream" uid="uid://fuqd327p5ywc" path="res://Sounds/Music/mainmenu.wav" id="2_t2dnd"]
+[ext_resource type="AudioStream" uid="uid://dojillovaoock" path="res://Sounds/Effects/tom roll.wav" id="3_nunsr"]
+[ext_resource type="Shader" uid="uid://b53wch0xv7toh" path="res://Misc/no_jitter.gdshader" id="6_y681y"]
+[ext_resource type="PackedScene" uid="uid://5eyawr7rba7p" path="res://Misc/options_menu.tscn" id="8_eoubq"]
+[ext_resource type="StyleBox" uid="uid://bac2ww6064ef" path="res://Styles/optionboxnormal.tres" id="9_6fn2f"]
+[ext_resource type="Shader" uid="uid://v50vbhs2uig5" path="res://Misc/vignette.gdshader" id="9_80e67"]
+[ext_resource type="StyleBox" uid="uid://dim3a5rx7ws42" path="res://Misc/knight_normal.tres" id="10_teb2b"]
+[ext_resource type="Texture2D" uid="uid://cs0ooqaodl0rx" path="res://Misc/ParallaxBG/Fiverr_Paralaxx/1.png" id="10_txiuw"]
+[ext_resource type="StyleBox" uid="uid://x2hgh3fkoaqq" path="res://Misc/knight_pressed.tres" id="11_1dn6v"]
+[ext_resource type="Texture2D" uid="uid://c1c5l5f062cs8" path="res://Misc/SpinHeroLogo.png" id="11_2d2sq"]
+[ext_resource type="Texture2D" uid="uid://daiq3f6p6g4mw" path="res://Misc/ParallaxBG/Fiverr_Paralaxx/2.png" id="11_c75r0"]
+[ext_resource type="Texture2D" uid="uid://cw20ngs67fri2" path="res://Misc/SpinHeroLogoShadow.png" id="11_pvxt3"]
+[ext_resource type="Texture2D" uid="uid://dg5r77lcr3mdq" path="res://Misc/ParallaxBG/Fiverr_Paralaxx/3.png" id="12_qejty"]
+[ext_resource type="Texture2D" uid="uid://dv2mp0sxm3w4g" path="res://Textures/misc_textures/knight_icon.png" id="12_xgn12"]
+[ext_resource type="Texture2D" uid="uid://bgaeisqei8r6y" path="res://Misc/ParallaxBG/Fiverr_Paralaxx/4.png" id="13_8dldw"]
+[ext_resource type="StyleBox" uid="uid://cemra6csk0ymk" path="res://Misc/knight_disabled.tres" id="13_a38ww"]
+[ext_resource type="Texture2D" uid="uid://8ec58xuq80k3" path="res://Misc/ParallaxBG/Fiverr_Paralaxx/5.png" id="14_4j871"]
+[ext_resource type="Texture2D" uid="uid://d32ybcwiskmoc" path="res://Textures/misc_textures/gambler_icon.png" id="14_p6pr2"]
+[ext_resource type="Texture2D" uid="uid://beetphrdkjd3o" path="res://Textures/misc_textures/barb_icon.png" id="15_5fjnj"]
+[ext_resource type="Texture2D" uid="uid://c241477xg0auu" path="res://Misc/ParallaxBG/Fiverr_Paralaxx/6.png" id="15_hqtd2"]
+[ext_resource type="Texture2D" uid="uid://byy2y6yrcdm53" path="res://Misc/ParallaxBG/Fiverr_Paralaxx/7.png" id="16_1ysgf"]
+[ext_resource type="Texture2D" uid="uid://mg3kkgu0gtk" path="res://Textures/misc_textures/bountyhunter_icon.png" id="16_33g4x"]
+[ext_resource type="Texture2D" uid="uid://djsmev6fj3llm" path="res://Misc/steam-logo-black-transparent.png" id="16_x0xd0"]
+[ext_resource type="Texture2D" uid="uid://dn4xl183w32fv" path="res://Misc/ParallaxBG/Fiverr_Paralaxx/8.png" id="17_04li4"]
+[ext_resource type="Texture2D" uid="uid://b1x1sjlw27ds2" path="res://Textures/misc_textures/heart_icon.png" id="17_a667s"]
+[ext_resource type="PackedScene" uid="uid://dgipdoau8m3jo" path="res://Misc/credits.tscn" id="17_wo5m5"]
+[ext_resource type="Texture2D" uid="uid://dolmrrigasbnj" path="res://Textures/misc_textures/mana_icon.png" id="18_p2hcs"]
+[ext_resource type="Texture2D" uid="uid://iefy5kb3j241" path="res://Misc/ParallaxBG/Fiverr_Paralaxx/9.png" id="18_uvsav"]
+[ext_resource type="Texture2D" uid="uid://bvblot84g2l2u" path="res://Textures/character_passives/lock.png" id="19_4x8fj"]
+[ext_resource type="PackedScene" uid="uid://beew5nndv0qu8" path="res://Symbols/Unique_symbols/alaricssword.tscn" id="19_akb8p"]
+[ext_resource type="Texture2D" uid="uid://c0upyg26ywjh6" path="res://Misc/ParallaxBG/Fiverr_Paralaxx/10.png" id="19_piteo"]
+[ext_resource type="Texture2D" uid="uid://bh4y7u6htguq3" path="res://Textures/misc_textures/xpbarempty.png" id="19_ynlwf"]
+[ext_resource type="PackedScene" uid="uid://rxo34ho4u2sa" path="res://Symbols/Armor_Symbols/smallbuckler.tscn" id="20_mttq5"]
+[ext_resource type="Texture2D" uid="uid://fcwcawjqd05o" path="res://Misc/ParallaxBG/Fiverr_Paralaxx/11 (optional).png" id="20_ydcey"]
+[ext_resource type="Texture2D" uid="uid://djwcqurptusv2" path="res://Textures/misc_textures/xpbar.png" id="20_yyyu6"]
+[ext_resource type="PackedScene" uid="uid://xnu255re1fxb" path="res://Symbols/Misc_Symbols/whitebread.tscn" id="21_r0623"]
+[ext_resource type="PackedScene" uid="uid://be1ncarjammry" path="res://Symbols/Magic_Symbols/manaring.tscn" id="22_da6hm"]
+[ext_resource type="PackedScene" uid="uid://cmqpagx8eibwb" path="res://Symbols/Magic_Symbols/apprenticestaff.tscn" id="23_hgy0h"]
+[ext_resource type="Texture2D" uid="uid://dy4qaducgrk2c" path="res://Textures/character_passives/alaricarmor.png" id="23_mak45"]
+[ext_resource type="Texture2D" uid="uid://ddie1lhqpbww3" path="res://Textures/character_passives/alaricheal.png" id="24_yq5do"]
+[ext_resource type="StyleBox" uid="uid://bxg4bphbikrl5" path="res://Styles/optionboxhover.tres" id="26_dllm4"]
+[ext_resource type="Texture2D" uid="uid://bplxc87fe3xpj" path="res://Textures/symbols_textures/tile000.png" id="27_a4vct"]
+[ext_resource type="Texture2D" uid="uid://dcsa6eiee42yl" path="res://Textures/misc_textures/damageicon.png" id="28_nic60"]
+[ext_resource type="Texture2D" uid="uid://ckvtpp1b08gox" path="res://Textures/misc_textures/xpcircle.png" id="28_va2bt"]
+[ext_resource type="Texture2D" uid="uid://v048y8seqar6" path="res://Textures/symbols_textures/tile297.png" id="32_xyk1b"]
+[ext_resource type="PackedScene" uid="uid://i1xsrc6ca5ro" path="res://Misc/debug.tscn" id="34_oqr58"]
+[ext_resource type="Texture2D" uid="uid://16wxhq374ao0" path="res://Misc/DiscordLogo.png" id="35_746u7"]
+[ext_resource type="Script" uid="uid://b17mphn4bjhyj" path="res://addons/label_font_auto_sizer/label_auto_sizer.gd" id="36_6j1eh"]
+[ext_resource type="Texture2D" uid="uid://d01wbg3jfp7lh" path="res://Textures/character_passives/alaricpact.png" id="36_uo5l6"]
+[ext_resource type="Texture2D" uid="uid://c8rrhyy6lwcg0" path="res://Textures/misc_textures/gamblerscurse3.png" id="37_fnqoe"]
+[ext_resource type="Texture2D" uid="uid://cviusxvatnib2" path="res://Textures/misc_textures/gamblerscurse2.png" id="38_dn0q6"]
+[ext_resource type="Texture2D" uid="uid://ch2vk55p0skbh" path="res://Textures/misc_textures/gamblerscurse1.png" id="39_eq7on"]
+[ext_resource type="Texture2D" uid="uid://bsp0ju1hd3iq1" path="res://Textures/misc_textures/gamblerscurse4.png" id="40_r7kg7"]
+[ext_resource type="Texture2D" uid="uid://c7fa816megop0" path="res://Textures/misc_textures/gamblerscurse5.png" id="41_sim3x"]
+[ext_resource type="Texture2D" uid="uid://bm74buhc8hf30" path="res://Textures/misc_textures/gamblerscurseclear.png" id="42_jcpk2"]
+[ext_resource type="PackedScene" uid="uid://bgmnnamit3v2p" path="res://Misc/adventure_guide.tscn" id="53_nwtes"]
+
+[sub_resource type="GDScript" id="GDScript_faevd"]
+script/source = "extends Control
+var hovered_item
+@onready var tooltip = $Tooltip
+@onready var status_tooltip = $StatusTooltip
+
+var hovered_passive
+var hovered_curse
+
+
+
+func _process(_delta):
+	show_tooltip_inv()
+	set_level_bar()
+	unlockables()
+	demo_version()
+	paralax_adjust()
+	
+	if Globals.demo == false:
+		$CharacterSelect/Portraits/unlockelaine/unlockcondition.text = tr(\"ELAINE_UNLOCK\")
+		$CharacterSelect/Portraits/unlockbaldwin/unlockcondition.text = tr(\"BALDWIN_UNLOCK\")
+		$CharacterSelect/Portraits/unlockjango/unlockcondition.text = tr(\"JANGO_UNLOCK\")
+	if $MainTheme.playing == false:
+		$MainTheme.play()
+	if Globals.selected_character == \"none\":
+		$CharacterSelect/Confirm.disabled = true
+	elif Globals.selected_character != \"none\":
+		$CharacterSelect/Confirm.disabled = false
+	for button in get_tree().get_nodes_in_group(\"main_menu_button\"):
+		if not $AnimationPlayer.is_playing():
+			if button.is_hovered() and button.scale <= Vector2(1.15, 1.15):
+				var tween = create_tween()
+				tween.tween_property(button, \"scale\", button.scale*1.15, 0.15)
+			elif not button.is_hovered():
+				var tween = create_tween()
+				tween.tween_property(button, \"scale\", Vector2(1,1), 0.1)
+				
+	for character in get_tree().get_nodes_in_group(\"character_portraits\"):
+		if character.is_hovered() and character.scale <= Vector2(1.15, 1.15):
+			character.z_index = 1
+			var tween = create_tween()
+			tween.tween_property(character, \"scale\", character.scale*1.15, 0.15)
+		elif not character.is_hovered():
+			character.z_index = 0
+			var tween = create_tween()
+			tween.tween_property(character, \"scale\", Vector2(1,1), 0.1)
+			
+	for passive in get_tree().get_nodes_in_group(\"passives\"):
+		if get_global_mouse_position().distance_to(passive.global_position) <= 35 and $CharacterSelect.visible == true:
+			if passive.scale <= Vector2(4.4, 4.4):
+				hovered_passive = passive
+				if hovered_passive.get(\"name\") == \"2\" and $CharacterSelect/CharacterPassives/unlock2.visible == true or hovered_passive.get(\"name\") == \"3\" and $CharacterSelect/CharacterPassives/unlock3.visible == true:
+					pass
+				else:
+					var tween = create_tween()
+					tween.tween_property(passive, \"scale\", passive.scale*1.1, 0.15)
+		
+				if hovered_passive.get(\"name\") == \"2\" and $CharacterSelect/CharacterPassives/unlock2.visible == true or hovered_passive.get(\"name\") == \"3\" and $CharacterSelect/CharacterPassives/unlock3.visible == true:
+					status_tooltip.visible = false
+				else: status_tooltip.visible = true
+				status_tooltip.global_position = hovered_passive.global_position + Vector2(35, -70)
+				status_tooltip.get_node(\"Sprite2D\").texture = hovered_passive.texture
+				
+				status_tooltip.get_node(\"Name\").text = hovered_passive.get_node(\"perkname\").text
+				
+				if Globals.selected_character == \"alaric\":
+					if hovered_passive.get(\"name\") == \"1\":
+						status_tooltip.get_node(\"Desc\").text = tr(\"ALARIC_SECONDARY_PASSIVE1_TEXT\")
+					if hovered_passive.get(\"name\") == \"2\":
+						status_tooltip.get_node(\"Desc\").text = tr(\"ALARIC_SECONDARY_PASSIVE2_TEXT\")
+					if hovered_passive.get(\"name\") == \"3\":
+						status_tooltip.get_node(\"Desc\").text = tr(\"ALARIC_SECONDARY_PASSIVE3_TEXT\")
+				if Globals.selected_character == \"elaine\":
+					if hovered_passive.get(\"name\") == \"1\":
+						status_tooltip.get_node(\"Desc\").text = tr(\"ELAINE_SECONDARY_PASSIVE1_TEXT\")
+					if hovered_passive.get(\"name\") == \"2\":
+						status_tooltip.get_node(\"Desc\").text = tr(\"ELAINE_SECONDARY_PASSIVE2_TEXT\")
+					if hovered_passive.get(\"name\") == \"3\":
+						status_tooltip.get_node(\"Desc\").text = tr(\"ELAINE_SECONDARY_PASSIVE3_TEXT\")
+				if Globals.selected_character == \"baldwin\":
+					if hovered_passive.get(\"name\") == \"1\":
+						status_tooltip.get_node(\"Desc\").text = tr(\"BALDWIN_SECONDARY_PASSIVE1_TEXT\")
+					if hovered_passive.get(\"name\") == \"2\":
+						status_tooltip.get_node(\"Desc\").text = tr(\"BALDWIN_SECONDARY_PASSIVE2_TEXT\")
+					if hovered_passive.get(\"name\") == \"3\":
+						status_tooltip.get_node(\"Desc\").text = tr(\"BALDWIN_SECONDARY_PASSIVE3_TEXT\")
+				if Globals.selected_character == \"jango\":
+					if hovered_passive.get(\"name\") == \"1\":
+						status_tooltip.get_node(\"Desc\").text = tr(\"JANGO_SECONDARY_PASSIVE1_TEXT\")
+					if hovered_passive.get(\"name\") == \"2\":
+						status_tooltip.get_node(\"Desc\").text = tr(\"JANGO_SECONDARY_PASSIVE2_TEXT\")
+					if hovered_passive.get(\"name\") == \"3\":
+						status_tooltip.get_node(\"Desc\").text = tr(\"JANGO_SECONDARY_PASSIVE3_TEXT\") 
+				
+				
+		
+		elif get_global_mouse_position().distance_to(passive.global_position) > 35:
+			var tween = create_tween()
+			tween.tween_property(passive, \"scale\", Vector2(4,4), 0.1)
+			
+	if hovered_passive and get_global_mouse_position().distance_to(hovered_passive.global_position) > 35:
+			status_tooltip.visible = false
+			
+	for curseicon in get_tree().get_nodes_in_group(\"gamblercurse\"):
+		if get_global_mouse_position().distance_to(curseicon.global_position) <= 25 and $CharacterSelect.visible == true:
+			if curseicon.scale <= Vector2(1.15, 1.15):
+				hovered_curse = curseicon
+				var tween = create_tween()
+				tween.tween_property(curseicon, \"scale\", curseicon.scale*1.1, 0.15)
+
+				if hovered_curse.name == \"1\":
+					if hovered_curse.get_child(0).visible == false:
+						$GamblerTooltip1.visible = true
+						$GamblerTooltip1.global_position = hovered_curse.global_position + Vector2(-150, -190)
+						$GamblerTooltip1.get_node(\"Sprite2D\").texture = hovered_curse.texture
+						$GamblerTooltip1.get_node(\"Name\").text = tr(\"GAMBLER_CURSE_TEXT\") + \" \" + hovered_curse.name
+						$GamblerTooltip1.get_node(\"Desc\").text = \"- \" + tr(\"GAMBLER_CURSE_AFFIX1\")
+					elif hovered_curse.get_child(0).visible == true:
+						$GamblerTooltip0.visible = true
+						$GamblerTooltip0.global_position = hovered_curse.global_position + Vector2(-150, -190)
+						$GamblerTooltip0.get_node(\"Sprite2D\").texture = hovered_curse.texture
+						$GamblerTooltip0.get_node(\"Name\").text = tr(\"GAMBLER_CURSE_TEXT\") + \" \" + hovered_curse.name
+						$GamblerTooltip0.get_node(\"Desc\").text = tr(\"GAMBLER_CURSE_UNLOCK1\")
+						if Globals.demo == true: $GamblerTooltip0.get_node(\"Desc\").text = tr(\"FULL_VERSION_TEXT\")
+				if hovered_curse.name == \"2\":
+					if hovered_curse.get_child(0).visible == false:
+						$GamblerTooltip2.visible = true
+						$GamblerTooltip2.global_position = hovered_curse.global_position + Vector2(-150, -246)
+						$GamblerTooltip2.get_node(\"Sprite2D\").texture = hovered_curse.texture
+						$GamblerTooltip2.get_node(\"Name\").text = tr(\"GAMBLER_CURSE_TEXT\") + \" \" + hovered_curse.name
+						$GamblerTooltip2.get_node(\"Desc\").text = \"- \" + tr(\"GAMBLER_CURSE_AFFIX1\")+\"\\n\" + \"- \" + tr(\"GAMBLER_CURSE_AFFIX2\")+\"\\n\"
+					elif hovered_curse.get_child(0).visible == true:
+						$GamblerTooltip0.visible = true
+						$GamblerTooltip0.global_position = hovered_curse.global_position + Vector2(-150, -190)
+						$GamblerTooltip0.get_node(\"Sprite2D\").texture = hovered_curse.texture
+						$GamblerTooltip0.get_node(\"Name\").text = tr(\"GAMBLER_CURSE_TEXT\") + \" \" + hovered_curse.name
+						$GamblerTooltip0.get_node(\"Desc\").text = tr(\"GAMBLER_CURSE_UNLOCK2\")
+						if Globals.demo == true: $GamblerTooltip0.get_node(\"Desc\").text = tr(\"FULL_VERSION_TEXT\")
+						
+				if hovered_curse.name == \"3\":
+					if hovered_curse.get_child(0).visible == false:
+						$GamblerTooltip3.visible = true
+						$GamblerTooltip3.global_position = hovered_curse.global_position + Vector2(-150, -302)
+						$GamblerTooltip3.get_node(\"Sprite2D\").texture = hovered_curse.texture
+						$GamblerTooltip3.get_node(\"Name\").text = tr(\"GAMBLER_CURSE_TEXT\") + \" \" + hovered_curse.name
+						$GamblerTooltip3.get_node(\"Desc\").text = \"- \" + tr(\"GAMBLER_CURSE_AFFIX1\")+\"\\n\" + \"- \" + tr(\"GAMBLER_CURSE_AFFIX2\")+\"\\n\" + \"- \" + tr(\"GAMBLER_CURSE_AFFIX3\")+\"\\n\"
+					elif hovered_curse.get_child(0).visible == true:
+						$GamblerTooltip0.visible = true
+						$GamblerTooltip0.global_position = hovered_curse.global_position + Vector2(-150, -190)
+						$GamblerTooltip0.get_node(\"Sprite2D\").texture = hovered_curse.texture
+						$GamblerTooltip0.get_node(\"Name\").text = tr(\"GAMBLER_CURSE_TEXT\") + \" \" + hovered_curse.name
+						$GamblerTooltip0.get_node(\"Desc\").text = tr(\"GAMBLER_CURSE_UNLOCK2\")
+						if Globals.demo == true: $GamblerTooltip0.get_node(\"Desc\").text = tr(\"FULL_VERSION_TEXT\")
+						
+				if hovered_curse.name == \"4\":
+					if hovered_curse.get_child(0).visible == false:
+						$GamblerTooltip4.visible = true
+						$GamblerTooltip4.global_position = hovered_curse.global_position + Vector2(-150, -358)
+						$GamblerTooltip4.get_node(\"Sprite2D\").texture = hovered_curse.texture
+						$GamblerTooltip4.get_node(\"Name\").text = tr(\"GAMBLER_CURSE_TEXT\") + \" \" + hovered_curse.name
+						$GamblerTooltip4.get_node(\"Desc\").text = \"- \" + tr(\"GAMBLER_CURSE_AFFIX1\")+\"\\n\" + \"- \" + tr(\"GAMBLER_CURSE_AFFIX2\")+\"\\n\" + \"- \" + tr(\"GAMBLER_CURSE_AFFIX3\")+\"\\n\" + \"- \" + tr(\"GAMBLER_CURSE_AFFIX4\")+\"\\n\"
+					elif hovered_curse.get_child(0).visible == true:
+						$GamblerTooltip0.visible = true
+						$GamblerTooltip0.global_position = hovered_curse.global_position + Vector2(-150, -190)
+						$GamblerTooltip0.get_node(\"Sprite2D\").texture = hovered_curse.texture
+						$GamblerTooltip0.get_node(\"Name\").text = tr(\"GAMBLER_CURSE_TEXT\") + \" \" + hovered_curse.name
+						$GamblerTooltip0.get_node(\"Desc\").text = tr(\"GAMBLER_CURSE_UNLOCK2\")
+						if Globals.demo == true: $GamblerTooltip0.get_node(\"Desc\").text = tr(\"FULL_VERSION_TEXT\")
+						
+				if hovered_curse.name == \"5\":
+					if hovered_curse.get_child(0).visible == false:
+						$GamblerTooltip5.visible = true
+						$GamblerTooltip5.global_position = hovered_curse.global_position + Vector2(-150, -386)
+						$GamblerTooltip5.get_node(\"Sprite2D\").texture = hovered_curse.texture
+						$GamblerTooltip5.get_node(\"Name\").text = tr(\"GAMBLER_CURSE_TEXT\") + \" \" + hovered_curse.name
+						$GamblerTooltip5.get_node(\"Desc\").text = \"- \" + tr(\"GAMBLER_CURSE_AFFIX1\")+\"\\n\" + \"- \" + tr(\"GAMBLER_CURSE_AFFIX2\")+\"\\n\" + \"- \" + tr(\"GAMBLER_CURSE_AFFIX3\")+\"\\n\" + \"- \" + tr(\"GAMBLER_CURSE_AFFIX4\")+\"\\n\" + \"- \" + tr(\"GAMBLER_CURSE_AFFIX5\")+\"\\n\"
+					elif hovered_curse.get_child(0).visible == true:
+						$GamblerTooltip0.visible = true
+						$GamblerTooltip0.global_position = hovered_curse.global_position + Vector2(-150, -190)
+						$GamblerTooltip0.get_node(\"Sprite2D\").texture = hovered_curse.texture
+						$GamblerTooltip0.get_node(\"Name\").text = tr(\"GAMBLER_CURSE_TEXT\") + \" \" + hovered_curse.name
+						$GamblerTooltip0.get_node(\"Desc\").text = tr(\"GAMBLER_CURSE_UNLOCK2\")
+						if Globals.demo == true: $GamblerTooltip0.get_node(\"Desc\").text = tr(\"FULL_VERSION_TEXT\")
+						
+						
+		elif get_global_mouse_position().distance_to(curseicon.global_position) > 25:
+			var tween = create_tween()
+			tween.tween_property(curseicon, \"scale\", Vector2(1,1), 0.1)
+			
+	if hovered_curse and get_global_mouse_position().distance_to(hovered_curse.global_position) > 25:
+			$GamblerTooltip0.visible = false
+			$GamblerTooltip1.visible = false
+			$GamblerTooltip2.visible = false
+			$GamblerTooltip3.visible = false
+			$GamblerTooltip4.visible = false
+			$GamblerTooltip5.visible = false
+			
+	if TranslationServer.get_locale() != \"jp\":
+		$CharacterSelect/HeroCard/HP.position = Vector2(329.889, 42.889)
+		$CharacterSelect/HeroCard/HPvalue.position = Vector2(333, 36)
+		$CharacterSelect/HeroCard/Mana.position = Vector2(394, 40.439)
+		$CharacterSelect/HeroCard/Manavalue.position = Vector2(393, 36)
+	else:
+		$CharacterSelect/HeroCard/HP.position = Vector2(329.889, 75.339)
+		$CharacterSelect/HeroCard/HPvalue.position = Vector2(333, 68.45)
+		$CharacterSelect/HeroCard/Mana.position = Vector2(394, 72.889)
+		$CharacterSelect/HeroCard/Manavalue.position = Vector2(393, 68.45)
+func _input(event):
+	if event.is_action_pressed(\"left_click\") and $CharacterSelect.visible == true:
+		if get_global_mouse_position().distance_to($\"CharacterSelect/CharacterPassives/1\".global_position) < 35:
+			Globals.selected_passive = 1
+			$button_click.play()
+			$\"CharacterSelect/CharacterPassives/highlight\".visible = true
+			$\"CharacterSelect/CharacterPassives/highlight2\".visible = false
+			$\"CharacterSelect/CharacterPassives/highlight3\".visible = false
+		if get_global_mouse_position().distance_to($\"CharacterSelect/CharacterPassives/2\".global_position) < 35:
+			if hovered_passive.get(\"name\") == \"2\" and $CharacterSelect/CharacterPassives/unlock2.visible == false:
+				Globals.selected_passive = 2
+				$button_click.play()
+				$\"CharacterSelect/CharacterPassives/highlight\".visible = false
+				$\"CharacterSelect/CharacterPassives/highlight2\".visible = true
+				$\"CharacterSelect/CharacterPassives/highlight3\".visible = false
+		if get_global_mouse_position().distance_to($\"CharacterSelect/CharacterPassives/3\".global_position) < 35:
+			if hovered_passive.get(\"name\") == \"3\" and $CharacterSelect/CharacterPassives/unlock3.visible == false:
+				Globals.selected_passive = 3
+				$button_click.play()
+				$\"CharacterSelect/CharacterPassives/highlight\".visible = false
+				$\"CharacterSelect/CharacterPassives/highlight2\".visible = false
+				$\"CharacterSelect/CharacterPassives/highlight3\".visible = true
+		
+		if get_global_mouse_position().distance_to($\"CharacterSelect/Difficulty/GridContainer/1\".global_position) < 35 and $\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible == false:
+			Globals.curse_level = 1
+			$button_click.play()
+			for highlight in get_tree().get_nodes_in_group(\"curse_highlight\"):
+				highlight.visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/1/highlight\".visible = true
+		if get_global_mouse_position().distance_to($\"CharacterSelect/Difficulty/GridContainer/2\".global_position) < 35 and $\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible == false:
+			Globals.curse_level = 2
+			$button_click.play()
+			for highlight in get_tree().get_nodes_in_group(\"curse_highlight\"):
+				highlight.visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/highlight\".visible = true
+		if get_global_mouse_position().distance_to($\"CharacterSelect/Difficulty/GridContainer/3\".global_position) < 35 and $\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible == false:
+			Globals.curse_level = 3
+			$button_click.play()
+			for highlight in get_tree().get_nodes_in_group(\"curse_highlight\"):
+				highlight.visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/highlight\".visible = true
+		if get_global_mouse_position().distance_to($\"CharacterSelect/Difficulty/GridContainer/4\".global_position) < 35 and $\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible == false:
+			Globals.curse_level = 4
+			$button_click.play()
+			for highlight in get_tree().get_nodes_in_group(\"curse_highlight\"):
+				highlight.visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/4/highlight\".visible = true
+		if get_global_mouse_position().distance_to($\"CharacterSelect/Difficulty/GridContainer/5\".global_position) < 35 and $\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible == false:
+			Globals.curse_level = 5
+			$button_click.play()
+			for highlight in get_tree().get_nodes_in_group(\"curse_highlight\"):
+				highlight.visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/5/highlight\".visible = true
+			
+		if get_global_mouse_position().distance_to($\"CharacterSelect/Difficulty/GridContainer/clear\".global_position) < 35:
+			Globals.curse_level = 0
+			$button_click.play()
+			for highlight in get_tree().get_nodes_in_group(\"curse_highlight\"):
+				highlight.visible = false
+	if event.is_action_pressed(\"left_click\") and $Credits.visible == true:
+		$Credits.get_node(\"AnimationPlayer\").play(\"Credits_Hide\")
+func _ready():
+	print(\"Entered Main Menu\")
+	Engine.time_scale = 1
+	$MainTheme.volume_db = Globals.music_volume
+	$MainTheme.play()
+	
+	if Globals.retry_pressed == true:
+		$CharacterSelect.visible = true
+		$CharacterSelect.modulate = \"ffffff\"
+		
+		$CharacterSelect/Portraits/Alaric.disabled = true
+		Globals.selected_character = \"alaric\"
+		Globals.selected_passive = 1
+		$\"CharacterSelect/CharacterPassives/highlight\".visible = true
+		$\"CharacterSelect/CharacterPassives/highlight2\".visible = false
+		$\"CharacterSelect/CharacterPassives/highlight3\".visible = false
+		_on_alaric_pressed()
+
+func _on_play_pressed():
+	if not $AnimationPlayer.is_playing():
+		$button_click.play()
+		Globals.selected_character = \"none\"
+		$AnimationPlayer.play(\"char_select_show\")
+		
+		$CharacterSelect/Portraits/Alaric.disabled = true
+		Globals.selected_character = \"alaric\"
+		Globals.selected_passive = 1
+		$\"CharacterSelect/CharacterPassives/highlight\".visible = true
+		$\"CharacterSelect/CharacterPassives/highlight2\".visible = false
+		$\"CharacterSelect/CharacterPassives/highlight3\".visible = false
+		_on_alaric_pressed()
+	
+func _on_options_pressed():
+	if not $AnimationPlayer.is_playing():
+		$button_click.play()
+		$OptionsMenu.options_open()
+func _on_exit_game_pressed():
+	if not $AnimationPlayer.is_playing():
+		$button_click.play()
+		get_tree().quit()
+
+func _on_confirm_pressed():
+	$Play_button.play()
+	$AnimationPlayer.play(\"game_start\")
+	Globals.update_buff_debuff_list()
+	var tween = create_tween()
+	tween.tween_property($MainTheme, \"volume_db\", -35, 1)
+	await $AnimationPlayer.animation_finished
+	get_tree().change_scene_to_file(\"res://game.tscn\")
+func _on_closebutton_pressed():
+	if $\".\".modulate == Color(\"ffffff\"):
+		$AnimationPlayer.play(\"char_select_hide\")
+		$button_click.play()
+func _on_alaric_pressed():
+	Globals.selected_character = \"alaric\"
+	if $CharSelect.is_playing(): $CharSelect.stop()
+	$CharSelect.play(\"show_hero_card\")
+	$button_click.play()
+	
+	Globals.selected_passive = 1
+	$\"CharacterSelect/CharacterPassives/highlight\".visible = true
+	$\"CharacterSelect/CharacterPassives/highlight2\".visible = false
+	$\"CharacterSelect/CharacterPassives/highlight3\".visible = false
+	
+	$CharacterSelect/HeroCard/Portrait.texture = load(\"res://Textures/misc_textures/knight_icon.png\")
+	$CharacterSelect/HeroCard/Name.text = tr(\"ALARIC_TITLE\")
+	$CharacterSelect/HeroCard/Name/Subname.text = tr(\"ALARIC_SUBTITLE\")
+	$CharacterSelect/HeroCard/HPvalue.text = str(65)
+	$CharacterSelect/HeroCard/Manavalue.text = str(25)
+	for symbol in $CharacterSelect/HeroCard/Symbols.get_children():
+		$CharacterSelect/HeroCard/Symbols.remove_child(symbol)
+		symbol.queue_free()
+	var symbols_list = [
+		load(\"res://Symbols/Unique_symbols/alaricssword.tscn\").instantiate(),
+		load(\"res://Symbols/Magic_Symbols/apprenticestaff.tscn\").instantiate(),
+		load(\"res://Symbols/Magic_Symbols/manaring.tscn\").instantiate(),
+		load(\"res://Symbols/Armor_Symbols/smallbuckler.tscn\").instantiate(),
+		load(\"res://Symbols/Misc_Symbols/whitebread.tscn\").instantiate()]
+	for x in range (symbols_list.size()):
+		var new_symbol = symbols_list[x]
+		$CharacterSelect/HeroCard/Symbols.add_child(new_symbol)
+		new_symbol.position = Vector2(29+(48*(x)), 16)
+		
+	$CharacterSelect/HeroCard/MainPerk/Name1.text = tr(\"ALARIC_PASSIVE\")
+	$CharacterSelect/HeroCard/MainPerk/Name1.modulate = \"ffbabb\"
+	$CharacterSelect/HeroCard/MainPerk/Desc1.text = tr(\"ALARIC_PASSIVE_TEXT\")
+	$CharacterSelect/HeroCard/MainPerk/passive1.texture = load(\"res://Textures/character_passives/alaricheal.png\")
+	
+	$CharacterSelect/HeroCard.add_theme_stylebox_override(\"panel\",load(\"res://Misc/alaric_normal.tres\"))
+	$CharacterSelect/CharacterPassives.add_theme_stylebox_override(\"panel\",load(\"res://Misc/alaric_normal.tres\"))
+	
+	$\"CharacterSelect/CharacterPassives/1\".texture = load(\"res://Textures/character_passives/alaricarmor.png\")
+	$\"CharacterSelect/CharacterPassives/1/perkname\".text = tr(\"ALARIC_SECONDARY_PASSIVE1\")
+	$\"CharacterSelect/CharacterPassives/2\".texture = load(\"res://Textures/character_passives/alariccrusader.png\")
+	$\"CharacterSelect/CharacterPassives/2/perkname\".text = tr(\"ALARIC_SECONDARY_PASSIVE2\")
+	$\"CharacterSelect/CharacterPassives/3\".texture = load(\"res://Textures/character_passives/alaricpact.png\")
+	$\"CharacterSelect/CharacterPassives/3/perkname\".text = tr(\"ALARIC_SECONDARY_PASSIVE3\")
+	
+	for curse in get_tree().get_nodes_in_group(\"gamblercurse\"):
+		curse.get_node(\"highlight\").visible = false
+		if curse.name == str(Globals.alaric_curse_unlocked):
+			Globals.curse_level = Globals.alaric_curse_unlocked
+			curse.get_node(\"highlight\").visible = true
+			
+	if Globals.alaric_curse_unlocked == 0: Globals.curse_level = 0
+func _on_elaine_pressed():
+	Globals.selected_character = \"elaine\"
+	if $CharSelect.is_playing(): $CharSelect.stop()
+	$CharSelect.play(\"show_hero_card\")
+	$CharacterSelect/Portraits/Alaric.disabled = false
+	$button_click.play()
+	
+	Globals.selected_passive = 1
+	$\"CharacterSelect/CharacterPassives/highlight\".visible = true
+	$\"CharacterSelect/CharacterPassives/highlight2\".visible = false
+	$\"CharacterSelect/CharacterPassives/highlight3\".visible = false
+	
+	$CharacterSelect/HeroCard/Portrait.texture = load(\"res://Textures/misc_textures/gambler_icon.png\")
+	$CharacterSelect/HeroCard/Name.text = tr(\"ELAINE_TITLE\")
+	$CharacterSelect/HeroCard/Name/Subname.text = tr(\"ELAINE_SUBTITLE\")
+	$CharacterSelect/HeroCard/HPvalue.text = str(55)
+	$CharacterSelect/HeroCard/Manavalue.text = str(25)
+	for symbol in $CharacterSelect/HeroCard/Symbols.get_children():
+		$CharacterSelect/HeroCard/Symbols.remove_child(symbol)
+		symbol.queue_free()
+	var symbols_list = [
+		load(\"res://Symbols/Unique_symbols/elainedagger.tscn\").instantiate(),
+		load(\"res://Symbols/Ranged_Symbols/shinobistar.tscn\").instantiate(),
+		load(\"res://Symbols/Ranged_Symbols/shinobikunai.tscn\").instantiate(),
+		load(\"res://Symbols/Armor_Symbols/linencap.tscn\").instantiate(),
+		load(\"res://Symbols/Misc_Symbols/redcherry.tscn\").instantiate()]
+	for x in range (symbols_list.size()):
+		var new_symbol = symbols_list[x]
+		$CharacterSelect/HeroCard/Symbols.add_child(new_symbol)
+		new_symbol.position = Vector2(29+(48*(x)), 16)
+		
+	$CharacterSelect/HeroCard/MainPerk/Name1.text = tr(\"ELAINE_PASSIVE\")
+	$CharacterSelect/HeroCard/MainPerk/Name1.modulate = \"e1d164\"
+	$CharacterSelect/HeroCard/MainPerk/Desc1.text = tr(\"ELAINE_PASSIVE_TEXT\")
+	$CharacterSelect/HeroCard/MainPerk/passive1.texture = load(\"res://Textures/character_passives/elainegold.png\")
+	
+	$CharacterSelect/HeroCard.add_theme_stylebox_override(\"panel\",load(\"res://Misc/elaine_normal.tres\"))
+	$CharacterSelect/CharacterPassives.add_theme_stylebox_override(\"panel\",load(\"res://Misc/elaine_normal.tres\"))
+	
+	$\"CharacterSelect/CharacterPassives/1\".texture = load(\"res://Textures/character_passives/elaineshops.png\")
+	$\"CharacterSelect/CharacterPassives/1/perkname\".text = tr(\"ELAINE_SECONDARY_PASSIVE1\")
+	$\"CharacterSelect/CharacterPassives/2\".texture = load(\"res://Textures/character_passives/elainelockpick.png\")
+	$\"CharacterSelect/CharacterPassives/2/perkname\".text = tr(\"ELAINE_SECONDARY_PASSIVE2\")
+	$\"CharacterSelect/CharacterPassives/3\".texture = load(\"res://Textures/character_passives/elaineecon.png\")
+	$\"CharacterSelect/CharacterPassives/3/perkname\".text = tr(\"ELAINE_SECONDARY_PASSIVE3\")
+	
+	for curse in get_tree().get_nodes_in_group(\"gamblercurse\"):
+		curse.get_node(\"highlight\").visible = false
+		if curse.name == str(Globals.elaine_curse_unlocked):
+			Globals.curse_level = Globals.elaine_curse_unlocked
+			curse.get_node(\"highlight\").visible = true
+			
+	if Globals.elaine_curse_unlocked == 0: Globals.curse_level = 0
+func _on_baldwin_pressed():
+	Globals.selected_character = \"baldwin\"
+	if $CharSelect.is_playing(): $CharSelect.stop()
+	$CharSelect.play(\"show_hero_card\")
+	$CharacterSelect/Portraits/Alaric.disabled = false
+	$button_click.play()
+	
+	Globals.selected_passive = 1
+	$\"CharacterSelect/CharacterPassives/highlight\".visible = true
+	$\"CharacterSelect/CharacterPassives/highlight2\".visible = false
+	$\"CharacterSelect/CharacterPassives/highlight3\".visible = false
+	
+	$CharacterSelect/HeroCard/Portrait.texture = load(\"res://Textures/misc_textures/barb_icon.png\")
+	$CharacterSelect/HeroCard/Name.text = tr(\"BALDWIN_TITLE\")
+	$CharacterSelect/HeroCard/Name/Subname.text = tr(\"BALDWIN_SUBTITLE\")
+	$CharacterSelect/HeroCard/HPvalue.text = str(80)
+	$CharacterSelect/HeroCard/Manavalue.text = str(25)
+	for symbol in $CharacterSelect/HeroCard/Symbols.get_children():
+		$CharacterSelect/HeroCard/Symbols.remove_child(symbol)
+		symbol.queue_free()
+	var symbols_list = [
+		load(\"res://Symbols/Unique_symbols/baldwinhelmet.tscn\").instantiate(),
+		load(\"res://Symbols/Melee_Symbols/woodenaxe.tscn\").instantiate(),
+		load(\"res://Symbols/Melee_Symbols/primalclub.tscn\").instantiate(),
+		load(\"res://Symbols/Magic_Symbols/burningstick.tscn\").instantiate(),
+		load(\"res://Symbols/Misc_Symbols/chickendrumstick.tscn\").instantiate()]
+
+	for x in range (symbols_list.size()):
+		var new_symbol = symbols_list[x]
+		$CharacterSelect/HeroCard/Symbols.add_child(new_symbol)
+		new_symbol.position = Vector2(29+(48*(x)), 16)
+		
+	$CharacterSelect/HeroCard/MainPerk/Name1.text = tr(\"BALDWIN_PASSIVE\")
+	$CharacterSelect/HeroCard/MainPerk/Name1.modulate = \"ff5f6f\"
+	$CharacterSelect/HeroCard/MainPerk/Desc1.text = tr(\"BALDWIN_PASSIVE_TEXT\")
+	$CharacterSelect/HeroCard/MainPerk/passive1.texture = load(\"res://Textures/character_passives/baldwinlifesteal.png\")
+	
+	$CharacterSelect/HeroCard.add_theme_stylebox_override(\"panel\",load(\"res://Misc/baldwin_normal.tres\"))
+	$CharacterSelect/CharacterPassives.add_theme_stylebox_override(\"panel\",load(\"res://Misc/baldwin_normal.tres\"))
+	
+	$\"CharacterSelect/CharacterPassives/1\".texture = load(\"res://Textures/character_passives/baldwinoverheal.png\")
+	$\"CharacterSelect/CharacterPassives/1/perkname\".text = tr(\"BALDWIN_SECONDARY_PASSIVE1\")
+	$\"CharacterSelect/CharacterPassives/2\".texture = load(\"res://Textures/character_passives/baldwinstrength.png\")
+	$\"CharacterSelect/CharacterPassives/2/perkname\".text = tr(\"BALDWIN_SECONDARY_PASSIVE2\")
+	$\"CharacterSelect/CharacterPassives/3\".texture = load(\"res://Textures/character_passives/baldwindmgbuff.png\")
+	$\"CharacterSelect/CharacterPassives/3/perkname\".text = tr(\"BALDWIN_SECONDARY_PASSIVE3\")
+	
+	for curse in get_tree().get_nodes_in_group(\"gamblercurse\"):
+		curse.get_node(\"highlight\").visible = false
+		if curse.name == str(Globals.baldwin_curse_unlocked):
+			Globals.curse_level = Globals.baldwin_curse_unlocked
+			curse.get_node(\"highlight\").visible = true
+			
+	if Globals.baldwin_curse_unlocked == 0: Globals.curse_level = 0
+func _on_jango_pressed():
+	Globals.selected_character = \"jango\"
+	if $CharSelect.is_playing(): $CharSelect.stop()
+	$CharSelect.play(\"show_hero_card\")
+	$CharacterSelect/Portraits/Alaric.disabled = false
+	$button_click.play()
+	
+	Globals.selected_passive = 1
+	$\"CharacterSelect/CharacterPassives/highlight\".visible = true
+	$\"CharacterSelect/CharacterPassives/highlight2\".visible = false
+	$\"CharacterSelect/CharacterPassives/highlight3\".visible = false
+	
+	$CharacterSelect/HeroCard/Portrait.texture = load(\"res://Textures/misc_textures/bountyhunter_icon.png\")
+	$CharacterSelect/HeroCard/Name.text = tr(\"JANGO_TITLE\")
+	$CharacterSelect/HeroCard/Name/Subname.text = tr(\"JANGO_SUBTITLE\")
+	$CharacterSelect/HeroCard/HPvalue.text = str(60)
+	$CharacterSelect/HeroCard/Manavalue.text = str(25)
+	for symbol in $CharacterSelect/HeroCard/Symbols.get_children():
+		$CharacterSelect/HeroCard/Symbols.remove_child(symbol)
+		symbol.queue_free()
+	var symbols_list = [
+		load(\"res://Symbols/Unique_symbols/jangobelt.tscn\").instantiate(),
+		load(\"res://Symbols/Melee_Symbols/banditsword.tscn\").instantiate(),
+		load(\"res://Symbols/Ranged_Symbols/throwingknife.tscn\").instantiate(),
+		load(\"res://Symbols/Ranged_Symbols/poisonedknife.tscn\").instantiate(),
+		load(\"res://Symbols/Armor_Symbols/leatherboot.tscn\").instantiate()]
+
+	for x in range (symbols_list.size()):
+		var new_symbol = symbols_list[x]
+		$CharacterSelect/HeroCard/Symbols.add_child(new_symbol)
+		new_symbol.position = Vector2(29+(48*(x)), 16)
+		
+	$CharacterSelect/HeroCard/MainPerk/Name1.text = tr(\"JANGO_PASSIVE\")
+	$CharacterSelect/HeroCard/MainPerk/Name1.modulate = \"c5918c\"
+	$CharacterSelect/HeroCard/MainPerk/Desc1.text = tr(\"JANGO_PASSIVE_TEXT\")
+	$CharacterSelect/HeroCard/MainPerk/passive1.texture = load(\"res://Textures/character_passives/jangoelites.png\")
+	
+	$CharacterSelect/HeroCard.add_theme_stylebox_override(\"panel\",load(\"res://Misc/jango_normal.tres\"))
+	$CharacterSelect/CharacterPassives.add_theme_stylebox_override(\"panel\",load(\"res://Misc/jango_normal.tres\"))
+	
+	$\"CharacterSelect/CharacterPassives/1\".texture = load(\"res://Textures/character_passives/jangotrophy.png\")
+	$\"CharacterSelect/CharacterPassives/1/perkname\".text = tr(\"JANGO_SECONDARY_PASSIVE1\")
+	$\"CharacterSelect/CharacterPassives/2\".texture = load(\"res://Textures/character_passives/jangoambush.png\")
+	$\"CharacterSelect/CharacterPassives/2/perkname\".text = tr(\"JANGO_SECONDARY_PASSIVE2\")
+	$\"CharacterSelect/CharacterPassives/3\".texture = load(\"res://Textures/character_passives/jangotrap.png\")
+	$\"CharacterSelect/CharacterPassives/3/perkname\".text = tr(\"JANGO_SECONDARY_PASSIVE3\")
+	
+	for curse in get_tree().get_nodes_in_group(\"gamblercurse\"):
+		curse.get_node(\"highlight\").visible = false
+		if curse.name == str(Globals.jango_curse_unlocked):
+			Globals.curse_level = Globals.jango_curse_unlocked
+			curse.get_node(\"highlight\").visible = true
+	if Globals.jango_curse_unlocked == 0: Globals.curse_level = 0
+func show_tooltip_inv():
+	for item_type in $CharacterSelect/HeroCard/Symbols.get_children():
+		if get_global_mouse_position().distance_to(item_type.global_position) < 22:
+			hovered_item = item_type
+	if hovered_item and hovered_item != null and get_global_mouse_position().distance_to(hovered_item.global_position) < 22 and $CharacterSelect.visible == true and $CharacterSelect/HeroCard/Symbols.modulate == Color(1, 1, 1, 1):
+		if hovered_item.name != \"Empty\":
+			tooltip.visible = true
+			tooltip.global_position = hovered_item.global_position - Vector2(100, 285)
+			tooltip.get_node(\"Name\").text = hovered_item.get(\"symbol_name\")
+			tooltip.get_node(\"Rarity\").text = hovered_item.get(\"rarity\")
+			tooltip.get_node(\"Desc\").text = hovered_item.get(\"desc\")
+			tooltip.get_node(\"Value\").text = str(hovered_item.get(\"value\"))
+			tooltip.get_node(\"Sprite2D\").texture = hovered_item.get_child(0).texture
+				
+			var raritytext = tooltip.get_node(\"Rarity\")
+			if raritytext.text == tr(\"COMMON_TEXT\"):
+				raritytext.label_settings.set_font_color(\"ababab\")
+			if raritytext.text == tr(\"UNCOMMON_TEXT\"):
+				raritytext.label_settings.set_font_color(\"4c9644\")
+			if raritytext.text == tr(\"RARE_TEXT\"):
+				raritytext.label_settings.set_font_color(\"5d8bf7\")
+			if raritytext.text == tr(\"EPIC_TEXT\"):
+				raritytext.label_settings.set_font_color(\"9050d8\")
+			if raritytext.text == tr(\"LEGENDARY_TEXT\"):
+				raritytext.label_settings.set_font_color(\"f68f37\")
+			if raritytext.text == tr(\"UNIQUE_TEXT\"):
+				raritytext.label_settings.set_font_color(\"f29e77\")
+				
+			if tooltip.get_node(\"Value\").text == str(0):
+				tooltip.get_node(\"Value\").text = \"\"
+				tooltip.get_node(\"Value\").position = Vector2(144, 138)
+			if int(tooltip.get_node(\"Value\").text) > 0:
+				tooltip.get_node(\"Value\").position = Vector2(124, 138)
+				
+			var damage_type_icon = tooltip.get_node(\"Value/Sprite2D\")
+			if hovered_item.get(\"weapon_type\") == \"Melee\":
+				damage_type_icon.set_texture(load(\"res://Textures/misc_textures/damageicon.png\"))
+			if hovered_item.get(\"weapon_type\") == \"Ranged\":
+				damage_type_icon.set_texture(load(\"res://Textures/misc_textures/rangeddamageicon.png\"))  
+			if hovered_item.get(\"weapon_type\") == \"Magic\":
+				damage_type_icon.set_texture(load(\"res://Textures/misc_textures/magicdamageicon.png\")) 
+			if hovered_item.get(\"weapon_type\") == \"Armor\":
+				damage_type_icon.set_texture(load(\"res://Textures/misc_textures/armoricon.png\"))
+			if hovered_item.get(\"weapon_type\") == \"Misc\":
+				damage_type_icon.set_texture(load(\"res://Textures/misc_textures/miscicon.png\"))
+	else:
+		tooltip.visible = false
+func set_level_bar():
+	if Globals.selected_character == \"alaric\":
+		var level = Globals.alaric_level
+		var total_xp = Globals.alaric_total_xp
+		$CharacterSelect/HeroCard/XPBar/value.text = str(level)
+		$CharacterSelect/HeroCard/XPBar.value = total_xp - Globals.xp_needed_to_lvl[level-1]
+		$CharacterSelect/HeroCard/XPBar.max_value = Globals.xp_needed_to_lvl[(level)] - Globals.xp_needed_to_lvl[(level-1)]
+	if Globals.selected_character == \"elaine\":
+		var level = Globals.elaine_level
+		var total_xp = Globals.elaine_total_xp
+		$CharacterSelect/HeroCard/XPBar/value.text = str(level)
+		$CharacterSelect/HeroCard/XPBar.value = total_xp - Globals.xp_needed_to_lvl[level-1]
+		$CharacterSelect/HeroCard/XPBar.max_value = Globals.xp_needed_to_lvl[(level)] - Globals.xp_needed_to_lvl[(level-1)]
+	if Globals.selected_character == \"baldwin\":
+		var level = Globals.baldwin_level
+		var total_xp = Globals.baldwin_total_xp
+		$CharacterSelect/HeroCard/XPBar/value.text = str(level)
+		$CharacterSelect/HeroCard/XPBar.value = total_xp - Globals.xp_needed_to_lvl[level-1]
+		$CharacterSelect/HeroCard/XPBar.max_value = Globals.xp_needed_to_lvl[(level)] - Globals.xp_needed_to_lvl[(level-1)]
+	if Globals.selected_character == \"jango\":
+		var level = Globals.jango_level
+		var total_xp = Globals.jango_total_xp
+		$CharacterSelect/HeroCard/XPBar/value.text = str(level)
+		$CharacterSelect/HeroCard/XPBar.value = total_xp - Globals.xp_needed_to_lvl[level-1]
+		$CharacterSelect/HeroCard/XPBar.max_value = Globals.xp_needed_to_lvl[(level)] - Globals.xp_needed_to_lvl[(level-1)]
+func unlockables():
+	if Globals.selected_character == \"alaric\":
+		if Globals.alaric_level < 4:
+			$CharacterSelect/CharacterPassives/unlock2.visible = true
+			$CharacterSelect/CharacterPassives/unlock3.visible = true
+		elif Globals.alaric_level >= 4 and Globals.alaric_level < 8:
+			$CharacterSelect/CharacterPassives/unlock2.visible = false
+			$CharacterSelect/CharacterPassives/unlock3.visible = true
+		elif Globals.alaric_level >= 8:
+			$CharacterSelect/CharacterPassives/unlock2.visible = false
+			$CharacterSelect/CharacterPassives/unlock3.visible = false
+			
+		if Globals.alaric_curse_unlocked == 0:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.alaric_curse_unlocked == 1:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.alaric_curse_unlocked == 2:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.alaric_curse_unlocked == 3:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.alaric_curse_unlocked == 4:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.alaric_curse_unlocked >= 5:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = false
+	if Globals.selected_character == \"elaine\":
+		if Globals.elaine_level < 4:
+			$CharacterSelect/CharacterPassives/unlock2.visible = true
+			$CharacterSelect/CharacterPassives/unlock3.visible = true
+		elif Globals.elaine_level >= 4 and Globals.elaine_level < 8:
+			$CharacterSelect/CharacterPassives/unlock2.visible = false
+			$CharacterSelect/CharacterPassives/unlock3.visible = true
+		elif Globals.elaine_level >= 8:
+			$CharacterSelect/CharacterPassives/unlock2.visible = false
+			$CharacterSelect/CharacterPassives/unlock3.visible = false
+			
+		if Globals.elaine_curse_unlocked == 0:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.elaine_curse_unlocked == 1:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.elaine_curse_unlocked == 2:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.elaine_curse_unlocked == 3:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.elaine_curse_unlocked == 4:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.elaine_curse_unlocked >= 5:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = false
+	if Globals.selected_character == \"baldwin\":
+		if Globals.baldwin_level < 4:
+			$CharacterSelect/CharacterPassives/unlock2.visible = true
+			$CharacterSelect/CharacterPassives/unlock3.visible = true
+		elif Globals.baldwin_level >= 4 and Globals.baldwin_level < 8:
+			$CharacterSelect/CharacterPassives/unlock2.visible = false
+			$CharacterSelect/CharacterPassives/unlock3.visible = true
+		elif Globals.baldwin_level >= 8:
+			$CharacterSelect/CharacterPassives/unlock2.visible = false
+			$CharacterSelect/CharacterPassives/unlock3.visible = false
+			
+		if Globals.baldwin_curse_unlocked == 0:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.baldwin_curse_unlocked == 1:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.baldwin_curse_unlocked == 2:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.baldwin_curse_unlocked == 3:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.baldwin_curse_unlocked == 4:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.baldwin_curse_unlocked >= 5:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = false
+	if Globals.selected_character == \"jango\":
+		if Globals.jango_level < 4:
+			$CharacterSelect/CharacterPassives/unlock2.visible = true
+			$CharacterSelect/CharacterPassives/unlock3.visible = true
+		elif Globals.jango_level >= 4 and Globals.jango_level < 8:
+			$CharacterSelect/CharacterPassives/unlock2.visible = false
+			$CharacterSelect/CharacterPassives/unlock3.visible = true
+		elif Globals.jango_level >= 8:
+			$CharacterSelect/CharacterPassives/unlock2.visible = false
+			$CharacterSelect/CharacterPassives/unlock3.visible = false
+			
+		if Globals.jango_curse_unlocked == 0:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.jango_curse_unlocked == 1:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.jango_curse_unlocked == 2:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.jango_curse_unlocked == 3:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = true
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.jango_curse_unlocked == 4:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = true
+		elif Globals.jango_curse_unlocked >= 5:
+			$\"CharacterSelect/Difficulty/GridContainer/1/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/2/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/3/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/4/Lock\".visible = false
+			$\"CharacterSelect/Difficulty/GridContainer/5/Lock\".visible = false
+
+	if Globals.elaine_unlocked == false:
+		$CharacterSelect/Portraits/unlockelaine.visible = true
+	elif Globals.elaine_unlocked == true:
+		$CharacterSelect/Portraits/unlockelaine.visible = false
+		
+	if Globals.baldwin_unlocked == false:
+		$CharacterSelect/Portraits/unlockbaldwin.visible = true
+	elif Globals.baldwin_unlocked == true:
+		$CharacterSelect/Portraits/unlockbaldwin.visible = false
+		
+	if Globals.jango_unlocked == false:
+		$CharacterSelect/Portraits/unlockjango.visible = true
+	elif Globals.jango_unlocked == true:
+		$CharacterSelect/Portraits/unlockjango.visible = false
+		
+
+func _on_status_tooltip_visibility_changed():
+	$TooltipAnims.stop()
+	$TooltipAnims.play(\"Status_Tooltip_Show\")
+
+func _on_tooltip_visibility_changed():
+	$TooltipAnims.stop()
+	$TooltipAnims.play(\"Symbol_Tooltip_Show\")
+
+func _on_discord_button_pressed():
+	OS.shell_open(\"https://discord.gg/2nfp3RPwr9\")
+
+func _on_wishlist_button_pressed():
+	OS.shell_open(\"https://store.steampowered.com/app/2917350/Spin_Hero/\")
+
+func _on_gambler_tooltip_0_visibility_changed():
+	$TooltipAnims.stop()
+	$TooltipAnims.play(\"Gamblers_Tooltip_Show0\")
+func _on_gambler_tooltip_1_visibility_changed():
+	$TooltipAnims.stop()
+	$TooltipAnims.play(\"Gamblers_Tooltip_Show1\")
+func _on_gambler_tooltip_2_visibility_changed():
+	$TooltipAnims.stop()
+	$TooltipAnims.play(\"Gamblers_Tooltip_Show2\")
+func _on_gambler_tooltip_3_visibility_changed():
+	$TooltipAnims.stop()
+	$TooltipAnims.play(\"Gamblers_Tooltip_Show3\")
+func _on_gambler_tooltip_4_visibility_changed():
+	$TooltipAnims.stop()
+	$TooltipAnims.play(\"Gamblers_Tooltip_Show4\")
+func _on_gambler_tooltip_5_visibility_changed():
+	$TooltipAnims.stop()
+	$TooltipAnims.play(\"Gamblers_Tooltip_Show5\")
+
+func demo_version():
+	if Globals.demo == true:
+		$CharacterSelect/Portraits/unlockelaine/unlockcondition.text = tr(\"FULL_VERSION_TEXT\")
+		$CharacterSelect/Portraits/unlockbaldwin/unlockcondition.text = tr(\"FULL_VERSION_TEXT\")
+		$CharacterSelect/Portraits/unlockjango/unlockcondition.text = tr(\"FULL_VERSION_TEXT\")
+		$WishlistButton.visible = true
+
+func paralax_adjust():
+	var window_size:Vector2 = DisplayServer.window_get_size()
+	var aspect_ratio = str(window_size.x/window_size.y)
+	
+	var parallax_scale = 2
+	
+	if aspect_ratio.begins_with(\"1.77\"):
+		parallax_scale = 2
+	elif aspect_ratio.begins_with(\"2.3\"):
+		parallax_scale = 4
+	elif aspect_ratio.begins_with(\"1.7\"):
+		parallax_scale = 2.2
+	elif aspect_ratio.begins_with(\"1.6\"):
+		parallax_scale = 2.6
+	elif aspect_ratio.begins_with(\"1.3\"):
+		parallax_scale = 3.4
+	elif aspect_ratio.begins_with(\"1.2\"):
+		parallax_scale = 3.8
+		
+	for layer in get_tree().get_nodes_in_group(\"paralax\"):
+		layer.scale = Vector2(parallax_scale, parallax_scale)
+		layer.get_parent().motion_mirroring = Vector2(1280*(parallax_scale/2), 0)
+
+
+func _on_credits_button_pressed():
+	$button_click.play()
+	$Credits.get_node(\"AnimationPlayer\").play(\"Credits_Scroll\")
+
+
+func _on_guide_button_pressed():
+	$button_click.play()
+	$Adventure_Guide.get_node(\"AnimationPlayer\").play(\"Guide_show\")
+"
+
+[sub_resource type="Animation" id="Animation_cj7wm"]
+resource_name = "char_select_hide"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSelect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSelect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_1eqkp"]
+resource_name = "char_select_show"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSelect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSelect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_wthbx"]
+resource_name = "game_launch"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 2.3),
+"transitions": PackedFloat32Array(1, 1.18921, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Play:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.7, 2, 2.2),
+"transitions": PackedFloat32Array(0.7, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Options:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.8, 2.1, 2.3),
+"transitions": PackedFloat32Array(0.707107, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ExitGame:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2, 2.3, 2.5),
+"transitions": PackedFloat32Array(0.707107, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Logo/Logo/Sprite2D:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(0.392292, 1.07178),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.18, 0.18)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Logo/Logo/Sprite2D:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BGBlack:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ParallaxBackground2/BGParallax:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("ParallaxBackground2/BGParallax:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.5, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CreditsButton:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(1.9, 2.2, 2.4),
+"transitions": PackedFloat32Array(0.707107, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dxqcf"]
+resource_name = "game_start"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BGBlack:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BGBlack:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_516vt"]
+resource_name = "show_hero_card"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSelect/HeroCard:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.574349, 1),
+"update": 0,
+"values": [Vector2(0, 1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSelect/HeroCard:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CharacterSelect/HeroCard/Symbols:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CharacterSelect/HeroCard/MainPerk:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CharacterSelect/HeroCard/Name:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CharacterSelect/HeroCard/HP:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CharacterSelect/HeroCard/Mana:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.4, 0.5),
+"transitions": PackedFloat32Array(0.965936, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CharacterSelect/HeroCard:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-326, -68)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CharacterSelect/CharacterPassives:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CharacterSelect/CharacterPassives:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.3, 0.6),
+"transitions": PackedFloat32Array(0.378929, 1),
+"update": 0,
+"values": [Vector2(-100, -60), Vector2(120, -60)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v10ox"]
+_data = {
+&"char_select_hide": SubResource("Animation_cj7wm"),
+&"char_select_show": SubResource("Animation_1eqkp"),
+&"game_launch": SubResource("Animation_wthbx"),
+&"game_start": SubResource("Animation_dxqcf"),
+&"show_hero_card": SubResource("Animation_516vt")
+}
+
+[sub_resource type="Animation" id="Animation_vy5v7"]
+resource_name = "Gamblers_Tooltip_Show0"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GamblerTooltip0:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_q2wx0"]
+resource_name = "Gamblers_Tooltip_Show1"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GamblerTooltip1:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.435275, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_uws4v"]
+resource_name = "Gamblers_Tooltip_Show2"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GamblerTooltip2:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_08ulw"]
+resource_name = "Gamblers_Tooltip_Show3"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GamblerTooltip3:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.466517, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_35dx0"]
+resource_name = "Gamblers_Tooltip_Show4"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GamblerTooltip4:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.466517, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_p3af5"]
+resource_name = "Gamblers_Tooltip_Show5"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GamblerTooltip5:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.466517, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_iid1t"]
+resource_name = "Status_Tooltip_Show"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StatusTooltip:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.450625, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vhuo8"]
+resource_name = "Symbol_Tooltip_Show"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tooltip:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.517632, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nllus"]
+_data = {
+&"Gamblers_Tooltip_Show0": SubResource("Animation_vy5v7"),
+&"Gamblers_Tooltip_Show1": SubResource("Animation_q2wx0"),
+&"Gamblers_Tooltip_Show2": SubResource("Animation_uws4v"),
+&"Gamblers_Tooltip_Show3": SubResource("Animation_08ulw"),
+&"Gamblers_Tooltip_Show4": SubResource("Animation_35dx0"),
+&"Gamblers_Tooltip_Show5": SubResource("Animation_p3af5"),
+&"Status_Tooltip_Show": SubResource("Animation_iid1t"),
+&"Symbol_Tooltip_Show": SubResource("Animation_vhuo8")
+}
+
+[sub_resource type="GDScript" id="GDScript_k1aba"]
+script/source = "extends ParallaxBackground
+
+func _process(delta):	
+	# Scroll background
+	scroll_base_offset.x -= 65 * delta
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_74ck3"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sjfh8"]
+shader = ExtResource("9_80e67")
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.452
+shader_parameter/vignette_rgb = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_luc5k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8pr71"]
+shader = ExtResource("6_y681y")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2q38a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lxh7c"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_adl2o"]
+bg_color = Color(0.219608, 0.2, 0.141176, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_854pr"]
+line_spacing = -4.0
+font_size = 22
+font_color = Color(0.874682, 0.879907, 0.869536, 1)
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0lovg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_phhmx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3hxmx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_es4ff"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p8mwf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l1fa1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rkbai"]
+bg_color = Color(0, 0, 0, 0.490196)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ib358"]
+bg_color = Color(0.737255, 0.65098, 0.501961, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 19
+
+[sub_resource type="LabelSettings" id="LabelSettings_0uvvc"]
+font_size = 40
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x7flo"]
+bg_color = Color(0.682353, 0.635294, 0.517647, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.152941, 0.152941, 0.152941, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5cfda"]
+bg_color = Color(0.368627, 0.368627, 0.368627, 0.835294)
+border_width_left = 60
+border_width_right = 60
+border_color = Color(0.462745, 0.462745, 0.462745, 0.85098)
+border_blend = true
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+shadow_color = Color(0.0117647, 0.0117647, 0.0117647, 0.733333)
+shadow_size = 7
+
+[sub_resource type="LabelSettings" id="LabelSettings_5ustb"]
+font_size = 20
+font_color = Color(0.764706, 0.776471, 0.764706, 1)
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_wriyf"]
+font_size = 20
+font_color = Color(0.764706, 0.776471, 0.764706, 1)
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_qkadl"]
+font_size = 20
+font_color = Color(0.764706, 0.776471, 0.764706, 1)
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0e3h"]
+bg_color = Color(0.835294, 0.878431, 0.933333, 0.831373)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+shadow_color = Color(0.839216, 0.823529, 0.807843, 0.427451)
+shadow_size = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_icom4"]
+line_spacing = -2.0
+font_size = 24
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lmke0"]
+bg_color = Color(0.368627, 0.368627, 0.368627, 1)
+border_width_left = 80
+border_width_right = 80
+border_color = Color(0.462745, 0.462745, 0.462745, 1)
+border_blend = true
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+shadow_color = Color(0.0117647, 0.0117647, 0.0117647, 1)
+shadow_size = 7
+
+[sub_resource type="LabelSettings" id="LabelSettings_n368h"]
+font_size = 20
+font_color = Color(0.764706, 0.776471, 0.764706, 1)
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_srveu"]
+font_size = 40
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_37ily"]
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rrb7a"]
+line_spacing = 0.0
+font_size = 30
+font_color = Color(1, 0.647059, 0.596078, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_77634"]
+line_spacing = 0.0
+font_size = 30
+font_color = Color(0.54902, 0.803922, 0.827451, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8tliq"]
+line_spacing = 0.0
+font_size = 49
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fvxs8"]
+bg_color = Color(0.662745, 0.670588, 0.603922, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.0705882, 0.0705882, 0.0705882, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_bhg46"]
+font_size = 30
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yim0n"]
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyjtw"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_di6ji"]
+bg_color = Color(0.447059, 0.427451, 0.313726, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_emxno"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vfm3i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i2ngm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ub18n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8xgpe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qhp6s"]
+bg_color = Color(0.658824, 0.572549, 0.423529, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.160784, 0.160784, 0.160784, 1)
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.160784, 0.160784, 0.160784, 1)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p3075"]
+bg_color = Color(0.00784314, 0.00784314, 0.00784314, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 4
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_omjsd"]
+bg_color = Color(0, 0, 0, 0)
+corner_detail = 4
+shadow_color = Color(1, 0.913725, 0.792157, 0.721569)
+shadow_size = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_icgka"]
+font_size = 30
+font_color = Color(0.870588, 0.768627, 0.403922, 1)
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 12
+shadow_color = Color(0, 0, 0, 0.247059)
+
+[sub_resource type="LabelSettings" id="LabelSettings_npg7x"]
+font_size = 28
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_n5kl2"]
+font_color = Color(0.670588, 0.670588, 0.670588, 1)
+outline_size = 7
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sp6p"]
+bg_color = Color(0.490196, 0.458824, 0.352941, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.0705882, 0.0705882, 0.0705882, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_rx48o"]
+font_size = 14
+outline_size = 7
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6oqax"]
+line_spacing = 0.0
+font_size = 32
+font_color = Color(0.878431, 0.878431, 0.878431, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qf2l8"]
+line_spacing = -4.0
+font_size = 24
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_smuu2"]
+font_size = 24
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cjcmv"]
+line_spacing = -4.0
+font_size = 26
+font_color = Color(0.870588, 0.768627, 0.403922, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_lvrk4"]
+font_size = 32
+font_color = Color(1, 0.905882, 0.929412, 1)
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_b22ne"]
+font_size = 32
+font_color = Color(1, 0.905882, 0.929412, 1)
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6m3lg"]
+font_size = 32
+font_color = Color(1, 0.905882, 0.929412, 1)
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3pl6x"]
+font_size = 31
+font_color = Color(1, 0.905882, 0.929412, 1)
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qwafx"]
+font_size = 31
+font_color = Color(1, 0.905882, 0.929412, 1)
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_08ta1"]
+font_size = 31
+font_color = Color(1, 0.905882, 0.929412, 1)
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[node name="MainMenu" type="Control" groups=["main_menu"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_542sr")
+script = SubResource("GDScript_faevd")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_v10ox")
+}
+autoplay = "game_launch"
+
+[node name="TooltipAnims" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_nllus")
+}
+
+[node name="CharSelect" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_v10ox")
+}
+autoplay = "game_launch"
+
+[node name="button_click" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("1_t6kr6")
+volume_db = -20.0
+
+[node name="MainTheme" type="AudioStreamPlayer" parent="." groups=["music"]]
+stream = ExtResource("2_t2dnd")
+volume_db = -20.0
+
+[node name="Play_button" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("3_nunsr")
+volume_db = -15.0
+pitch_scale = 0.8
+
+[node name="ParallaxBackground2" type="ParallaxBackground" parent="."]
+follow_viewport_enabled = true
+script = SubResource("GDScript_k1aba")
+
+[node name="Layer1" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2(0.5, 0.5)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Layer1" groups=["paralax"]]
+position = Vector2(640, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("10_txiuw")
+region_rect = Rect2(0, 0, 2304, 1296)
+
+[node name="Layer3" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2(0.5, 0.5)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Layer3" groups=["paralax"]]
+position = Vector2(640, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("12_qejty")
+region_rect = Rect2(0, 0, 2304, 1296)
+
+[node name="Layer11" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2(0.6, 0.6)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Layer11" groups=["paralax"]]
+position = Vector2(640, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("20_ydcey")
+region_rect = Rect2(0, 0, 2304, 1296)
+
+[node name="Layer2" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2(0.8, 0.8)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Layer2" groups=["paralax"]]
+position = Vector2(640, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("11_c75r0")
+region_rect = Rect2(0, 0, 2304, 1296)
+
+[node name="Layer4" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Layer4" groups=["paralax"]]
+position = Vector2(640, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("13_8dldw")
+region_rect = Rect2(0, 0, 2304, 1296)
+
+[node name="Layer5" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2(1.1, 1.1)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Layer5" groups=["paralax"]]
+position = Vector2(640, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("14_4j871")
+region_rect = Rect2(0, 0, 2304, 1296)
+
+[node name="Layer6" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2(1.3, 1.3)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Layer6" groups=["paralax"]]
+position = Vector2(640, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("15_hqtd2")
+region_rect = Rect2(0, 0, 2304, 1296)
+
+[node name="Layer7" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2(1.5, 1.5)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Layer7" groups=["paralax"]]
+position = Vector2(640, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("16_1ysgf")
+region_rect = Rect2(0, 0, 2304, 1296)
+
+[node name="Layer8" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2(1.7, 1.7)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Layer8" groups=["paralax"]]
+position = Vector2(640, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("17_04li4")
+region_rect = Rect2(0, 0, 2304, 1296)
+
+[node name="Layer9" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2(1.8, 1.8)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Layer9" groups=["paralax"]]
+position = Vector2(640, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("18_uvsav")
+region_rect = Rect2(0, 0, 2304, 1296)
+
+[node name="Layer10" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2(2, 2)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Layer10" groups=["paralax"]]
+position = Vector2(640, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("19_piteo")
+region_rect = Rect2(0, 0, 2304, 1296)
+
+[node name="BGParallax" type="Panel" parent="ParallaxBackground2"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+offset_left = -3024.0
+offset_top = -2072.0
+offset_right = 4480.0
+offset_bottom = 2992.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_74ck3")
+
+[node name="Vignette" type="Panel" parent="."]
+material = SubResource("ShaderMaterial_sjfh8")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_luc5k")
+
+[node name="Logo" type="CenterContainer" parent="Logo"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -29.0
+offset_right = 20.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.85, 0.85)
+
+[node name="Sprite2D" type="Sprite2D" parent="Logo/Logo"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_8pr71")
+position = Vector2(16.1125, -144.492)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("11_2d2sq")
+
+[node name="shadow" type="Sprite2D" parent="Logo/Logo/Sprite2D"]
+show_behind_parent = true
+texture_filter = 2
+material = SubResource("ShaderMaterial_2q38a")
+position = Vector2(-0.000656128, 23.0997)
+scale = Vector2(1.01641, 1.00884)
+texture = ExtResource("11_pvxt3")
+
+[node name="DiscordButton" type="Button" parent="." groups=["button"]]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -88.0
+offset_right = 96.0
+offset_bottom = -8.0
+grow_vertical = 0
+theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxFlat_lxh7c")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_adl2o")
+theme_override_styles/hover = ExtResource("26_dllm4")
+theme_override_styles/pressed = ExtResource("9_6fn2f")
+theme_override_styles/normal = ExtResource("9_6fn2f")
+icon = ExtResource("35_746u7")
+expand_icon = true
+
+[node name="Text" type="Label" parent="DiscordButton"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 8.0
+offset_right = 376.0
+offset_bottom = 72.0
+text = "JOIN_DISCORD_BUTTON"
+label_settings = SubResource("LabelSettings_854pr")
+vertical_alignment = 1
+
+[node name="WishlistButton" type="Button" parent="." groups=["button"]]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -176.0
+offset_right = 96.0
+offset_bottom = -96.0
+grow_vertical = 0
+theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxFlat_lxh7c")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_adl2o")
+theme_override_styles/hover = ExtResource("26_dllm4")
+theme_override_styles/pressed = ExtResource("9_6fn2f")
+theme_override_styles/normal = ExtResource("9_6fn2f")
+icon = ExtResource("16_x0xd0")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Text" type="Label" parent="WishlistButton"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 8.0
+offset_right = 376.0
+offset_bottom = 72.0
+text = "WISHLIST_BUTTON"
+label_settings = SubResource("LabelSettings_854pr")
+vertical_alignment = 1
+
+[node name="Play" type="Button" parent="." groups=["button", "main_menu_button"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -136.0
+offset_top = 16.0
+offset_right = 136.0
+offset_bottom = 103.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(136, 48)
+theme_override_colors/font_hover_color = Color(0.682353, 1, 0.65098, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 48
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0lovg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_phhmx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3hxmx")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_es4ff")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_p8mwf")
+text = "PLAY_BUTTON"
+
+[node name="Options" type="Button" parent="." groups=["button", "main_menu_button"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = 104.0
+offset_right = 176.0
+offset_bottom = 171.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(184, 32)
+theme_override_colors/font_hover_color = Color(1, 0.992157, 0.454902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 48
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0lovg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_phhmx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_l1fa1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_es4ff")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_p8mwf")
+text = "OPTIONS_BUTTON"
+
+[node name="CreditsButton" type="Button" parent="." groups=["button", "main_menu_button"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = 184.0
+offset_right = 168.0
+offset_bottom = 251.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(168, 32)
+theme_override_colors/font_hover_color = Color(0.454174, 0.692651, 0.828265, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 48
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0lovg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_phhmx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3hxmx")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_es4ff")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_p8mwf")
+text = "CREDITS_BUTTON"
+
+[node name="ExitGame" type="Button" parent="." groups=["button", "main_menu_button"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = 264.0
+offset_right = 128.0
+offset_bottom = 331.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(128, 40)
+theme_override_colors/font_hover_color = Color(1, 0.470588, 0.454902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 48
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0lovg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_phhmx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3hxmx")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_es4ff")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_p8mwf")
+text = "EXIT_BUTTON"
+
+[node name="OptionsMenu" parent="." instance=ExtResource("8_eoubq")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
+[node name="CharacterSelect" type="Control" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BGBlack" type="Panel" parent="CharacterSelect"]
+layout_mode = 1
+offset_left = -3032.0
+offset_top = -2072.0
+offset_right = 3048.0
+offset_bottom = 2224.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rkbai")
+metadata/_edit_lock_ = true
+
+[node name="Panel" type="Panel" parent="CharacterSelect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -312.0
+offset_right = 376.0
+offset_bottom = 336.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ib358")
+
+[node name="selectcharacter" type="Label" parent="CharacterSelect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -312.0
+offset_right = 376.0
+offset_bottom = -240.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SELECT_HERO_TEXT"
+label_settings = SubResource("LabelSettings_0uvvc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Portraits" type="Panel" parent="CharacterSelect"]
+layout_mode = 0
+offset_left = -296.0
+offset_top = -240.0
+offset_right = 312.0
+offset_bottom = -96.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_x7flo")
+
+[node name="Alaric" type="Button" parent="CharacterSelect/Portraits" groups=["character_portraits"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.0
+offset_top = -52.0
+offset_right = -180.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(49, 56)
+theme_override_styles/focus = ExtResource("11_1dn6v")
+theme_override_styles/disabled = ExtResource("11_1dn6v")
+theme_override_styles/hover = ExtResource("10_teb2b")
+theme_override_styles/pressed = ExtResource("10_teb2b")
+theme_override_styles/normal = ExtResource("10_teb2b")
+toggle_mode = true
+
+[node name="Portrait" type="Sprite2D" parent="CharacterSelect/Portraits/Alaric"]
+position = Vector2(46, 54)
+scale = Vector2(4.75, 4.75)
+texture = ExtResource("12_xgn12")
+
+[node name="Elaine" type="Button" parent="CharacterSelect/Portraits" groups=["character_portraits"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -127.0
+offset_top = -53.0
+offset_right = -35.0
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(49, 56)
+theme_override_styles/focus = ExtResource("11_1dn6v")
+theme_override_styles/disabled = ExtResource("13_a38ww")
+theme_override_styles/hover = ExtResource("10_teb2b")
+theme_override_styles/pressed = ExtResource("10_teb2b")
+theme_override_styles/normal = ExtResource("10_teb2b")
+
+[node name="Portrait" type="Sprite2D" parent="CharacterSelect/Portraits/Elaine"]
+position = Vector2(46, 51)
+scale = Vector2(4.75, 4.75)
+texture = ExtResource("14_p6pr2")
+
+[node name="Baldwin" type="Button" parent="CharacterSelect/Portraits" groups=["character_portraits"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = -48.0
+offset_right = 116.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(49, 56)
+theme_override_styles/focus = ExtResource("11_1dn6v")
+theme_override_styles/disabled = ExtResource("13_a38ww")
+theme_override_styles/hover = ExtResource("10_teb2b")
+theme_override_styles/pressed = ExtResource("10_teb2b")
+theme_override_styles/normal = ExtResource("10_teb2b")
+
+[node name="Portrait" type="Sprite2D" parent="CharacterSelect/Portraits/Baldwin"]
+position = Vector2(45, 54)
+scale = Vector2(4.75, 4.75)
+texture = ExtResource("15_5fjnj")
+
+[node name="Jango" type="Button" parent="CharacterSelect/Portraits" groups=["character_portraits"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 176.0
+offset_top = -48.0
+offset_right = 265.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(49, 56)
+theme_override_styles/focus = ExtResource("11_1dn6v")
+theme_override_styles/disabled = ExtResource("13_a38ww")
+theme_override_styles/hover = ExtResource("10_teb2b")
+theme_override_styles/pressed = ExtResource("10_teb2b")
+theme_override_styles/normal = ExtResource("10_teb2b")
+
+[node name="Portrait" type="Sprite2D" parent="CharacterSelect/Portraits/Jango"]
+position = Vector2(45, 46)
+scale = Vector2(4.75, 4.75)
+texture = ExtResource("16_33g4x")
+
+[node name="unlockelaine" type="Panel" parent="CharacterSelect/Portraits"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 3.0
+offset_right = 288.0
+offset_bottom = 141.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5cfda")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterSelect/Portraits/unlockelaine"]
+position = Vector2(64, 28)
+scale = Vector2(3, 3)
+texture = ExtResource("19_4x8fj")
+
+[node name="unlockcondition" type="Label" parent="CharacterSelect/Portraits/unlockelaine"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 49.0
+offset_right = 128.0
+offset_bottom = 133.0
+text = "ELAINE_UNLOCK"
+label_settings = SubResource("LabelSettings_5ustb")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("36_6j1eh")
+_max_steps = 30
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 20
+_current_font_size = 20
+_last_size_state = 1
+
+[node name="unlockbaldwin" type="Panel" parent="CharacterSelect/Portraits"]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 3.0
+offset_right = 438.0
+offset_bottom = 141.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5cfda")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterSelect/Portraits/unlockbaldwin"]
+position = Vector2(64, 28)
+scale = Vector2(3, 3)
+texture = ExtResource("19_4x8fj")
+
+[node name="unlockcondition" type="Label" parent="CharacterSelect/Portraits/unlockbaldwin"]
+layout_mode = 0
+offset_top = 50.0
+offset_right = 128.0
+offset_bottom = 138.0
+text = "BALDWIN_UNLOCK"
+label_settings = SubResource("LabelSettings_wriyf")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("36_6j1eh")
+_max_steps = 30
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 20
+_current_font_size = 20
+_last_size_state = 1
+
+[node name="unlockjango" type="Panel" parent="CharacterSelect/Portraits"]
+layout_mode = 0
+offset_left = 461.0
+offset_top = 3.0
+offset_right = 589.0
+offset_bottom = 141.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5cfda")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterSelect/Portraits/unlockjango"]
+position = Vector2(64, 28)
+scale = Vector2(3, 3)
+texture = ExtResource("19_4x8fj")
+
+[node name="unlockcondition" type="Label" parent="CharacterSelect/Portraits/unlockjango"]
+layout_mode = 0
+offset_top = 50.0
+offset_right = 128.0
+offset_bottom = 138.0
+text = "JANGO_UNLOCK"
+label_settings = SubResource("LabelSettings_qkadl")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("36_6j1eh")
+_max_steps = 30
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 20
+_current_font_size = 20
+_last_size_state = 1
+
+[node name="CharacterPassives" type="Panel" parent="CharacterSelect" groups=["character_select"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 120.0
+offset_top = -60.0
+offset_right = 344.0
+offset_bottom = 196.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(218, 127)
+theme_override_styles/panel = ExtResource("10_teb2b")
+
+[node name="highlight" type="Panel" parent="CharacterSelect/CharacterPassives"]
+modulate = Color(1, 1, 1, 0.721569)
+layout_mode = 0
+offset_top = 16.0
+offset_right = 224.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_a0e3h")
+
+[node name="highlight2" type="Panel" parent="CharacterSelect/CharacterPassives"]
+visible = false
+modulate = Color(1, 1, 1, 0.721569)
+layout_mode = 0
+offset_top = 96.0
+offset_right = 224.0
+offset_bottom = 160.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_a0e3h")
+
+[node name="highlight3" type="Panel" parent="CharacterSelect/CharacterPassives"]
+visible = false
+modulate = Color(1, 1, 1, 0.721569)
+layout_mode = 0
+offset_top = 176.0
+offset_right = 224.0
+offset_bottom = 240.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_a0e3h")
+
+[node name="1" type="Sprite2D" parent="CharacterSelect/CharacterPassives" groups=["passives"]]
+position = Vector2(40, 48)
+scale = Vector2(4, 4)
+texture = ExtResource("23_mak45")
+
+[node name="perkname" type="Label" parent="CharacterSelect/CharacterPassives/1"]
+modulate = Color(0.917647, 0.921569, 0.921569, 1)
+anchors_preset = -1
+anchor_left = 0.0625
+anchor_top = 0.6
+anchor_right = 0.969
+anchor_bottom = 0.975
+offset_left = 7.125
+offset_top = -17.4
+offset_right = 154.434
+offset_bottom = 49.35
+scale = Vector2(0.25, 0.25)
+text = "Trophäenhändler"
+label_settings = SubResource("LabelSettings_icom4")
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="2" type="Sprite2D" parent="CharacterSelect/CharacterPassives" groups=["passives"]]
+position = Vector2(40, 128)
+scale = Vector2(4, 4)
+texture = ExtResource("24_yq5do")
+
+[node name="perkname" type="Label" parent="CharacterSelect/CharacterPassives/2"]
+modulate = Color(0.917647, 0.921569, 0.921569, 1)
+anchors_preset = -1
+anchor_left = 0.0625
+anchor_top = 0.6
+anchor_right = 0.969
+anchor_bottom = 0.975
+offset_left = 7.125
+offset_top = -17.4
+offset_right = 146.434
+offset_bottom = 49.35
+scale = Vector2(0.25, 0.25)
+text = "Fame and glory"
+label_settings = SubResource("LabelSettings_icom4")
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="3" type="Sprite2D" parent="CharacterSelect/CharacterPassives" groups=["passives"]]
+position = Vector2(40, 208)
+scale = Vector2(4, 4)
+texture = ExtResource("36_uo5l6")
+
+[node name="perkname" type="Label" parent="CharacterSelect/CharacterPassives/3"]
+modulate = Color(0.917647, 0.921569, 0.921569, 1)
+anchors_preset = -1
+anchor_left = 0.0625
+anchor_top = 0.6
+anchor_right = 0.969
+anchor_bottom = 0.975
+offset_left = 7.125
+offset_top = -17.4
+offset_right = 146.434
+offset_bottom = 49.35
+scale = Vector2(0.25, 0.25)
+text = "Fame and glory"
+label_settings = SubResource("LabelSettings_icom4")
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="unlock2" type="Panel" parent="CharacterSelect/CharacterPassives"]
+layout_mode = 0
+offset_top = 96.0
+offset_right = 224.0
+offset_bottom = 162.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lmke0")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterSelect/CharacterPassives/unlock2"]
+position = Vector2(112, 20)
+scale = Vector2(3, 3)
+texture = ExtResource("19_4x8fj")
+
+[node name="unlockat4" type="Label" parent="CharacterSelect/CharacterPassives/unlock2"]
+layout_mode = 0
+offset_top = 36.0
+offset_right = 224.0
+offset_bottom = 68.0
+text = "UNLOCK_4_TEXT"
+label_settings = SubResource("LabelSettings_n368h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="unlock3" type="Panel" parent="CharacterSelect/CharacterPassives"]
+layout_mode = 0
+offset_top = 176.0
+offset_right = 224.0
+offset_bottom = 242.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lmke0")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterSelect/CharacterPassives/unlock3"]
+position = Vector2(112, 20)
+scale = Vector2(3, 3)
+texture = ExtResource("19_4x8fj")
+
+[node name="unlockat8" type="Label" parent="CharacterSelect/CharacterPassives/unlock3"]
+layout_mode = 0
+offset_top = 36.0
+offset_right = 224.0
+offset_bottom = 68.0
+text = "UNLOCK_8_TEXT"
+label_settings = SubResource("LabelSettings_n368h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeroCard" type="Panel" parent="CharacterSelect" groups=["character_select"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -326.0
+offset_top = -68.0
+offset_right = 106.0
+offset_bottom = 204.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(218, 127)
+theme_override_styles/panel = ExtResource("10_teb2b")
+
+[node name="Portrait" type="Sprite2D" parent="CharacterSelect/HeroCard"]
+position = Vector2(67, 72)
+scale = Vector2(4.75, 4.75)
+texture = ExtResource("12_xgn12")
+
+[node name="Name" type="Label" parent="CharacterSelect/HeroCard"]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 12.0
+offset_right = 278.0
+offset_bottom = 70.0
+text = "Alaric"
+label_settings = SubResource("LabelSettings_srveu")
+
+[node name="Subname" type="Label" parent="CharacterSelect/HeroCard/Name"]
+layout_mode = 0
+offset_top = 51.0
+offset_right = 152.0
+offset_bottom = 77.0
+text = "CHARACTER_SUBTITLE"
+label_settings = SubResource("LabelSettings_37ily")
+
+[node name="HP" type="Sprite2D" parent="CharacterSelect/HeroCard"]
+position = Vector2(330.889, 72.8889)
+scale = Vector2(4.64198, 4.64198)
+texture = ExtResource("17_a667s")
+
+[node name="HPvalue" type="Label" parent="CharacterSelect/HeroCard"]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 65.5501
+offset_right = 363.0
+offset_bottom = 107.55
+text = "65"
+label_settings = SubResource("LabelSettings_rrb7a")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mana" type="Sprite2D" parent="CharacterSelect/HeroCard"]
+position = Vector2(394.889, 72.8889)
+scale = Vector2(4.64198, 4.64198)
+texture = ExtResource("18_p2hcs")
+
+[node name="Manavalue" type="Label" parent="CharacterSelect/HeroCard"]
+layout_mode = 0
+offset_left = 394.0
+offset_top = 68.0
+offset_right = 423.0
+offset_bottom = 110.0
+text = "25"
+label_settings = SubResource("LabelSettings_77634")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="XPBar" type="TextureProgressBar" parent="CharacterSelect/HeroCard"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 254.0
+offset_right = 157.0
+offset_bottom = 260.0
+scale = Vector2(3, 3)
+max_value = 2000.0
+value = 2000.0
+texture_under = ExtResource("19_ynlwf")
+texture_progress = ExtResource("20_yyyu6")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterSelect/HeroCard/XPBar"]
+position = Vector2(-3.83334, 3)
+scale = Vector2(1.02778, 1)
+texture = ExtResource("28_va2bt")
+
+[node name="value" type="Label" parent="CharacterSelect/HeroCard/XPBar"]
+layout_mode = 0
+offset_left = -10.3333
+offset_top = -4.33333
+offset_right = 52.6667
+offset_bottom = 63.6667
+scale = Vector2(0.2, 0.2)
+text = "5"
+label_settings = SubResource("LabelSettings_8tliq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Symbols" type="Panel" parent="CharacterSelect/HeroCard"]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 108.0
+offset_right = 387.0
+offset_bottom = 140.0
+mouse_filter = 2
+
+[node name="Alaricsword" parent="CharacterSelect/HeroCard/Symbols" instance=ExtResource("19_akb8p")]
+offset_left = 29.0
+offset_top = 16.0
+offset_right = 29.0
+offset_bottom = 16.0
+
+[node name="SmallBuckler" parent="CharacterSelect/HeroCard/Symbols" instance=ExtResource("20_mttq5")]
+offset_left = 173.0
+offset_top = 16.0
+offset_right = 173.0
+offset_bottom = 16.0
+
+[node name="whitebread" parent="CharacterSelect/HeroCard/Symbols" instance=ExtResource("21_r0623")]
+offset_left = 221.0
+offset_top = 16.0
+offset_right = 221.0
+offset_bottom = 16.0
+
+[node name="manaring" parent="CharacterSelect/HeroCard/Symbols" instance=ExtResource("22_da6hm")]
+offset_left = 125.0
+offset_top = 16.0
+offset_right = 125.0
+offset_bottom = 16.0
+
+[node name="ApprenticeStaff" parent="CharacterSelect/HeroCard/Symbols" instance=ExtResource("23_hgy0h")]
+offset_left = 77.0
+offset_top = 16.0
+offset_right = 77.0
+offset_bottom = 16.0
+
+[node name="MainPerk" type="Panel" parent="CharacterSelect/HeroCard"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 148.0
+offset_right = 413.0
+offset_bottom = 248.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fvxs8")
+
+[node name="Name1" type="Label" parent="CharacterSelect/HeroCard/MainPerk"]
+modulate = Color(1, 0.372549, 0.435294, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0625
+anchor_top = 0.6
+anchor_right = 0.969
+anchor_bottom = 0.975
+offset_left = 21.0
+offset_top = -59.0
+offset_right = 10.904
+offset_bottom = -51.5
+text = "Łaska Boża
+"
+label_settings = SubResource("LabelSettings_bhg46")
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Desc1" type="Label" parent="CharacterSelect/HeroCard/MainPerk"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0625
+anchor_top = 0.6
+anchor_right = 0.969
+anchor_bottom = 0.975
+offset_left = -17.4375
+offset_top = -19.0
+offset_right = 9.121
+offset_bottom = -0.5
+text = "Восстанавливайте 10% здоровья после каждого боя, если здоровье уже полное, вместо этого получите 3 максимального здоровья.
+"
+label_settings = SubResource("LabelSettings_yim0n")
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_direction = 1
+script = ExtResource("36_6j1eh")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 16
+_current_font_size = 16
+_last_size_state = 1
+
+[node name="passive1" type="Sprite2D" parent="CharacterSelect/HeroCard/MainPerk"]
+position = Vector2(24, 24)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("24_yq5do")
+
+[node name="Confirm" type="Button" parent="CharacterSelect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 80.0
+offset_top = 232.0
+offset_right = 344.0
+offset_bottom = 304.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxFlat_kyjtw")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_di6ji")
+theme_override_styles/hover = ExtResource("26_dllm4")
+theme_override_styles/pressed = ExtResource("9_6fn2f")
+theme_override_styles/normal = ExtResource("9_6fn2f")
+text = "CONFIRM_BUTTON"
+
+[node name="Closebutton" type="Button" parent="CharacterSelect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 320.0
+offset_top = -328.0
+offset_right = 376.0
+offset_bottom = -267.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(28, 31)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 24
+theme_override_font_sizes/font_size = 64
+theme_override_styles/focus = SubResource("StyleBoxEmpty_emxno")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_vfm3i")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_i2ngm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ub18n")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_8xgpe")
+text = "X"
+
+[node name="Difficulty" type="Panel" parent="CharacterSelect"]
+layout_mode = 0
+offset_left = -328.0
+offset_top = 240.0
+offset_right = 56.0
+offset_bottom = 304.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qhp6s")
+
+[node name="GridContainer" type="GridContainer" parent="CharacterSelect/Difficulty"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 32.0
+offset_right = 142.0
+offset_bottom = 32.0
+scale = Vector2(3, 3)
+theme_override_constants/h_separation = 11
+theme_override_constants/v_separation = 3
+columns = 5
+
+[node name="1" type="Sprite2D" parent="CharacterSelect/Difficulty/GridContainer" groups=["gamblercurse"]]
+position = Vector2(17.6667, 0)
+texture = ExtResource("39_eq7on")
+
+[node name="Lock" type="Sprite2D" parent="CharacterSelect/Difficulty/GridContainer/1"]
+visible = false
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("19_4x8fj")
+
+[node name="Panel" type="Panel" parent="CharacterSelect/Difficulty/GridContainer/1/Lock"]
+show_behind_parent = true
+offset_left = -6.0
+offset_top = -5.0
+offset_right = 6.0
+offset_bottom = 5.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_p3075")
+
+[node name="highlight" type="Panel" parent="CharacterSelect/Difficulty/GridContainer/1" groups=["curse_highlight"]]
+visible = false
+show_behind_parent = true
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_omjsd")
+
+[node name="2" type="Sprite2D" parent="CharacterSelect/Difficulty/GridContainer" groups=["gamblercurse"]]
+position = Vector2(39, 0)
+texture = ExtResource("38_dn0q6")
+
+[node name="Lock" type="Sprite2D" parent="CharacterSelect/Difficulty/GridContainer/2"]
+visible = false
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("19_4x8fj")
+
+[node name="Panel" type="Panel" parent="CharacterSelect/Difficulty/GridContainer/2/Lock"]
+show_behind_parent = true
+offset_left = -6.0
+offset_top = -5.0
+offset_right = 6.0
+offset_bottom = 5.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_p3075")
+
+[node name="highlight" type="Panel" parent="CharacterSelect/Difficulty/GridContainer/2" groups=["curse_highlight"]]
+visible = false
+show_behind_parent = true
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_omjsd")
+
+[node name="3" type="Sprite2D" parent="CharacterSelect/Difficulty/GridContainer" groups=["gamblercurse"]]
+position = Vector2(60.3333, 0)
+texture = ExtResource("37_fnqoe")
+
+[node name="Lock" type="Sprite2D" parent="CharacterSelect/Difficulty/GridContainer/3"]
+visible = false
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("19_4x8fj")
+
+[node name="Panel" type="Panel" parent="CharacterSelect/Difficulty/GridContainer/3/Lock"]
+show_behind_parent = true
+offset_left = -6.0
+offset_top = -5.0
+offset_right = 6.0
+offset_bottom = 5.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_p3075")
+
+[node name="highlight" type="Panel" parent="CharacterSelect/Difficulty/GridContainer/3" groups=["curse_highlight"]]
+visible = false
+show_behind_parent = true
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_omjsd")
+
+[node name="4" type="Sprite2D" parent="CharacterSelect/Difficulty/GridContainer" groups=["gamblercurse"]]
+position = Vector2(81.6666, 0)
+texture = ExtResource("40_r7kg7")
+
+[node name="Lock" type="Sprite2D" parent="CharacterSelect/Difficulty/GridContainer/4"]
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("19_4x8fj")
+
+[node name="Panel" type="Panel" parent="CharacterSelect/Difficulty/GridContainer/4/Lock"]
+show_behind_parent = true
+offset_left = -6.0
+offset_top = -5.0
+offset_right = 6.0
+offset_bottom = 5.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_p3075")
+
+[node name="highlight" type="Panel" parent="CharacterSelect/Difficulty/GridContainer/4" groups=["curse_highlight"]]
+visible = false
+show_behind_parent = true
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_omjsd")
+
+[node name="5" type="Sprite2D" parent="CharacterSelect/Difficulty/GridContainer" groups=["gamblercurse"]]
+position = Vector2(103, 0)
+texture = ExtResource("41_sim3x")
+
+[node name="Lock" type="Sprite2D" parent="CharacterSelect/Difficulty/GridContainer/5"]
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("19_4x8fj")
+
+[node name="Panel" type="Panel" parent="CharacterSelect/Difficulty/GridContainer/5/Lock"]
+show_behind_parent = true
+offset_left = -6.0
+offset_top = -5.0
+offset_right = 6.0
+offset_bottom = 5.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_p3075")
+
+[node name="highlight" type="Panel" parent="CharacterSelect/Difficulty/GridContainer/5" groups=["curse_highlight"]]
+visible = false
+show_behind_parent = true
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_omjsd")
+
+[node name="clear" type="Sprite2D" parent="CharacterSelect/Difficulty/GridContainer" groups=["curseclear"]]
+position = Vector2(-2.33334, 0)
+texture = ExtResource("42_jcpk2")
+
+[node name="GamblerText" type="Label" parent="CharacterSelect/Difficulty"]
+layout_mode = 0
+offset_top = -32.0
+offset_right = 384.0
+offset_bottom = 10.0
+text = "GAMBLER_CURSE_TEXT"
+label_settings = SubResource("LabelSettings_icgka")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Adventure_Guide" parent="." instance=ExtResource("53_nwtes")]
+visible = false
+layout_mode = 1
+
+[node name="Tooltip" type="Button" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.819608)
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -808.0
+offset_right = -712.0
+offset_bottom = -543.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(123, 120)
+theme_override_constants/outline_size = 0
+theme_override_styles/focus = ExtResource("9_6fn2f")
+theme_override_styles/hover = ExtResource("26_dllm4")
+theme_override_styles/pressed = ExtResource("9_6fn2f")
+theme_override_styles/normal = ExtResource("9_6fn2f")
+
+[node name="Sprite2D" type="Sprite2D" parent="Tooltip"]
+position = Vector2(124, 103)
+scale = Vector2(5, 5)
+texture = ExtResource("27_a4vct")
+
+[node name="Name" type="Label" parent="Tooltip"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 243.0
+offset_bottom = 42.0
+text = "Swogrdy"
+label_settings = SubResource("LabelSettings_npg7x")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("36_6j1eh")
+_max_steps = 8
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 28
+_current_font_size = 28
+_last_size_state = 1
+
+[node name="Rarity" type="Label" parent="Tooltip"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 37.0
+offset_right = 245.0
+offset_bottom = 63.0
+text = "Common"
+label_settings = SubResource("LabelSettings_n5kl2")
+horizontal_alignment = 1
+
+[node name="Descborder" type="Panel" parent="Tooltip"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 181.0
+offset_right = 240.0
+offset_bottom = 257.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8sp6p")
+
+[node name="Desc" type="Label" parent="Tooltip"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0483871
+anchor_top = 0.69434
+anchor_right = 0.343093
+anchor_bottom = 0.785298
+offset_right = 150.913
+offset_bottom = 44.8961
+text = "+3 armor for each space below, +5 damage to adjacent magic weapons ffsdfsfsfsfsfsfsfdfsfgdfsdfsdfsdf"
+label_settings = SubResource("LabelSettings_rx48o")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("36_6j1eh")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 14
+_current_font_size = 14
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Value" type="Label" parent="Tooltip"]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 138.0
+offset_right = 162.0
+offset_bottom = 183.0
+theme_override_font_sizes/font_size = 24
+text = "13"
+label_settings = SubResource("LabelSettings_6oqax")
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Tooltip/Value"]
+position = Vector2(-20, 24)
+scale = Vector2(2, 2)
+texture = ExtResource("28_nic60")
+
+[node name="StatusTooltip" type="Panel" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.784314)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1008.0
+offset_top = -1024.0
+offset_right = -706.0
+offset_bottom = -883.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(151, 71)
+theme_override_styles/panel = ExtResource("9_6fn2f")
+
+[node name="Name" type="Label" parent="StatusTooltip"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 299.0
+offset_bottom = 44.0
+text = "刃直海角骨入"
+label_settings = SubResource("LabelSettings_qf2l8")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="StatusTooltip"]
+position = Vector2(151, 56)
+scale = Vector2(2.7, 2.453)
+texture = ExtResource("32_xyk1b")
+
+[node name="Desc" type="Label" parent="StatusTooltip"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0198676
+anchor_top = 0.510638
+anchor_right = 0.967136
+anchor_bottom = 0.930709
+offset_right = 196.925
+offset_bottom = 48.77
+scale = Vector2(0.6, 0.6)
+text = "Status description that shx djfd jkk jksj lsdlsdlkslines pt ,sunr sdfsd sd fsdf s dfsdf sfd sdfsdfg sdg fsdf sdf fsd fs sd sdf  sd sdf"
+label_settings = SubResource("LabelSettings_smuu2")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("36_6j1eh")
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 24
+_current_font_size = 24
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GamblerTooltip0" type="Panel" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.784314)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2656.0
+offset_top = -1288.0
+offset_right = -2354.0
+offset_bottom = -1128.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(156, 124)
+theme_override_styles/panel = ExtResource("9_6fn2f")
+
+[node name="Name" type="Label" parent="GamblerTooltip0"]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 304.0
+offset_bottom = 53.0
+text = "Gambler's Curse 1"
+label_settings = SubResource("LabelSettings_cjcmv")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="GamblerTooltip0"]
+position = Vector2(152, 72)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("39_eq7on")
+
+[node name="Desc" type="Label" parent="GamblerTooltip0"]
+layout_mode = 2
+anchor_left = 0.026
+anchor_top = 0.6
+anchor_right = 0.974
+anchor_bottom = 0.967
+offset_left = 0.148
+offset_right = 190.852
+offset_bottom = 39.28
+scale = Vector2(0.6, 0.6)
+text = "- Regular enemies and elites have 20% more health"
+label_settings = SubResource("LabelSettings_lvrk4")
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("36_6j1eh")
+_max_steps = 16
+_size_per_step = 1
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 32
+_current_font_size = 32
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GamblerTooltip1" type="Panel" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.784314)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2344.0
+offset_top = -1328.0
+offset_right = -2042.0
+offset_bottom = -1168.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(156, 124)
+theme_override_styles/panel = ExtResource("9_6fn2f")
+
+[node name="Name" type="Label" parent="GamblerTooltip1"]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 304.0
+offset_bottom = 53.0
+text = "Gambler's Curse 1"
+label_settings = SubResource("LabelSettings_cjcmv")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="GamblerTooltip1"]
+position = Vector2(152, 72)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("39_eq7on")
+
+[node name="Desc" type="Label" parent="GamblerTooltip1"]
+layout_mode = 2
+anchor_left = 0.026
+anchor_top = 0.6
+anchor_right = 0.974
+anchor_bottom = 0.967
+offset_left = 0.148
+offset_right = 190.852
+offset_bottom = 39.28
+scale = Vector2(0.6, 0.6)
+text = "- Regular enemies and elites have 20% more health"
+label_settings = SubResource("LabelSettings_b22ne")
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("36_6j1eh")
+_max_steps = 16
+_size_per_step = 1
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 32
+_current_font_size = 32
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GamblerTooltip2" type="Panel" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.784314)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2032.0
+offset_top = -1328.0
+offset_right = -1730.0
+offset_bottom = -1112.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(156, 124)
+theme_override_styles/panel = ExtResource("9_6fn2f")
+
+[node name="Name" type="Label" parent="GamblerTooltip2"]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 304.0
+offset_bottom = 53.0
+text = "Gambler's Curse 2"
+label_settings = SubResource("LabelSettings_cjcmv")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="GamblerTooltip2"]
+position = Vector2(152, 72)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("38_dn0q6")
+
+[node name="Desc" type="Label" parent="GamblerTooltip2"]
+layout_mode = 2
+anchor_left = 0.026
+anchor_top = 0.0272593
+anchor_right = 1.0
+anchor_bottom = 0.338185
+offset_left = 0.148
+offset_top = 88.112
+offset_right = 183.0
+offset_bottom = 209.952
+scale = Vector2(0.6, 0.6)
+text = "- Regular enemies and elites have 20% more health
+- Regular enemies start the combat with 2 rage"
+label_settings = SubResource("LabelSettings_6m3lg")
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("36_6j1eh")
+_max_steps = 16
+_size_per_step = 1
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 32
+_current_font_size = 32
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GamblerTooltip3" type="Panel" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.784314)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1712.0
+offset_top = -1328.0
+offset_right = -1410.0
+offset_bottom = -1056.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(156, 124)
+theme_override_styles/panel = ExtResource("9_6fn2f")
+
+[node name="Name" type="Label" parent="GamblerTooltip3"]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 304.0
+offset_bottom = 53.0
+text = "Gambler's Curse 3"
+label_settings = SubResource("LabelSettings_cjcmv")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="GamblerTooltip3"]
+position = Vector2(152, 72)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("37_fnqoe")
+
+[node name="Desc" type="Label" parent="GamblerTooltip3"]
+layout_mode = 2
+anchor_left = 0.026
+anchor_top = 0.029
+anchor_right = 1.0
+anchor_bottom = 0.610471
+offset_left = 0.148
+offset_top = 88.112
+offset_right = 183.0
+offset_bottom = 209.952
+scale = Vector2(0.6, 0.6)
+text = "- Regular enemies and elites have 20% more health
+- Regular enemies start the combat with 2 rage
+- Health and mana do not regenerate between stages"
+label_settings = SubResource("LabelSettings_3pl6x")
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("36_6j1eh")
+_max_steps = 16
+_size_per_step = 1
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 31
+_current_font_size = 31
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GamblerTooltip4" type="Panel" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.784314)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1384.0
+offset_top = -1392.0
+offset_right = -1082.0
+offset_bottom = -1064.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(156, 124)
+theme_override_styles/panel = ExtResource("9_6fn2f")
+
+[node name="Name" type="Label" parent="GamblerTooltip4"]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 304.0
+offset_bottom = 53.0
+text = "Gambler's Curse 4"
+label_settings = SubResource("LabelSettings_cjcmv")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="GamblerTooltip4"]
+position = Vector2(152, 72)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("40_r7kg7")
+
+[node name="Desc" type="Label" parent="GamblerTooltip4"]
+layout_mode = 2
+anchor_left = 0.026
+anchor_top = 0.0301463
+anchor_right = 1.0
+anchor_bottom = 0.795878
+offset_left = 0.148
+offset_top = 88.112
+offset_right = 183.0
+offset_bottom = 209.952
+scale = Vector2(0.6, 0.6)
+text = "- Regular enemies and elites have 20% more health
+- Regular enemies start the combat with 2 rage
+- Health and mana do not regenerate between stages
+- Gold gained from all sources is reduced by 30%"
+label_settings = SubResource("LabelSettings_qwafx")
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("36_6j1eh")
+_max_steps = 16
+_size_per_step = 1
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 31
+_current_font_size = 31
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GamblerTooltip5" type="Panel" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.784314)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1056.0
+offset_top = -1424.0
+offset_right = -754.0
+offset_bottom = -1064.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(156, 124)
+theme_override_styles/panel = ExtResource("9_6fn2f")
+
+[node name="Name" type="Label" parent="GamblerTooltip5"]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 304.0
+offset_bottom = 53.0
+text = "Gambler's Curse 5"
+label_settings = SubResource("LabelSettings_cjcmv")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="GamblerTooltip5"]
+position = Vector2(152, 72)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("41_sim3x")
+
+[node name="Desc" type="Label" parent="GamblerTooltip5"]
+layout_mode = 2
+anchor_left = 0.026
+anchor_top = 0.0330222
+anchor_right = 1.0
+anchor_bottom = 0.861244
+offset_left = 0.148
+offset_top = 88.112
+offset_right = 183.0
+offset_bottom = 209.952
+scale = Vector2(0.6, 0.6)
+text = "- Regular enemies and elites have 20% more health
+- Regular enemies start the combat with 2 rage
+- Health and mana do not regenerate between stages
+- Gold gained from all sources is reduced by 30%
+- All Boss fights are more difficult "
+label_settings = SubResource("LabelSettings_08ta1")
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("36_6j1eh")
+_max_steps = 16
+_size_per_step = 1
+_size_just_modified_by_autosizer = false
+_set_defaults = true
+_base_font_size = 31
+_current_font_size = 31
+_last_size_state = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="DEBUG" parent="." instance=ExtResource("34_oqr58")]
+visible = false
+layout_mode = 1
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Credits" parent="." instance=ExtResource("17_wo5m5")]
+visible = false
+layout_mode = 1
+
+[node name="BGBlack" type="Panel" parent="."]
+visible = false
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = -3024.0
+offset_top = -2072.0
+offset_right = 4480.0
+offset_bottom = 2992.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_74ck3")
+
+[connection signal="pressed" from="DiscordButton" to="." method="_on_discord_button_pressed"]
+[connection signal="pressed" from="WishlistButton" to="." method="_on_wishlist_button_pressed"]
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="ExitGame" to="." method="_on_exit_game_pressed"]
+[connection signal="pressed" from="CharacterSelect/Portraits/Alaric" to="." method="_on_alaric_pressed"]
+[connection signal="pressed" from="CharacterSelect/Portraits/Elaine" to="." method="_on_elaine_pressed"]
+[connection signal="pressed" from="CharacterSelect/Portraits/Baldwin" to="." method="_on_baldwin_pressed"]
+[connection signal="pressed" from="CharacterSelect/Portraits/Jango" to="." method="_on_jango_pressed"]
+[connection signal="pressed" from="CharacterSelect/Confirm" to="." method="_on_confirm_pressed"]
+[connection signal="pressed" from="CharacterSelect/Closebutton" to="." method="_on_closebutton_pressed"]
+[connection signal="visibility_changed" from="Tooltip" to="." method="_on_tooltip_visibility_changed"]
+[connection signal="visibility_changed" from="StatusTooltip" to="." method="_on_status_tooltip_visibility_changed"]
+[connection signal="visibility_changed" from="GamblerTooltip0" to="." method="_on_gambler_tooltip_0_visibility_changed"]
+[connection signal="visibility_changed" from="GamblerTooltip1" to="." method="_on_gambler_tooltip_1_visibility_changed"]
+[connection signal="visibility_changed" from="GamblerTooltip2" to="." method="_on_gambler_tooltip_2_visibility_changed"]
+[connection signal="visibility_changed" from="GamblerTooltip3" to="." method="_on_gambler_tooltip_3_visibility_changed"]
+[connection signal="visibility_changed" from="GamblerTooltip4" to="." method="_on_gambler_tooltip_4_visibility_changed"]
+[connection signal="visibility_changed" from="GamblerTooltip5" to="." method="_on_gambler_tooltip_5_visibility_changed"]

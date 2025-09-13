@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://bf43pjdab7hxq"]
+
+[ext_resource type="Texture2D" uid="uid://dx28ybmjhmsh1" path="res://Textures/symbols_textures/cursedwand.png" id="1_fybqi"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"CURSED_WAND_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 6
+var desc = tr(\"CURSED_WAND_DESC\")
+var calc_priority = 38
+var weapon_type = \"Magic\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var mana_cost = 5
+
+func calculate():
+	var debuffs_name_array:Array = []
+	for status in Globals.all_debuffs:
+		debuffs_name_array.append(status.get(\"status_name\"))
+		
+	if Globals.game.current_mana >= mana_cost:
+		for status in Globals.game.get(\"statuses_enemy\").get_children():
+			if status.get(\"status_name\") in debuffs_name_array:
+				status.set(\"status_count\", status.get(\"status_count\") + 2)
+		calc_anim()
+		Globals.game.set(\"current_mana\", int(Globals.game.current_mana - mana_cost))
+		return value + modifier
+	else:
+		no_mana_anim()
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func no_mana_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	tween.chain().tween_property(self, \"rotation_degrees\", -10, 0.05)
+	tween.chain().tween_property(self, \"rotation_degrees\", 20, 0.1)
+	tween.chain().tween_property(self, \"rotation_degrees\", 0, 0.1)
+"
+
+[node name="CursedWand" type="Control" groups=["magic", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_fybqi")

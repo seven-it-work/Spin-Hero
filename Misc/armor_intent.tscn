@@ -1,0 +1,57 @@
+[gd_scene load_steps=4 format=3 uid="uid://bk76hrmwl65i6"]
+
+[ext_resource type="Texture2D" uid="uid://bdb0pmxqv23e8" path="res://Textures/status_textures/armoricon.png" id="1_mg3dc"]
+
+[sub_resource type="GDScript" id="GDScript_u2t3j"]
+script/source = "extends Control
+var value = 10
+
+func _process(_delta):
+	$IntentText.text = str(value)
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jf4u6"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.270588)
+shadow_size = 2
+
+[node name="ArmorIntent" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 6
+script = SubResource("GDScript_u2t3j")
+
+[node name="Image" type="Sprite2D" parent="."]
+z_as_relative = false
+texture = ExtResource("1_mg3dc")
+
+[node name="IntentText" type="Label" parent="."]
+layout_mode = 0
+offset_left = -16.0
+offset_top = -2.74286
+offset_right = 48.0
+offset_bottom = 58.2571
+scale = Vector2(0.3, 0.3)
+theme_override_colors/font_color = Color(0.803922, 0.796078, 0.780392, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 35
+text = "99
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="shadow" type="Panel" parent="."]
+show_behind_parent = true
+layout_mode = 0
+offset_left = -10.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 10.0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_styles/panel = SubResource("StyleBoxFlat_jf4u6")

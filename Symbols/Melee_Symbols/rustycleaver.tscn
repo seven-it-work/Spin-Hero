@@ -1,0 +1,77 @@
+[gd_scene load_steps=3 format=3 uid="uid://222rx1oh6ftb"]
+
+[ext_resource type="Texture2D" uid="uid://cv1yeu35es8o0" path="res://Textures/symbols_textures/rustycleaver.png" id="1_5dcc1"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"RUSTY_CLEAVER_NAME\")
+var rarity = tr(\"UNCOMMON_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 20
+var desc = tr(\"RUSTY_CLEAVER_DESC\")
+var calc_priority = 15
+var weapon_type = \"Melee\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var max_durability = value
+var durability_loss = 1
+var first_spin = true
+@onready var counter = get_node(\"Sprite2D/Counter\")
+
+func _process(_delta):
+	if max_durability != value:
+		counter.visible = true
+		counter.text = str(-(max_durability - value))
+	if max_durability == value:
+		counter.visible = false
+		
+	if value < 0:
+		value = 0
+		
+func calculate():
+	if value + modifier > 0:
+		if first_spin == false and value > 0: value -= durability_loss
+		first_spin = false
+		calc_anim()
+		return value + modifier
+	if value + modifier <= 0:
+		return 0
+		
+	
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func destroy_by_symbol():
+	Globals.game.destroy_symbol(self)
+	
+"
+
+[node name="RustyCleaver" type="Control" groups=["junk", "melee", "rusty", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_5dcc1")
+
+[node name="Counter" type="Label" parent="Sprite2D"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -6.8
+offset_top = -5.6
+offset_right = 8.2
+offset_bottom = 12.4
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.596078, 0.227451, 0.243137, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "-14"

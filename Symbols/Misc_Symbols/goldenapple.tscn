@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgi5cpgrgrkd"]
+
+[ext_resource type="Texture2D" uid="uid://b3fwej5453ba0" path="res://Textures/symbols_textures/goldenapple.png" id="1_ji02h"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"GOLDEN_APPLE_NAME\")
+var rarity = tr(\"EPIC_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var uses = 1
+var desc = tr(\"GOLDEN_APPLE_DESC\")
+var effect_priority = 2
+var weapon_type = \"Misc\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+	
+func effect():
+	if Globals.game.get(\"current_health\") < Globals.game.get(\"max_health\")*0.3:
+		Globals.game.set(\"current_health\", Globals.game.get(\"max_health\"))
+		Globals.game.add_status_player(tr(\"POWER_NAME\"), 5)
+		Globals.game.destroy_symbol(self)
+	
+	
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func full_hp_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	tween.chain().tween_property(self, \"rotation_degrees\", -5, 0.05)
+	tween.chain().tween_property(self, \"rotation_degrees\", 10, 0.1)
+	tween.chain().tween_property(self, \"rotation_degrees\", 0, 0.1)
+"
+
+[node name="goldenapple" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_ji02h")

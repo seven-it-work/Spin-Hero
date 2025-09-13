@@ -1,0 +1,268 @@
+[gd_scene load_steps=29 format=3 uid="uid://dcjaaqj5ausii"]
+
+[ext_resource type="Texture2D" uid="uid://c4jn2tdkh1pbt" path="res://Textures/enemies_textures/Stage 5/Elder Dragon Blue Sprite Sheet.png" id="1_51o2s"]
+[ext_resource type="AudioStream" uid="uid://dy8sryjqmvarg" path="res://Sounds/EnemiesSFX/enemy_attack_1.mp3" id="2_87y3e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_llskt"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(0, 192, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htgpp"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(192, 192, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eblyn"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(384, 192, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5rj0"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(576, 192, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbfck"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(768, 192, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2na7"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(960, 192, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mns2"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(1152, 192, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkp5j"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(1344, 192, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bj3qe"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(0, 672, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88nsm"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(192, 672, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rm0v"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(384, 672, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seke8"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(576, 672, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icx4c"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(768, 672, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_usm2s"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(960, 672, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5fr0o"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(1152, 672, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vvj4u"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(1344, 672, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mb7dv"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(0, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_asr7w"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(192, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68a6w"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(384, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5umgl"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(576, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvc7v"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(768, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gas0p"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(960, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51xw2"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(1152, 0, 192, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hodk"]
+atlas = ExtResource("1_51o2s")
+region = Rect2(1344, 0, 192, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7eq35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_llskt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htgpp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eblyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5rj0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbfck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2na7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2mns2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkp5j")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bj3qe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_88nsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rm0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_seke8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_icx4c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_usm2s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5fr0o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vvj4u")
+}],
+"loop": false,
+"name": &"Die",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mb7dv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_asr7w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68a6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5umgl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvc7v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gas0p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51xw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hodk")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 8.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_oyqyt"]
+script/source = "extends AnimatedSprite2D
+var enemy_name:String = tr(\"BLUE_DRAGON_BOSS_NAME\")
+var max_health:int = 7777
+var current_health:int = max_health
+var intent_pos_y = 50
+
+var attacking = true
+var base_damage:int = 100
+var damage:int = base_damage
+
+var blocking = true
+var base_armor_gain = 80
+var armor = 0
+
+var buffing = false
+var buff_type = tr(\"RAGE_NAME\")
+var buff_amount = 5
+var buff = 1
+
+var debuffing = false
+var debuff_type = tr(\"FRAIL_NAME\")
+var debuff_amount = 5
+var debuff = 1
+
+var attack_pattern = 0
+
+func _process(_delta):
+	damage = round(base_damage * debuff * buff)
+	
+func calc_intent():
+	if attack_pattern % 4 == 0:
+		attacking = true
+		blocking = true
+		buffing = false
+		debuffing = false
+	if attack_pattern % 4 == 1:
+		attacking = true
+		blocking = false
+		buffing = false
+		debuffing = false
+	if attack_pattern % 4 == 2:
+		attacking = true
+		blocking = true
+		buffing = false
+		debuffing = true
+	if attack_pattern % 4 == 3:
+		attacking = true
+		blocking = true
+		buffing = true
+		debuffing = false
+	
+	attack_pattern += 1
+	
+func attack_anim():
+	play(\"Attack\")
+	$enemyattack.play()
+	await animation_finished
+	Globals.camera.shake(0.3, 3)
+	play(\"Idle\")
+"
+
+[node name="Dragon" type="AnimatedSprite2D"]
+position = Vector2(16, -104)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_7eq35")
+animation = &"Attack"
+autoplay = "Idle"
+frame = 7
+frame_progress = 1.0
+flip_h = true
+script = SubResource("GDScript_oyqyt")
+
+[node name="enemyattack" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("2_87y3e")
+volume_db = -25.073
+pitch_scale = 0.95

@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://c8oukgyl0bnmx"]
+
+[ext_resource type="Script" uid="uid://dweadjgkli5hb" path="res://Misc/weakness.gd" id="1_tfa54"]
+[ext_resource type="Texture2D" uid="uid://dlgohqs717pfg" path="res://Textures/status_textures/weaknessicon.png" id="2_ip21l"]
+[ext_resource type="AudioStream" uid="uid://cdewi5ud8lj5m" path="res://Sounds/Effects/magicsfc.mp3" id="3_lkgij"]
+
+[node name="Weakness" type="Control" groups=["status"]]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_tfa54")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_ip21l")
+
+[node name="Counter" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_right = 142.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0.752941, 0.741176, 0.752941, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 64
+text = "2"
+horizontal_alignment = 1
+
+[node name="enemydebuff" type="AudioStreamPlayer" parent="." groups=["sound_effect"]]
+stream = ExtResource("3_lkgij")
+volume_db = -20.0
+pitch_scale = 1.13

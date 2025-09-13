@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5imwy3bbnjy0"]
+
+[ext_resource type="Texture2D" uid="uid://jqa8ege7slgy" path="res://Textures/symbols_textures/baneoftheliving.png" id="1_2o4qo"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"BANE_OF_THE_LIVING_NAME\")
+var rarity = tr(\"LEGENDARY_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"BANE_OF_THE_LIVING_DESC\")
+var calc_priority = 34
+var weapon_type = \"Magic\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var mana_cost = 10
+
+func calculate():
+	var debuffs_name_array:Array = []
+	for status in Globals.all_debuffs:
+		debuffs_name_array.append(status.get(\"status_name\"))
+		
+	if Globals.game.current_mana >= mana_cost:
+		for status in debuffs_name_array:
+			Globals.game.add_status_enemy(status, 5)
+
+		calc_anim()
+		Globals.game.set(\"current_mana\", int(Globals.game.current_mana - mana_cost))
+		return value + modifier
+	else:
+		no_mana_anim()
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+func no_mana_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	tween.chain().tween_property(self, \"rotation_degrees\", -10, 0.05)
+	tween.chain().tween_property(self, \"rotation_degrees\", 20, 0.1)
+	tween.chain().tween_property(self, \"rotation_degrees\", 0, 0.1)
+"
+
+[node name="BaneOfTheLiving" type="Control" groups=["magic", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_2o4qo")

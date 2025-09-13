@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://qp3yknis6ny8"]
+
+[ext_resource type="Texture2D" uid="uid://jlfhj42gme4k" path="res://Textures/symbols_textures/mageslayer.png" id="1_rl0cu"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"MAGE_SLAYER_NAME\")
+var rarity = tr(\"RARE_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 8
+var desc = tr(\"MAGE_SLAYER_DESC\")
+var calc_priority = 15
+var weapon_type = \"Melee\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+
+
+func calculate():
+	if value + modifier > 0:
+		calc_anim()
+		modifier += floor((Globals.game.get(\"max_mana\") - Globals.game.get(\"current_mana\"))/3)
+		return value + modifier
+	if value + modifier <= 0:
+		return 0
+	
+func calc_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+"
+
+[node name="Mageslayer" type="Control" groups=["melee", "sword", "symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_rl0cu")

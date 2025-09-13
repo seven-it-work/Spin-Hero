@@ -1,0 +1,35 @@
+[gd_scene load_steps=3 format=3 uid="uid://dfeble0p1ddtb"]
+
+[ext_resource type="Texture2D" uid="uid://d1c2pljaubkt" path="res://Textures/symbols_textures/tile209.png" id="1_jb411"]
+
+[sub_resource type="GDScript" id="GDScript_mny5i"]
+script/source = "extends Control
+var symbol_name = tr(\"POWER_RING_NAME\")
+var rarity = tr(\"EPIC_TEXT\") #Common Uncommon Rare Epic Legendary
+var value = 0
+var desc = tr(\"POWER_RING_DESC\")
+var effect_priority = 2
+var weapon_type = \"Magic\" #Melee Ranged Magic Armor Misc
+var modifier = 0
+var mana_value = 4
+
+func effect():
+	Globals.game.add_status_player(tr(\"POWER_NAME\"), 1)
+	effect_anim()
+
+func effect_anim():
+	var tween = create_tween()
+	tween.tween_property(self, \"scale\", scale*1.1, 0.1)
+	tween.chain().tween_property(self, \"scale\", Vector2(1, 1), 0.2)
+	
+"
+
+[node name="strengthring" type="Control" groups=["symbol"]]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_mny5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(4.76837e-07, -4.76837e-07)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_jb411")
