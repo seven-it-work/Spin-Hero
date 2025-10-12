@@ -1,4 +1,4 @@
-[gd_scene load_steps=135 format=3 uid="uid://l5mnphcngymm"]
+[gd_scene load_steps=132 format=3 uid="uid://l5mnphcngymm"]
 
 [ext_resource type="Theme" uid="uid://d1jnbmu4wrbr8" path="res://Main_theme.tres" id="1_542sr"]
 [ext_resource type="AudioStream" uid="uid://d4h4oe6jvpfxu" path="res://Sounds/Effects/button_click.mp3" id="1_t6kr6"]
@@ -36,7 +36,6 @@
 [ext_resource type="Texture2D" uid="uid://bh4y7u6htguq3" path="res://Textures/misc_textures/xpbarempty.png" id="19_ynlwf"]
 [ext_resource type="PackedScene" uid="uid://rxo34ho4u2sa" path="res://Symbols/Armor_Symbols/smallbuckler.tscn" id="20_mttq5"]
 [ext_resource type="Texture2D" uid="uid://fcwcawjqd05o" path="res://Misc/ParallaxBG/Fiverr_Paralaxx/11 (optional).png" id="20_ydcey"]
-[ext_resource type="Texture2D" uid="uid://djwcqurptusv2" path="res://Textures/misc_textures/xpbar.png" id="20_yyyu6"]
 [ext_resource type="PackedScene" uid="uid://xnu255re1fxb" path="res://Symbols/Misc_Symbols/whitebread.tscn" id="21_r0623"]
 [ext_resource type="PackedScene" uid="uid://be1ncarjammry" path="res://Symbols/Magic_Symbols/manaring.tscn" id="22_da6hm"]
 [ext_resource type="PackedScene" uid="uid://cmqpagx8eibwb" path="res://Symbols/Magic_Symbols/apprenticestaff.tscn" id="23_hgy0h"]
@@ -415,18 +414,30 @@ func _ready():
 		$\"CharacterSelect/CharacterPassives/highlight3\".visible = false
 		_on_alaric_pressed()
 
+# 当玩家点击\"Play\"按钮时触发的函数
 func _on_play_pressed():
+	# 检查当前是否有动画正在播放，避免重复触发
 	if not $AnimationPlayer.is_playing():
+		# 播放按钮点击音效
 		$button_click.play()
+		# 重置已选择的角色为\"无\"
 		Globals.selected_character = \"none\"
+		# 播放\"char_select_show\"动画，显示角色选择界面
 		$AnimationPlayer.play(\"char_select_show\")
 		
+		# 禁用Alaric角色的肖像按钮（因为在角色选择界面中不需要）
 		$CharacterSelect/Portraits/Alaric.disabled = true
+		# 默认选择Alaric作为初始角色
 		Globals.selected_character = \"alaric\"
+		# 默认选择第一个被动技能
 		Globals.selected_passive = 1
+		# 显示第一个被动技能的高亮指示器
 		$\"CharacterSelect/CharacterPassives/highlight\".visible = true
+		# 隐藏第二个被动技能的高亮指示器
 		$\"CharacterSelect/CharacterPassives/highlight2\".visible = false
+		# 隐藏第三个被动技能的高亮指示器
 		$\"CharacterSelect/CharacterPassives/highlight3\".visible = false
+		# 调用Alaric角色的选择函数，初始化角色信息显示
 		_on_alaric_pressed()
 	
 func _on_options_pressed():
@@ -674,7 +685,7 @@ func show_tooltip_inv():
 			tooltip.get_node(\"Rarity\").text = hovered_item.get(\"rarity\")
 			tooltip.get_node(\"Desc\").text = hovered_item.get(\"desc\")
 			tooltip.get_node(\"Value\").text = str(hovered_item.get(\"value\"))
-			tooltip.get_node(\"Sprite2D\").texture = hovered_item.get_child(0).texture
+			#tooltip.get_node(\"Sprite2D\").texture = hovered_item.get_child(0).texture
 				
 			var raritytext = tooltip.get_node(\"Rarity\")
 			if raritytext.text == tr(\"COMMON_TEXT\"):
@@ -1518,9 +1529,6 @@ shader = ExtResource("6_y681y")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2q38a"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lxh7c"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_adl2o"]
 bg_color = Color(0.219608, 0.2, 0.141176, 1)
 border_width_left = 3
@@ -1534,6 +1542,9 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 shadow_size = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lxh7c"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [sub_resource type="LabelSettings" id="LabelSettings_854pr"]
 line_spacing = -4.0
 font_size = 22
@@ -1542,15 +1553,15 @@ outline_size = 14
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 0
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0lovg"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_phhmx"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3hxmx"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p8mwf"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_es4ff"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p8mwf"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3hxmx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_phhmx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0lovg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l1fa1"]
 
@@ -1574,19 +1585,6 @@ shadow_size = 19
 font_size = 40
 outline_size = 20
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x7flo"]
-bg_color = Color(0.682353, 0.635294, 0.517647, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.152941, 0.152941, 0.152941, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_size = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5cfda"]
 bg_color = Color(0.368627, 0.368627, 0.368627, 0.835294)
@@ -1688,18 +1686,6 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 0
 shadow_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fvxs8"]
-bg_color = Color(0.662745, 0.670588, 0.603922, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.0705882, 0.0705882, 0.0705882, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
 [sub_resource type="LabelSettings" id="LabelSettings_bhg46"]
 font_size = 30
 outline_size = 12
@@ -1708,9 +1694,6 @@ outline_color = Color(0, 0, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_yim0n"]
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyjtw"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_di6ji"]
 bg_color = Color(0.447059, 0.427451, 0.313726, 1)
@@ -1725,15 +1708,18 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 shadow_size = 10
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_emxno"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyjtw"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vfm3i"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i2ngm"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8xgpe"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ub18n"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8xgpe"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i2ngm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vfm3i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_emxno"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qhp6s"]
 bg_color = Color(0.658824, 0.572549, 0.423529, 1)
@@ -1904,6 +1890,7 @@ volume_db = -15.0
 pitch_scale = 0.8
 
 [node name="ParallaxBackground2" type="ParallaxBackground" parent="."]
+visible = false
 follow_viewport_enabled = true
 script = SubResource("GDScript_k1aba")
 
@@ -2035,6 +2022,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Logo" type="Panel" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2075,6 +2063,7 @@ scale = Vector2(1.01641, 1.00884)
 texture = ExtResource("11_pvxt3")
 
 [node name="DiscordButton" type="Button" parent="." groups=["button"]]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -2088,11 +2077,11 @@ theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 25
-theme_override_styles/focus = SubResource("StyleBoxFlat_lxh7c")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_adl2o")
-theme_override_styles/hover = ExtResource("26_dllm4")
-theme_override_styles/pressed = ExtResource("9_6fn2f")
 theme_override_styles/normal = ExtResource("9_6fn2f")
+theme_override_styles/pressed = ExtResource("9_6fn2f")
+theme_override_styles/hover = ExtResource("26_dllm4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_adl2o")
+theme_override_styles/focus = SubResource("StyleBoxFlat_lxh7c")
 icon = ExtResource("35_746u7")
 expand_icon = true
 
@@ -2121,11 +2110,11 @@ theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 25
-theme_override_styles/focus = SubResource("StyleBoxFlat_lxh7c")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_adl2o")
-theme_override_styles/hover = ExtResource("26_dllm4")
-theme_override_styles/pressed = ExtResource("9_6fn2f")
 theme_override_styles/normal = ExtResource("9_6fn2f")
+theme_override_styles/pressed = ExtResource("9_6fn2f")
+theme_override_styles/hover = ExtResource("26_dllm4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_adl2o")
+theme_override_styles/focus = SubResource("StyleBoxFlat_lxh7c")
 icon = ExtResource("16_x0xd0")
 icon_alignment = 1
 expand_icon = true
@@ -2158,11 +2147,11 @@ theme_override_colors/font_hover_color = Color(0.682353, 1, 0.65098, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 48
-theme_override_styles/focus = SubResource("StyleBoxEmpty_0lovg")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_phhmx")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_3hxmx")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_es4ff")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_p8mwf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_es4ff")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3hxmx")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_phhmx")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0lovg")
 text = "PLAY_BUTTON"
 
 [node name="Options" type="Button" parent="." groups=["button", "main_menu_button"]]
@@ -2183,11 +2172,11 @@ theme_override_colors/font_hover_color = Color(1, 0.992157, 0.454902, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 48
-theme_override_styles/focus = SubResource("StyleBoxEmpty_0lovg")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_phhmx")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_l1fa1")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_es4ff")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_p8mwf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_es4ff")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_l1fa1")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_phhmx")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0lovg")
 text = "OPTIONS_BUTTON"
 
 [node name="CreditsButton" type="Button" parent="." groups=["button", "main_menu_button"]]
@@ -2208,11 +2197,11 @@ theme_override_colors/font_hover_color = Color(0.454174, 0.692651, 0.828265, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 48
-theme_override_styles/focus = SubResource("StyleBoxEmpty_0lovg")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_phhmx")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_3hxmx")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_es4ff")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_p8mwf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_es4ff")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3hxmx")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_phhmx")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0lovg")
 text = "CREDITS_BUTTON"
 
 [node name="ExitGame" type="Button" parent="." groups=["button", "main_menu_button"]]
@@ -2233,11 +2222,11 @@ theme_override_colors/font_hover_color = Color(1, 0.470588, 0.454902, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 48
-theme_override_styles/focus = SubResource("StyleBoxEmpty_0lovg")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_phhmx")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_3hxmx")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_es4ff")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_p8mwf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_es4ff")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3hxmx")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_phhmx")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0lovg")
 text = "EXIT_BUTTON"
 
 [node name="OptionsMenu" parent="." instance=ExtResource("8_eoubq")]
@@ -2250,8 +2239,6 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 
 [node name="CharacterSelect" type="Control" parent="."]
-visible = false
-modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -2264,6 +2251,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="BGBlack" type="Panel" parent="CharacterSelect"]
+visible = false
 layout_mode = 1
 offset_left = -3032.0
 offset_top = -2072.0
@@ -2273,6 +2261,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_rkbai")
 metadata/_edit_lock_ = true
 
 [node name="Panel" type="Panel" parent="CharacterSelect"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -2288,6 +2277,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ib358")
 
 [node name="selectcharacter" type="Label" parent="CharacterSelect"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -2311,7 +2301,6 @@ offset_left = -296.0
 offset_top = -240.0
 offset_right = 312.0
 offset_bottom = -96.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_x7flo")
 
 [node name="Alaric" type="Button" parent="CharacterSelect/Portraits" groups=["character_portraits"]]
 layout_mode = 1
@@ -2327,14 +2316,11 @@ offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(49, 56)
-theme_override_styles/focus = ExtResource("11_1dn6v")
-theme_override_styles/disabled = ExtResource("11_1dn6v")
-theme_override_styles/hover = ExtResource("10_teb2b")
-theme_override_styles/pressed = ExtResource("10_teb2b")
-theme_override_styles/normal = ExtResource("10_teb2b")
 toggle_mode = true
+text = "英雄1"
 
 [node name="Portrait" type="Sprite2D" parent="CharacterSelect/Portraits/Alaric"]
+visible = false
 position = Vector2(46, 54)
 scale = Vector2(4.75, 4.75)
 texture = ExtResource("12_xgn12")
@@ -2353,11 +2339,11 @@ offset_bottom = 31.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(49, 56)
-theme_override_styles/focus = ExtResource("11_1dn6v")
-theme_override_styles/disabled = ExtResource("13_a38ww")
-theme_override_styles/hover = ExtResource("10_teb2b")
-theme_override_styles/pressed = ExtResource("10_teb2b")
 theme_override_styles/normal = ExtResource("10_teb2b")
+theme_override_styles/pressed = ExtResource("10_teb2b")
+theme_override_styles/hover = ExtResource("10_teb2b")
+theme_override_styles/disabled = ExtResource("13_a38ww")
+theme_override_styles/focus = ExtResource("11_1dn6v")
 
 [node name="Portrait" type="Sprite2D" parent="CharacterSelect/Portraits/Elaine"]
 position = Vector2(46, 51)
@@ -2378,11 +2364,11 @@ offset_bottom = 44.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(49, 56)
-theme_override_styles/focus = ExtResource("11_1dn6v")
-theme_override_styles/disabled = ExtResource("13_a38ww")
-theme_override_styles/hover = ExtResource("10_teb2b")
-theme_override_styles/pressed = ExtResource("10_teb2b")
 theme_override_styles/normal = ExtResource("10_teb2b")
+theme_override_styles/pressed = ExtResource("10_teb2b")
+theme_override_styles/hover = ExtResource("10_teb2b")
+theme_override_styles/disabled = ExtResource("13_a38ww")
+theme_override_styles/focus = ExtResource("11_1dn6v")
 
 [node name="Portrait" type="Sprite2D" parent="CharacterSelect/Portraits/Baldwin"]
 position = Vector2(45, 54)
@@ -2403,11 +2389,11 @@ offset_bottom = 40.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(49, 56)
-theme_override_styles/focus = ExtResource("11_1dn6v")
-theme_override_styles/disabled = ExtResource("13_a38ww")
-theme_override_styles/hover = ExtResource("10_teb2b")
-theme_override_styles/pressed = ExtResource("10_teb2b")
 theme_override_styles/normal = ExtResource("10_teb2b")
+theme_override_styles/pressed = ExtResource("10_teb2b")
+theme_override_styles/hover = ExtResource("10_teb2b")
+theme_override_styles/disabled = ExtResource("13_a38ww")
+theme_override_styles/focus = ExtResource("11_1dn6v")
 
 [node name="Portrait" type="Sprite2D" parent="CharacterSelect/Portraits/Jango"]
 position = Vector2(45, 46)
@@ -2677,9 +2663,9 @@ offset_bottom = 204.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(218, 127)
-theme_override_styles/panel = ExtResource("10_teb2b")
 
 [node name="Portrait" type="Sprite2D" parent="CharacterSelect/HeroCard"]
+visible = false
 position = Vector2(67, 72)
 scale = Vector2(4.75, 4.75)
 texture = ExtResource("12_xgn12")
@@ -2702,6 +2688,7 @@ text = "CHARACTER_SUBTITLE"
 label_settings = SubResource("LabelSettings_37ily")
 
 [node name="HP" type="Sprite2D" parent="CharacterSelect/HeroCard"]
+visible = false
 position = Vector2(330.889, 72.8889)
 scale = Vector2(4.64198, 4.64198)
 texture = ExtResource("17_a667s")
@@ -2718,6 +2705,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Mana" type="Sprite2D" parent="CharacterSelect/HeroCard"]
+visible = false
 position = Vector2(394.889, 72.8889)
 scale = Vector2(4.64198, 4.64198)
 texture = ExtResource("18_p2hcs")
@@ -2743,9 +2731,9 @@ scale = Vector2(3, 3)
 max_value = 2000.0
 value = 2000.0
 texture_under = ExtResource("19_ynlwf")
-texture_progress = ExtResource("20_yyyu6")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterSelect/HeroCard/XPBar"]
+visible = false
 position = Vector2(-3.83334, 3)
 scale = Vector2(1.02778, 1)
 texture = ExtResource("28_va2bt")
@@ -2771,30 +2759,35 @@ offset_bottom = 140.0
 mouse_filter = 2
 
 [node name="Alaricsword" parent="CharacterSelect/HeroCard/Symbols" instance=ExtResource("19_akb8p")]
+layout_mode = 0
 offset_left = 29.0
 offset_top = 16.0
 offset_right = 29.0
 offset_bottom = 16.0
 
 [node name="SmallBuckler" parent="CharacterSelect/HeroCard/Symbols" instance=ExtResource("20_mttq5")]
+layout_mode = 0
 offset_left = 173.0
 offset_top = 16.0
 offset_right = 173.0
 offset_bottom = 16.0
 
 [node name="whitebread" parent="CharacterSelect/HeroCard/Symbols" instance=ExtResource("21_r0623")]
+layout_mode = 0
 offset_left = 221.0
 offset_top = 16.0
 offset_right = 221.0
 offset_bottom = 16.0
 
 [node name="manaring" parent="CharacterSelect/HeroCard/Symbols" instance=ExtResource("22_da6hm")]
+layout_mode = 0
 offset_left = 125.0
 offset_top = 16.0
 offset_right = 125.0
 offset_bottom = 16.0
 
 [node name="ApprenticeStaff" parent="CharacterSelect/HeroCard/Symbols" instance=ExtResource("23_hgy0h")]
+layout_mode = 0
 offset_left = 77.0
 offset_top = 16.0
 offset_right = 77.0
@@ -2807,7 +2800,6 @@ offset_top = 148.0
 offset_right = 413.0
 offset_bottom = 248.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_fvxs8")
 
 [node name="Name1" type="Label" parent="CharacterSelect/HeroCard/MainPerk"]
 modulate = Color(1, 0.372549, 0.435294, 1)
@@ -2854,6 +2846,7 @@ _current_font_size = 16
 _last_size_state = 1
 
 [node name="passive1" type="Sprite2D" parent="CharacterSelect/HeroCard/MainPerk"]
+visible = false
 position = Vector2(24, 24)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("24_yq5do")
@@ -2875,11 +2868,11 @@ theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 32
-theme_override_styles/focus = SubResource("StyleBoxFlat_kyjtw")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_di6ji")
-theme_override_styles/hover = ExtResource("26_dllm4")
-theme_override_styles/pressed = ExtResource("9_6fn2f")
 theme_override_styles/normal = ExtResource("9_6fn2f")
+theme_override_styles/pressed = ExtResource("9_6fn2f")
+theme_override_styles/hover = ExtResource("26_dllm4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_di6ji")
+theme_override_styles/focus = SubResource("StyleBoxFlat_kyjtw")
 text = "CONFIRM_BUTTON"
 
 [node name="Closebutton" type="Button" parent="CharacterSelect"]
@@ -2899,11 +2892,11 @@ pivot_offset = Vector2(28, 31)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 24
 theme_override_font_sizes/font_size = 64
-theme_override_styles/focus = SubResource("StyleBoxEmpty_emxno")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_vfm3i")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_i2ngm")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_ub18n")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_8xgpe")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ub18n")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_i2ngm")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_vfm3i")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_emxno")
 text = "X"
 
 [node name="Difficulty" type="Panel" parent="CharacterSelect"]
@@ -3090,10 +3083,10 @@ grow_vertical = 2
 scale = Vector2(1e-05, 1e-05)
 pivot_offset = Vector2(123, 120)
 theme_override_constants/outline_size = 0
-theme_override_styles/focus = ExtResource("9_6fn2f")
-theme_override_styles/hover = ExtResource("26_dllm4")
-theme_override_styles/pressed = ExtResource("9_6fn2f")
 theme_override_styles/normal = ExtResource("9_6fn2f")
+theme_override_styles/pressed = ExtResource("9_6fn2f")
+theme_override_styles/hover = ExtResource("26_dllm4")
+theme_override_styles/focus = ExtResource("9_6fn2f")
 
 [node name="Sprite2D" type="Sprite2D" parent="Tooltip"]
 position = Vector2(124, 103)
@@ -3270,7 +3263,7 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("39_eq7on")
 
 [node name="Desc" type="Label" parent="GamblerTooltip0"]
-layout_mode = 2
+layout_mode = 0
 anchor_left = 0.026
 anchor_top = 0.6
 anchor_right = 0.974
@@ -3328,7 +3321,7 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("39_eq7on")
 
 [node name="Desc" type="Label" parent="GamblerTooltip1"]
-layout_mode = 2
+layout_mode = 0
 anchor_left = 0.026
 anchor_top = 0.6
 anchor_right = 0.974
@@ -3386,7 +3379,7 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("38_dn0q6")
 
 [node name="Desc" type="Label" parent="GamblerTooltip2"]
-layout_mode = 2
+layout_mode = 0
 anchor_left = 0.026
 anchor_top = 0.0272593
 anchor_right = 1.0
@@ -3446,7 +3439,7 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("37_fnqoe")
 
 [node name="Desc" type="Label" parent="GamblerTooltip3"]
-layout_mode = 2
+layout_mode = 0
 anchor_left = 0.026
 anchor_top = 0.029
 anchor_right = 1.0
@@ -3507,7 +3500,7 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("40_r7kg7")
 
 [node name="Desc" type="Label" parent="GamblerTooltip4"]
-layout_mode = 2
+layout_mode = 0
 anchor_left = 0.026
 anchor_top = 0.0301463
 anchor_right = 1.0
@@ -3569,7 +3562,7 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("41_sim3x")
 
 [node name="Desc" type="Label" parent="GamblerTooltip5"]
-layout_mode = 2
+layout_mode = 0
 anchor_left = 0.026
 anchor_top = 0.0330222
 anchor_right = 1.0

@@ -636,47 +636,47 @@ font_color = Color(0.537255, 0.721569, 0.717647, 1)
 outline_size = 16
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5nj7i"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rvwfb"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yxhe3"]
 texture = ExtResource("57_mkquc")
-modulate_color = Color(1.4, 1.4, 1.4, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_373pd"]
 texture = ExtResource("57_mkquc")
 modulate_color = Color(1.4, 1.4, 1.4, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yxhe3"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rvwfb"]
 texture = ExtResource("57_mkquc")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e2do5"]
-texture = ExtResource("59_55e4b")
 modulate_color = Color(1.4, 1.4, 1.4, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5nj7i"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_srogt"]
+texture = ExtResource("59_55e4b")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q4va5"]
 texture = ExtResource("59_55e4b")
 modulate_color = Color(1.4, 1.4, 1.4, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_srogt"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e2do5"]
 texture = ExtResource("59_55e4b")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kw3ub"]
-texture = ExtResource("60_j0117")
-modulate_color = Color(1.4, 1.4, 1.4, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b5pbi"]
-texture = ExtResource("60_j0117")
 modulate_color = Color(1.4, 1.4, 1.4, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_611cy"]
 texture = ExtResource("60_j0117")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_66qrq"]
-texture = ExtResource("61_u4itf")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b5pbi"]
+texture = ExtResource("60_j0117")
+modulate_color = Color(1.4, 1.4, 1.4, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kw3ub"]
+texture = ExtResource("60_j0117")
 modulate_color = Color(1.4, 1.4, 1.4, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gqpsx"]
 texture = ExtResource("61_u4itf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_66qrq"]
+texture = ExtResource("61_u4itf")
+modulate_color = Color(1.4, 1.4, 1.4, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x8vyn"]
 atlas = ExtResource("28_wxso0")
@@ -792,24 +792,8 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kpfg3"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ai8t6"]
-bg_color = Color(0.611765, 0.498039, 0.0352941, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_size = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q0x74"]
-bg_color = Color(0.996078, 0.858824, 0.415686, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6ie6"]
+bg_color = Color(0.894118, 0.733333, 0.0784314, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -834,8 +818,8 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 shadow_size = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6ie6"]
-bg_color = Color(0.894118, 0.733333, 0.0784314, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q0x74"]
+bg_color = Color(0.996078, 0.858824, 0.415686, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -846,6 +830,22 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ai8t6"]
+bg_color = Color(0.611765, 0.498039, 0.0352941, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kpfg3"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_24gyj"]
 gradient = ExtResource("45_phvye")
@@ -1355,26 +1355,13 @@ font_size = 14
 outline_size = 7
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvhpo"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c6gqr"]
 bg_color = Color(0.52549, 0.521569, 0.517647, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_size = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mgs0k"]
-bg_color = Color(0.678431, 0.67451, 0.670588, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.152941, 0.152941, 0.152941, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -1394,7 +1381,20 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 shadow_size = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c6gqr"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mgs0k"]
+bg_color = Color(0.678431, 0.67451, 0.670588, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.152941, 0.152941, 0.152941, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvhpo"]
 bg_color = Color(0.52549, 0.521569, 0.517647, 1)
 border_width_left = 3
 border_width_top = 3
@@ -1407,11 +1407,21 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 shadow_size = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g8ts6"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xfke5"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b7x64"]
 bg_color = Color(0.329412, 0.529412, 0.203922, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j3xd1"]
+bg_color = Color(0.513726, 0.811765, 0.32549, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -1436,20 +1446,7 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 shadow_size = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j3xd1"]
-bg_color = Color(0.513726, 0.811765, 0.32549, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_size = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b7x64"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xfke5"]
 bg_color = Color(0.329412, 0.529412, 0.203922, 1)
 border_width_left = 3
 border_width_top = 3
@@ -1461,6 +1458,9 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g8ts6"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_xsyha"]
 font_size = 54
@@ -1764,9 +1764,6 @@ outline_size = 11
 outline_color = Color(0, 0, 0, 1)
 shadow_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6t1au"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dsl1b"]
 bg_color = Color(0.219608, 0.2, 0.141176, 1)
 border_width_left = 3
@@ -1780,6 +1777,9 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 shadow_size = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6t1au"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [sub_resource type="LabelSettings" id="LabelSettings_faaga"]
 line_spacing = -4.0
 font_size = 20
@@ -1787,9 +1787,6 @@ font_color = Color(0.874682, 0.879907, 0.869536, 1)
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25t3f"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jd3ek"]
 bg_color = Color(0.219608, 0.2, 0.141176, 1)
@@ -1804,6 +1801,9 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 shadow_size = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25t3f"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [sub_resource type="LabelSettings" id="LabelSettings_2qyy5"]
 line_spacing = -4.0
 font_size = 20
@@ -1811,8 +1811,6 @@ font_color = Color(0.874682, 0.879907, 0.869536, 1)
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 0
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jtoln"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8i5qc"]
 bg_color = Color(0.4, 0.337255, 0.227451, 1)
@@ -1827,25 +1825,27 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 shadow_size = 10
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nklp0"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nktue"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xkyq4"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_weot1"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jtoln"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fo07n"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oa28q"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_weot1"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_krs10"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xkyq4"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wenne"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nktue"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nklp0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wb8cv"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_18lqm"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wb8cv"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wenne"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_krs10"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oa28q"]
 
 [sub_resource type="Animation" id="Animation_j4nsn"]
 resource_name = "Demo_Message_Hide"
@@ -4842,7 +4842,6 @@ theme = ExtResource("2_74yyh")
 script = ExtResource("1_anmg2")
 
 [node name="Sounds" type="Control" parent="."]
-layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -4998,6 +4997,7 @@ volume_db = -20.0
 pitch_scale = 1.04
 
 [node name="BackgroundColor" type="TextureRect" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -5084,7 +5084,6 @@ process_material = SubResource("ParticleProcessMaterial_wcy8m")
 metadata/_edit_lock_ = true
 
 [node name="Particles2" type="Control" parent="BackgroundColor"]
-layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -5161,6 +5160,7 @@ energy = 0.3
 texture = SubResource("GradientTexture2D_n2rxs")
 
 [node name="SlotArea" type="Panel" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -5273,7 +5273,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_3kgsw")
 
 [node name="Column1" type="GridContainer" parent="SlotGrid"]
 layout_direction = 1
-layout_mode = 2
+layout_mode = 0
 offset_left = 47.0
 offset_top = 41.0
 offset_right = 47.0
@@ -5295,7 +5295,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Column2" type="GridContainer" parent="SlotGrid"]
-layout_mode = 2
+layout_mode = 0
 offset_left = 141.0
 offset_top = 41.0
 offset_right = 141.0
@@ -5315,7 +5315,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Column3" type="GridContainer" parent="SlotGrid"]
-layout_mode = 2
+layout_mode = 0
 offset_left = 235.0
 offset_top = 41.0
 offset_right = 235.0
@@ -5335,7 +5335,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Column4" type="GridContainer" parent="SlotGrid"]
-layout_mode = 2
+layout_mode = 0
 offset_left = 329.0
 offset_top = 41.0
 offset_right = 329.0
@@ -5355,7 +5355,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Column5" type="GridContainer" parent="SlotGrid"]
-layout_mode = 2
+layout_mode = 0
 offset_left = 423.0
 offset_top = 41.0
 offset_right = 423.0
@@ -5799,10 +5799,10 @@ offset_right = 173.0
 offset_bottom = 52.0
 scale = Vector2(1.5, 1.5)
 pivot_offset = Vector2(20, 19.1111)
-theme_override_styles/focus = SubResource("StyleBoxEmpty_5nj7i")
-theme_override_styles/hover = SubResource("StyleBoxTexture_rvwfb")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_373pd")
 theme_override_styles/normal = SubResource("StyleBoxTexture_yxhe3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_373pd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rvwfb")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5nj7i")
 
 [node name="RerollPrice" parent="Shop/Shop_Items/Services/AddReroll" instance=ExtResource("44_jfbgp")]
 layout_mode = 1
@@ -5819,10 +5819,10 @@ offset_right = 72.0
 offset_bottom = 48.0
 scale = Vector2(1.5, 1.5)
 pivot_offset = Vector2(20, 17.3333)
-theme_override_styles/focus = SubResource("StyleBoxEmpty_5nj7i")
-theme_override_styles/hover = SubResource("StyleBoxTexture_e2do5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_q4va5")
 theme_override_styles/normal = SubResource("StyleBoxTexture_srogt")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_q4va5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_e2do5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5nj7i")
 
 [node name="RemovalPrice" parent="Shop/Shop_Items/Services/AddRemoval" instance=ExtResource("44_jfbgp")]
 layout_mode = 1
@@ -5839,10 +5839,10 @@ offset_right = 173.0
 offset_bottom = 140.0
 scale = Vector2(1.5, 1.5)
 pivot_offset = Vector2(19.7902, 20)
-theme_override_styles/focus = SubResource("StyleBoxEmpty_5nj7i")
-theme_override_styles/hover = SubResource("StyleBoxTexture_kw3ub")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_b5pbi")
 theme_override_styles/normal = SubResource("StyleBoxTexture_611cy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_b5pbi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_kw3ub")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5nj7i")
 
 [node name="ResetPrice" parent="Shop/Shop_Items/Services/ResetShop" instance=ExtResource("44_jfbgp")]
 layout_mode = 1
@@ -5859,10 +5859,10 @@ offset_right = 72.0
 offset_bottom = 140.0
 scale = Vector2(1.5, 1.5)
 pivot_offset = Vector2(20, 17.3333)
-theme_override_styles/focus = SubResource("StyleBoxEmpty_5nj7i")
-theme_override_styles/hover = SubResource("StyleBoxTexture_66qrq")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_66qrq")
 theme_override_styles/normal = SubResource("StyleBoxTexture_gqpsx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_66qrq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_66qrq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5nj7i")
 
 [node name="HealPrice" parent="Shop/Shop_Items/Services/Heal" instance=ExtResource("44_jfbgp")]
 layout_mode = 1
@@ -5922,11 +5922,11 @@ theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 50
-theme_override_styles/focus = SubResource("StyleBoxFlat_kpfg3")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_ai8t6")
-theme_override_styles/hover = SubResource("StyleBoxFlat_q0x74")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_bafen")
 theme_override_styles/normal = SubResource("StyleBoxFlat_s6ie6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bafen")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q0x74")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ai8t6")
+theme_override_styles/focus = SubResource("StyleBoxFlat_kpfg3")
 text = "OPEN_BUTTON"
 
 [node name="CoinSpawnpoint" type="Node2D" parent="Chest"]
@@ -6153,11 +6153,11 @@ theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 37
-theme_override_styles/focus = SubResource("StyleBoxFlat_kpfg3")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_loo6c")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_loo6c")
+theme_override_styles/focus = SubResource("StyleBoxFlat_kpfg3")
 text = "CLAIM_BUTTON"
 
 [node name="sounds" type="Node" parent="Chest"]
@@ -6266,11 +6266,11 @@ offset_top = -8.0
 offset_right = -176.0
 offset_bottom = 87.9996
 pivot_offset = Vector2(128, 40)
-theme_override_styles/focus = SubResource("StyleBoxEmpty_qu5cb")
-theme_override_styles/disabled = ExtResource("4_epefg")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/disabled = ExtResource("4_epefg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qu5cb")
 
 [node name="Symbols" type="Panel" parent="Campfire/Bundle1"]
 layout_mode = 0
@@ -6306,7 +6306,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="goldnumber" type="Label" parent="Campfire/Bundle1/Symbols"]
-layout_mode = 2
+layout_mode = 0
 offset_top = 56.0
 offset_right = 256.0
 offset_bottom = 91.0
@@ -6327,11 +6327,11 @@ offset_top = -128.0
 offset_right = -120.0
 offset_bottom = -32.0
 pivot_offset = Vector2(128, 40)
-theme_override_styles/focus = SubResource("StyleBoxEmpty_lrup0")
-theme_override_styles/disabled = ExtResource("4_epefg")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/disabled = ExtResource("4_epefg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_lrup0")
 
 [node name="Symbols" type="Panel" parent="Campfire/Bundle2"]
 layout_mode = 0
@@ -6367,7 +6367,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="goldnumber" type="Label" parent="Campfire/Bundle2/Symbols"]
-layout_mode = 2
+layout_mode = 0
 offset_top = 56.0
 offset_right = 256.0
 offset_bottom = 91.0
@@ -6388,11 +6388,11 @@ offset_top = -208.0
 offset_right = 152.0
 offset_bottom = -112.0
 pivot_offset = Vector2(128, 40)
-theme_override_styles/focus = SubResource("StyleBoxEmpty_h2637")
-theme_override_styles/disabled = ExtResource("4_epefg")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/disabled = ExtResource("4_epefg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_h2637")
 
 [node name="Symbols" type="Panel" parent="Campfire/Bundle3"]
 layout_mode = 0
@@ -6428,7 +6428,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="goldnumber" type="Label" parent="Campfire/Bundle3/Symbols"]
-layout_mode = 2
+layout_mode = 0
 offset_top = 56.0
 offset_right = 256.0
 offset_bottom = 91.0
@@ -6449,11 +6449,11 @@ offset_top = -128.0
 offset_right = 424.0
 offset_bottom = -32.0002
 pivot_offset = Vector2(128, 40)
-theme_override_styles/focus = SubResource("StyleBoxEmpty_qu5cb")
-theme_override_styles/disabled = ExtResource("4_epefg")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/disabled = ExtResource("4_epefg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qu5cb")
 
 [node name="Symbols" type="Panel" parent="Campfire/Bundle4"]
 layout_mode = 0
@@ -6539,7 +6539,7 @@ mouse_filter = 2
 texture = ExtResource("33_ghncd")
 
 [node name="goldnumber" type="Label" parent="Campfire/Bundle4/Symbols"]
-layout_mode = 2
+layout_mode = 0
 offset_top = 56.0
 offset_right = 256.0
 offset_bottom = 91.0
@@ -6560,11 +6560,11 @@ offset_top = -8.0
 offset_right = 480.0
 offset_bottom = 87.9999
 pivot_offset = Vector2(128, 40)
-theme_override_styles/focus = SubResource("StyleBoxEmpty_qu5cb")
-theme_override_styles/disabled = ExtResource("4_epefg")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/disabled = ExtResource("4_epefg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qu5cb")
 
 [node name="Symbols" type="Panel" parent="Campfire/Bundle5"]
 layout_mode = 0
@@ -6650,7 +6650,7 @@ mouse_filter = 2
 texture = ExtResource("33_ghncd")
 
 [node name="goldnumber" type="Label" parent="Campfire/Bundle5/Symbols"]
-layout_mode = 2
+layout_mode = 0
 offset_top = 56.0
 offset_right = 256.0
 offset_bottom = 91.0
@@ -6771,11 +6771,11 @@ theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 37
-theme_override_styles/focus = SubResource("StyleBoxFlat_kpfg3")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_loo6c")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_loo6c")
+theme_override_styles/focus = SubResource("StyleBoxFlat_kpfg3")
 text = "CLAIM_BUTTON"
 
 [node name="RunesVignette" type="Panel" parent="."]
@@ -7101,11 +7101,11 @@ theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 50
-theme_override_styles/focus = SubResource("StyleBoxFlat_kpfg3")
-theme_override_styles/disabled = ExtResource("78_s5txw")
-theme_override_styles/hover = ExtResource("77_5uutb")
-theme_override_styles/pressed = ExtResource("76_a3n18")
 theme_override_styles/normal = ExtResource("76_a3n18")
+theme_override_styles/pressed = ExtResource("76_a3n18")
+theme_override_styles/hover = ExtResource("77_5uutb")
+theme_override_styles/disabled = ExtResource("78_s5txw")
+theme_override_styles/focus = SubResource("StyleBoxFlat_kpfg3")
 text = "SPIN_TEXT"
 
 [node name="Inventory" type="Panel" parent="PlayerUI"]
@@ -7205,11 +7205,11 @@ theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 64
-theme_override_styles/focus = SubResource("StyleBoxFlat_kpfg3")
-theme_override_styles/disabled = ExtResource("33_0b7mm")
-theme_override_styles/hover = ExtResource("32_118iy")
-theme_override_styles/pressed = ExtResource("31_yrrp0")
 theme_override_styles/normal = ExtResource("31_cpwox")
+theme_override_styles/pressed = ExtResource("31_yrrp0")
+theme_override_styles/hover = ExtResource("32_118iy")
+theme_override_styles/disabled = ExtResource("33_0b7mm")
+theme_override_styles/focus = SubResource("StyleBoxFlat_kpfg3")
 text = "REMOVE_BUTTON"
 
 [node name="SymbolRemovalCount" type="Label" parent="PlayerUI/Inventory/RemoveSymbolButton"]
@@ -7488,10 +7488,10 @@ grow_vertical = 2
 scale = Vector2(1e-05, 1e-05)
 pivot_offset = Vector2(128, 112)
 theme_override_constants/outline_size = 0
-theme_override_styles/focus = ExtResource("4_epefg")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/focus = ExtResource("4_epefg")
 
 [node name="Sprite2D" type="Sprite2D" parent="Tooltip"]
 position = Vector2(124, 103)
@@ -7849,7 +7849,7 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("74_qkgbt")
 
 [node name="Desc" type="Label" parent="GamblerTooltip1"]
-layout_mode = 2
+layout_mode = 0
 anchor_left = 0.026
 anchor_top = 0.6
 anchor_right = 0.974
@@ -7907,7 +7907,7 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("100_2sahj")
 
 [node name="Desc" type="Label" parent="GamblerTooltip2"]
-layout_mode = 2
+layout_mode = 0
 anchor_left = 0.026
 anchor_top = 0.0272593
 anchor_right = 1.0
@@ -7967,7 +7967,7 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("101_kc4xd")
 
 [node name="Desc" type="Label" parent="GamblerTooltip3"]
-layout_mode = 2
+layout_mode = 0
 anchor_left = 0.026
 anchor_top = 0.029
 anchor_right = 1.0
@@ -8028,7 +8028,7 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("102_y8sbo")
 
 [node name="Desc" type="Label" parent="GamblerTooltip4"]
-layout_mode = 2
+layout_mode = 0
 anchor_left = 0.026
 anchor_top = 0.0301463
 anchor_right = 1.0
@@ -8090,7 +8090,7 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("103_173he")
 
 [node name="Desc" type="Label" parent="GamblerTooltip5"]
-layout_mode = 2
+layout_mode = 0
 anchor_left = 0.026
 anchor_top = 0.0330222
 anchor_right = 1.0
@@ -8179,10 +8179,10 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(128, 112)
 theme_override_constants/outline_size = 0
-theme_override_styles/focus = ExtResource("4_epefg")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/focus = ExtResource("4_epefg")
 
 [node name="Sprite2D" type="Sprite2D" parent="SymbolSelect/Option1"]
 position = Vector2(124, 103)
@@ -8282,10 +8282,10 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(124, 112)
 theme_override_constants/outline_size = 0
-theme_override_styles/focus = ExtResource("4_epefg")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/focus = ExtResource("4_epefg")
 
 [node name="Sprite2D" type="Sprite2D" parent="SymbolSelect/Option2"]
 position = Vector2(124, 103)
@@ -8385,10 +8385,10 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(120, 112)
 theme_override_constants/outline_size = 0
-theme_override_styles/focus = ExtResource("4_epefg")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/focus = ExtResource("4_epefg")
 
 [node name="Sprite2D" type="Sprite2D" parent="SymbolSelect/Option3"]
 position = Vector2(124, 103)
@@ -8491,10 +8491,10 @@ pivot_offset = Vector2(93.3333, 26.6667)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 32
-theme_override_styles/focus = SubResource("StyleBoxFlat_xvhpo")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mgs0k")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5rsu0")
 theme_override_styles/normal = SubResource("StyleBoxFlat_c6gqr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5rsu0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mgs0k")
+theme_override_styles/focus = SubResource("StyleBoxFlat_xvhpo")
 text = "SKIP_BUTTON"
 
 [node name="RerollButton" type="Button" parent="SymbolSelect"]
@@ -8516,11 +8516,11 @@ theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 32
-theme_override_styles/focus = SubResource("StyleBoxFlat_g8ts6")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_xfke5")
-theme_override_styles/hover = SubResource("StyleBoxFlat_lm34l")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_j3xd1")
 theme_override_styles/normal = SubResource("StyleBoxFlat_b7x64")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_j3xd1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lm34l")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_xfke5")
+theme_override_styles/focus = SubResource("StyleBoxFlat_g8ts6")
 text = "REROLL_BUTTON"
 
 [node name="RerollCount" type="Label" parent="SymbolSelect/RerollButton"]
@@ -8606,10 +8606,10 @@ grow_vertical = 2
 scale = Vector2(1e-05, 1e-05)
 pivot_offset = Vector2(124, 112)
 theme_override_constants/outline_size = 0
-theme_override_styles/focus = ExtResource("4_epefg")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/focus = ExtResource("4_epefg")
 
 [node name="Name" type="Label" parent="RuneSelect/Option1_Rune"]
 layout_mode = 0
@@ -8708,10 +8708,10 @@ grow_vertical = 2
 scale = Vector2(1e-05, 1e-05)
 pivot_offset = Vector2(124, 112)
 theme_override_constants/outline_size = 0
-theme_override_styles/focus = ExtResource("4_epefg")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/focus = ExtResource("4_epefg")
 
 [node name="Name" type="Label" parent="RuneSelect/Option2_Rune"]
 layout_mode = 0
@@ -8812,10 +8812,10 @@ pivot_offset = Vector2(93.3333, 26.6667)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 32
-theme_override_styles/focus = SubResource("StyleBoxFlat_xvhpo")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mgs0k")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5rsu0")
 theme_override_styles/normal = SubResource("StyleBoxFlat_c6gqr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5rsu0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mgs0k")
+theme_override_styles/focus = SubResource("StyleBoxFlat_xvhpo")
 text = "SKIP_BUTTON"
 
 [node name="RerollButtonRune" type="Button" parent="RuneSelect"]
@@ -8837,11 +8837,11 @@ theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 32
-theme_override_styles/focus = SubResource("StyleBoxFlat_g8ts6")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_xfke5")
-theme_override_styles/hover = SubResource("StyleBoxFlat_lm34l")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_j3xd1")
 theme_override_styles/normal = SubResource("StyleBoxFlat_b7x64")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_j3xd1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lm34l")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_xfke5")
+theme_override_styles/focus = SubResource("StyleBoxFlat_g8ts6")
 text = "REROLL_BUTTON"
 
 [node name="RerollCount" type="Label" parent="RuneSelect/RerollButtonRune"]
@@ -9170,10 +9170,10 @@ pivot_offset = Vector2(128, 32)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 24
 theme_override_font_sizes/font_size = 40
-theme_override_styles/focus = ExtResource("5_6oyi2")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/focus = ExtResource("5_6oyi2")
 text = "RETRY_BUTTON"
 
 [node name="MainMenu" type="Button" parent="GameOver"]
@@ -9193,10 +9193,10 @@ pivot_offset = Vector2(128, 32)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 40
-theme_override_styles/focus = ExtResource("5_6oyi2")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/focus = ExtResource("5_6oyi2")
 text = "MENU_BUTTON"
 
 [node name="Victory" type="MenuBar" parent="."]
@@ -9522,10 +9522,10 @@ pivot_offset = Vector2(128, 32)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 24
 theme_override_font_sizes/font_size = 40
-theme_override_styles/focus = ExtResource("5_6oyi2")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/focus = ExtResource("5_6oyi2")
 text = "RETRY_BUTTON"
 
 [node name="MainMenu" type="Button" parent="Victory"]
@@ -9545,10 +9545,10 @@ pivot_offset = Vector2(128, 32)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 24
 theme_override_font_sizes/font_size = 40
-theme_override_styles/focus = ExtResource("5_6oyi2")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/focus = ExtResource("5_6oyi2")
 text = "MENU_BUTTON"
 
 [node name="DemoMessage" type="Panel" parent="Victory"]
@@ -9689,11 +9689,11 @@ theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 25
-theme_override_styles/focus = SubResource("StyleBoxFlat_6t1au")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_dsl1b")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dsl1b")
+theme_override_styles/focus = SubResource("StyleBoxFlat_6t1au")
 icon = ExtResource("106_lwrug")
 icon_alignment = 1
 expand_icon = true
@@ -9721,11 +9721,11 @@ theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 25
-theme_override_styles/focus = SubResource("StyleBoxFlat_25t3f")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_jd3ek")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jd3ek")
+theme_override_styles/focus = SubResource("StyleBoxFlat_25t3f")
 icon = ExtResource("107_k68k2")
 expand_icon = true
 
@@ -9755,10 +9755,10 @@ pivot_offset = Vector2(128, 32)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 24
 theme_override_font_sizes/font_size = 40
-theme_override_styles/focus = ExtResource("5_6oyi2")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/focus = ExtResource("5_6oyi2")
 text = "CLOSE_BUTTON"
 
 [node name="Leave_shop" type="Button" parent="."]
@@ -9778,11 +9778,11 @@ grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 32
-theme_override_styles/focus = SubResource("StyleBoxEmpty_jtoln")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_8i5qc")
-theme_override_styles/hover = ExtResource("5_6oyi2")
-theme_override_styles/pressed = ExtResource("4_epefg")
 theme_override_styles/normal = ExtResource("4_epefg")
+theme_override_styles/pressed = ExtResource("4_epefg")
+theme_override_styles/hover = ExtResource("5_6oyi2")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_8i5qc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jtoln")
 text = "LEAVE_SHOP_BUTTON"
 
 [node name="AutoSpin" type="Button" parent="." groups=["button"]]
@@ -9799,15 +9799,15 @@ offset_bottom = 16.0
 grow_horizontal = 0
 grow_vertical = 0
 scale = Vector2(0.6, 0.6)
-theme_override_colors/icon_hover_pressed_color = Color(1.5, 1.5, 1.5, 1)
-theme_override_colors/icon_hover_color = Color(1.5, 1.5, 1.5, 1)
 theme_override_colors/icon_pressed_color = Color(0.486275, 1, 0.356863, 1)
+theme_override_colors/icon_hover_color = Color(1.5, 1.5, 1.5, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1.5, 1.5, 1.5, 1)
 theme_override_constants/outline_size = 20
-theme_override_styles/focus = SubResource("StyleBoxEmpty_nklp0")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_nktue")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_xkyq4")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_weot1")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_fo07n")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_weot1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_xkyq4")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_nktue")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_nklp0")
 toggle_mode = true
 text = "
 "
@@ -9830,15 +9830,15 @@ grow_horizontal = 0
 grow_vertical = 0
 scale = Vector2(0.8, 0.8)
 theme_override_colors/font_disabled_color = Color(0.458824, 0.458824, 0.458824, 1)
-theme_override_colors/icon_hover_color = Color(1.5, 1.5, 1.5, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(1.5, 1.5, 1.5, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 10
-theme_override_styles/focus = SubResource("StyleBoxEmpty_oa28q")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_krs10")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_wenne")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_18lqm")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_wb8cv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_18lqm")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_wenne")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_krs10")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_oa28q")
 text = "
 "
 icon = ExtResource("121_1vpbw")
